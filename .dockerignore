@@ -1,0 +1,10 @@
+# Build context for the Dockerfile: sources only (no build outputs, no local caches).
+**/.lake
+**/__pycache__
+**/*.pyc
+.git
+.pytest_cache
+build/
+out/
+# rumoca binaries are staged here deliberately (see Dockerfile header)
+!.docker-stage/rumoca

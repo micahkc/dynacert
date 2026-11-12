@@ -1,0 +1,257 @@
+{
+ "schema": "dynacert.record/1",
+ "created": "2026-11-11T13:04:46-05:00",
+ "spec": {
+  "model": "ClosedLoopTracking",
+  "source": "examples/ClosedLoop/ClosedLoopTracking.mo",
+  "plant": "plant",
+  "plant_class": "ClosedLoop",
+  "horizon": null,
+  "library_version": "0.1.0",
+  "reader": "dynacert.frontend"
+ },
+ "theorem": {
+  "name": null,
+  "file": null,
+  "built": false,
+  "note": "emit and the Lean build step are not available yet; the claim generator waits on research items R1, R3, R4"
+ },
+ "assumptions": [
+  {
+   "kind": "Interval",
+   "name": "c",
+   "target": "plant.c",
+   "min": "1/10",
+   "max": "3/10",
+   "nominal": "1/5",
+   "descriptions": [
+    "Damping coefficient [N*s/m]"
+   ]
+  },
+  {
+   "kind": "Box",
+   "name": "x0",
+   "targets": [
+    "plant.x",
+    "plant.v"
+   ],
+   "min": [
+    "-1/10",
+    "-1/10"
+   ],
+   "max": [
+    "1/10",
+    "1/10"
+   ],
+   "nominal": [
+    "0",
+    "0"
+   ],
+   "descriptions": [
+    "Position [m]",
+    "Velocity [m/s]"
+   ]
+  },
+  {
+   "kind": "PeakBounded",
+   "name": "d",
+   "targets": [
+    "plant.d"
+   ],
+   "bound": [
+    "1"
+   ],
+   "descriptions": [
+    "Disturbance force [N]"
+   ]
+  },
+  {
+   "kind": "Reference",
+   "name": "ref",
+   "targets": [
+    "plant.x_ref",
+    "plant.v_ref",
+    "plant.a_ref"
+   ],
+   "order": 2,
+   "start": [
+    "0",
+    "0"
+   ],
+   "descriptions": [
+    "Reference position [m]",
+    "Reference velocity [m/s]",
+    "Reference acceleration [m/s2]"
+   ]
+  }
+ ],
+ "guarantees": [
+  {
+   "id": "REQ-12",
+   "name": "e",
+   "kind": "Bound",
+   "target": "e.u",
+   "limit": "1",
+   "tolerance": "1",
+   "verdict": "undecided",
+   "margin": {
+    "lo": null,
+    "hi": 0.17357753987220903
+   },
+   "unchecked_margin_lo": null,
+   "kept": null,
+   "built": [],
+   "candidates": [],
+   "evidence": {
+    "worst": 0.826422460127791,
+    "runs": 201,
+    "method": "falsify/adjoint/switch",
+    "counterexample": null
+   },
+   "description": "guarantee e"
+  }
+ ],
+ "methods": [
+  {
+   "name": "lmi",
+   "cost": 10,
+   "stub": false,
+   "applies": false,
+   "status": "refused",
+   "search_seconds": null,
+   "kernel_seconds": null,
+   "theorem": null,
+   "file": null,
+   "notes": [],
+   "reason": "coordinates ['e.u'] are not closed under the dynamics (certify more outputs, or the model is not LTI in them)"
+  },
+  {
+   "name": "polyhedral",
+   "cost": 20,
+   "stub": false,
+   "applies": false,
+   "status": "refused",
+   "search_seconds": null,
+   "kernel_seconds": null,
+   "theorem": null,
+   "file": null,
+   "notes": [],
+   "reason": "coordinates ['e.u'] are not closed under the dynamics (certify more outputs, or the model is not LTI in them)"
+  },
+  {
+   "name": "switched",
+   "cost": 30,
+   "stub": false,
+   "applies": false,
+   "status": "refused",
+   "search_seconds": null,
+   "kernel_seconds": null,
+   "theorem": null,
+   "file": null,
+   "notes": [],
+   "reason": "no if-expressions in the equations (not a switched model)"
+  },
+  {
+   "name": "sector",
+   "cost": 40,
+   "stub": false,
+   "applies": false,
+   "status": "refused",
+   "search_seconds": null,
+   "kernel_seconds": null,
+   "theorem": null,
+   "file": null,
+   "notes": [],
+   "reason": "uncertain parameters are not supported by the sector method yet"
+  },
+  {
+   "name": "compose",
+   "cost": 45,
+   "stub": false,
+   "applies": false,
+   "status": "refused",
+   "search_seconds": null,
+   "kernel_seconds": null,
+   "theorem": null,
+   "file": null,
+   "notes": [],
+   "reason": "uncertain parameters are not supported by the sector method yet"
+  }
+ ],
+ "hashes": {
+  "plant": {
+   "sha256": "9e4c061fee245471d662473c8f50cfd5ea587754dfd300f6518f4ca376ce3c24",
+   "classes": [
+    "ClosedLoop"
+   ],
+   "files": [
+    "examples/ClosedLoop/ClosedLoop.mo"
+   ],
+   "external": []
+  },
+  "spec": {
+   "sha256": "dd67d5906b55e3492169f0af6f6bf5256b1c4a281449f8e4fcd0a59d89ec2e5c",
+   "classes": [
+    "ClosedLoopEnvelope",
+    "ClosedLoopTracking"
+   ],
+   "files": [
+    "examples/ClosedLoop/ClosedLoopEnvelope.mo",
+    "examples/ClosedLoop/ClosedLoopTracking.mo"
+   ],
+   "external": [],
+   "library": [
+    "DynaCert.Assume.Box",
+    "DynaCert.Assume.Interval",
+    "DynaCert.Assume.PeakBounded",
+    "DynaCert.Assume.Reference",
+    "DynaCert.Guarantee.Bound"
+   ]
+  },
+  "spec_lean": {
+   "file": null,
+   "sha256": null
+  }
+ },
+ "versions": {
+  "dynacert": "2.0.0.dev0+gbed2a447db5e.dirty",
+  "library": "0.1.0",
+  "rumoca": "rumoca 0.10.3",
+  "lean": "leanprover/lean4:v4.29.1",
+  "mathlib": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "gnc_lean": "0c01537b94677d38c0547a72c1dc12a7e87db234"
+ },
+ "axioms": {
+  "audited": false,
+  "list": []
+ },
+ "times": {
+  "lmi": {
+   "search_seconds": null,
+   "kernel_seconds": null
+  },
+  "polyhedral": {
+   "search_seconds": null,
+   "kernel_seconds": null
+  },
+  "switched": {
+   "search_seconds": null,
+   "kernel_seconds": null
+  },
+  "sector": {
+   "search_seconds": null,
+   "kernel_seconds": null
+  },
+  "compose": {
+   "search_seconds": null,
+   "kernel_seconds": null
+  }
+ },
+ "policy": "all",
+ "validation": {
+  "ran": true,
+  "n": 10,
+  "seed": 0
+ },
+ "updated": "2026-11-11T13:05:05-05:00"
+}

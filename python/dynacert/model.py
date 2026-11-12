@@ -78,7 +78,7 @@ class Model:
     def role(self, *roles) -> list[Var]:
         return [v for v in self.variables if v.role in roles]
 
-    def var(self, name: str) -> Var | None:
+    def find(self, name: str) -> Var | None:
         """The variable `name`, or the array variable a scalar name like `x[2]` belongs to."""
         by = {v.name: v for v in self.variables}
         while name not in by and name.endswith("]") and "[" in name:
@@ -86,10 +86,16 @@ class Model:
         return by.get(name)
 
     def component_of(self, name: str) -> str:
-        v = self.var(name)
+        v = self.find(name)
         if v is not None:
             return v.component
         return name.split(".", 1)[0] if "." in name else ""
+
+    @property
+    def time(self) -> sp.Symbol:
+        """The time symbol of the export (`time` in the Modelica source)."""
+        t = getattr(self.module, "t", None)
+        return t if isinstance(t, sp.Symbol) else sp.Symbol("t")
 
     @property
     def params(self) -> list[Var]:

@@ -1,0 +1,4594 @@
+{
+ "meta": {
+  "date": "2026-11-11",
+  "rumoca": "rumoca 0.10.3",
+  "rumoca_bin": "/home/micah/.cargo/bin/rumoca",
+  "pinned": "/home/micah/Research/development/rumoca/lean_target/rumoca-dynacert-pinned",
+  "pinned_version": "rumoca 0.10.1",
+  "omc": "OpenModelica 1.26.1",
+  "msl": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0",
+  "cp_public": "/home/micah/Research/development/modelica_models",
+  "cp_full": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+ },
+ "results": [
+  {
+   "candidate": {
+    "id": "DC1.ClosedLoop",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/ClosedLoop.mo",
+    "model": "ClosedLoop",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/ClosedLoop.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01885843276977539
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.019347190856933594,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.057031869888305664,
+     "fn_modules": 0,
+     "lean_lines": 133
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.028884172439575195
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07901835441589355,
+     "equations": 10,
+     "variables": 10
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ClosedLoopComposed",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/ClosedLoopComposed.mo",
+    "model": "ClosedLoopComposed",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/ClosedLoopComposed.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.028104782104492188
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.026151657104492188,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.058228254318237305,
+     "fn_modules": 0,
+     "lean_lines": 166
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03183341026306152
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07707524299621582,
+     "equations": 21,
+     "variables": 21
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ClosedLoopInitial",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/ClosedLoopInitial.mo",
+    "model": "ClosedLoopInitial",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/ClosedLoopInitial.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.021242618560791016
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020978450775146484,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04961228370666504,
+     "fn_modules": 0,
+     "lean_lines": 133
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03351330757141113
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06808137893676758,
+     "equations": 10,
+     "variables": 10
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ClosedLoopUncertain",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/ClosedLoopUncertain.mo",
+    "model": "ClosedLoopUncertain",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/ClosedLoopUncertain.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.02686285972595215
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.0223846435546875,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05701112747192383,
+     "fn_modules": 0,
+     "lean_lines": 133
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02974700927734375
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08799409866333008,
+     "equations": 10,
+     "variables": 10
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.PendulumPD",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/PendulumPD.mo",
+    "model": "PendulumPD",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/PendulumPD.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.027759075164794922
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020026445388793945,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.056450843811035156,
+     "fn_modules": 0,
+     "lean_lines": 127
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03119516372680664
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06883764266967773,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "tau_d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.PendulumPID",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/PendulumPID.mo",
+    "model": "PendulumPID",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/PendulumPID.mo"
+    ],
+    "T": 4.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.027631759643554688
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.032354116439819336,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 4.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05228614807128906,
+     "fn_modules": 0,
+     "lean_lines": 146
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02812671661376953
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07771658897399902,
+     "equations": 10,
+     "variables": 10
+    }
+   },
+   "inputs": [
+    "w:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuadrotorTracking",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/QuadrotorTracking.mo",
+    "model": "QuadrotorTracking",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/QuadrotorTracking.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.033420562744140625
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.054410457611083984,
+     "wrapped_inputs": 3,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06253194808959961,
+     "fn_modules": 0,
+     "lean_lines": 183
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04111027717590332
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.09496831893920898,
+     "equations": 69,
+     "variables": 69
+    }
+   },
+   "inputs": [
+    "T_ref:real",
+    "w_ref:real[3]",
+    "d:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.SpacecraftTracking",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/SpacecraftTracking.mo",
+    "model": "SpacecraftTracking",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/SpacecraftTracking.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.022820472717285156
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.05357241630554199,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0745844841003418,
+     "fn_modules": 0,
+     "lean_lines": 179
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.043580055236816406
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08085751533508301,
+     "equations": 66,
+     "variables": 66
+    }
+   },
+   "inputs": [
+    "d:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TwoMassLayered",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/TwoMassLayered.mo",
+    "model": "TwoMassLayered",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/TwoMassLayered.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.023639678955078125
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.018487930297851562,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04767179489135742,
+     "fn_modules": 0,
+     "lean_lines": 129
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02928304672241211
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07528209686279297,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "d1:real",
+    "d2:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.AircraftPitchShortPeriod",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/AircraftPitchShortPeriod.mo",
+    "model": "AircraftPitchShortPeriod",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/AircraftPitchShortPeriod.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03919053077697754
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.021744966506958008,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.07039427757263184,
+     "fn_modules": 0,
+     "lean_lines": 145
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.06492996215820312
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08813166618347168,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "alpha_g:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.PlanarQuadrotor",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/PlanarQuadrotor.mo",
+    "model": "PlanarQuadrotor",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/PlanarQuadrotor.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.09734416007995605
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.023752450942993164,
+     "wrapped_inputs": 3,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0718226432800293,
+     "fn_modules": 0,
+     "lean_lines": 173
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.08605003356933594
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08901619911193848,
+     "equations": 13,
+     "variables": 13
+    }
+   },
+   "inputs": [
+    "w_x:real",
+    "w_z:real",
+    "w_q:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuadcopterAltitude",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/QuadcopterAltitude.mo",
+    "model": "QuadcopterAltitude",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/QuadcopterAltitude.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04094409942626953
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.021756887435913086,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05839943885803223,
+     "fn_modules": 0,
+     "lean_lines": 145
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0927433967590332
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06713128089904785,
+     "equations": 11,
+     "variables": 11
+    }
+   },
+   "inputs": [
+    "z_ref:real",
+    "w_ref:real",
+    "a_ref:real",
+    "F_d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.Quadrotor3D",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/Quadrotor3D.mo",
+    "model": "Quadrotor3D",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/Quadrotor3D.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.0456538200378418
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.036808013916015625,
+     "wrapped_inputs": 6,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.08346176147460938,
+     "fn_modules": 0,
+     "lean_lines": 251
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.06487131118774414
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07803463935852051,
+     "equations": 28,
+     "variables": 28
+    }
+   },
+   "inputs": [
+    "w_ax:real",
+    "w_ay:real",
+    "w_az:real",
+    "w_p:real",
+    "w_q:real",
+    "w_r:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuadrotorFullStack.ClosedLoopHover",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo",
+    "model": "QuadrotorFullStack.ClosedLoopHover",
+    "roots": [
+     "/home/micah/Research/development/modelica_models/LieGroups"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo"
+    ],
+    "T": 15.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.42728519439697266
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 0.25148963928222656,
+     "wrapped_inputs": 2,
+     "error": "   [EL005] DAE system is not computable: continuous algebraic row 7 cannot\n  \u2502 resolve its derivative reads: invalid Solve IR contract: pure-call\n  \u2502 argument or slot interface is invalid",
+     "construct": "function calls in the solve IR"
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 1.2937586307525635,
+     "fn_modules": 15,
+     "lean_lines": 362
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.2668299674987793
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.11440205574035645,
+     "equations": 270,
+     "variables": 270
+    }
+   },
+   "inputs": [
+    "d_a:real[3]",
+    "d_tau:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuadrotorFullStack.ClosedLoopPIDHover",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo",
+    "model": "QuadrotorFullStack.ClosedLoopPIDHover",
+    "roots": [
+     "/home/micah/Research/development/modelica_models/LieGroups"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo"
+    ],
+    "T": 15.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.2461552619934082
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 0.19607186317443848,
+     "wrapped_inputs": 2,
+     "error": "   [EL005] DAE system is not computable: continuous algebraic row 15 cannot\n  \u2502 resolve its derivative reads: invalid Solve IR contract: pure-call\n  \u2502 argument or slot interface is invalid",
+     "construct": "function calls in the solve IR"
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.5313625335693359,
+     "fn_modules": 8,
+     "lean_lines": 471
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.20243072509765625
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.11011528968811035,
+     "equations": 210,
+     "variables": 210
+    }
+   },
+   "inputs": [
+    "d_a:real[3]",
+    "d_tau:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuadrotorFullStack.Maneuver",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo",
+    "model": "QuadrotorFullStack.Maneuver",
+    "roots": [
+     "/home/micah/Research/development/modelica_models/LieGroups"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo"
+    ],
+    "T": 15.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.44654083251953125
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 0.5216612815856934,
+     "wrapped_inputs": 0,
+     "error": "   [EL005] DAE system is not computable: continuous algebraic row 7 cannot\n  \u2502 resolve its derivative reads: invalid Solve IR contract: pure-call\n  \u2502 argument or slot interface is invalid",
+     "construct": "function calls in the solve IR"
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.5074636936187744,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.33347654342651367,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.14691424369812012,
+     "equations": 264,
+     "variables": 264
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuadrotorFullStack.ManeuverPID",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo",
+    "model": "QuadrotorFullStack.ManeuverPID",
+    "roots": [
+     "/home/micah/Research/development/modelica_models/LieGroups"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/dynacert/examples/aerospace/QuadrotorFullStack.mo"
+    ],
+    "T": 15.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.2025589942932129
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 0.181565523147583,
+     "wrapped_inputs": 0,
+     "error": "   [EL005] DAE system is not computable: continuous algebraic row 7 cannot\n  \u2502 resolve its derivative reads: invalid Solve IR contract: pure-call\n  \u2502 argument or slot interface is invalid",
+     "construct": "function calls in the solve IR"
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.26302099227905273,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.22409653663635254,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.10170221328735352,
+     "equations": 204,
+     "variables": 204
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "DC1.Rdd2Hover",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/Rdd2Hover.mo",
+    "model": "Rdd2Hover",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/Rdd2Hover.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.050702571868896484
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.04352688789367676,
+     "wrapped_inputs": 6,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.08508729934692383,
+     "fn_modules": 0,
+     "lean_lines": 287
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0616152286529541
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0798649787902832,
+     "equations": 29,
+     "variables": 29
+    }
+   },
+   "inputs": [
+    "w_ax:real",
+    "w_ay:real",
+    "w_az:real",
+    "w_p:real",
+    "w_q:real",
+    "w_r:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.Rdd2HoverMotors",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/Rdd2HoverMotors.mo",
+    "model": "Rdd2HoverMotors",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/Rdd2HoverMotors.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04720115661621094
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.037668704986572266,
+     "wrapped_inputs": 6,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.09390854835510254,
+     "fn_modules": 0,
+     "lean_lines": 338
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.05891060829162598
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0808873176574707,
+     "equations": 33,
+     "variables": 33
+    }
+   },
+   "inputs": [
+    "w_ax:real",
+    "w_ay:real",
+    "w_az:real",
+    "w_p:real",
+    "w_q:real",
+    "w_r:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.RollAutopilot",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/RollAutopilot.mo",
+    "model": "RollAutopilot",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/RollAutopilot.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.038537025451660156
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01830315589904785,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05893707275390625,
+     "fn_modules": 0,
+     "lean_lines": 127
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0484774112701416
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.10184478759765625,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "L_dist:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.SatelliteAttitudeFlexible",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/aerospace/SatelliteAttitudeFlexible.mo",
+    "model": "SatelliteAttitudeFlexible",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/aerospace/SatelliteAttitudeFlexible.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.030421972274780273
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020072460174560547,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06435918807983398,
+     "fn_modules": 0,
+     "lean_lines": 145
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.050589799880981445
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0877065658569336,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "tau_d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GreenhouseClimate",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/agriculture/GreenhouseClimate.mo",
+    "model": "GreenhouseClimate",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/agriculture/GreenhouseClimate.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.017558813095092773
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020406484603881836,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04434609413146973,
+     "fn_modules": 0,
+     "lean_lines": 132
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02037358283996582
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07539582252502441,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "To:real",
+    "Qsun:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GreenhouseVentilation",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/agriculture/GreenhouseVentilation.mo",
+    "model": "GreenhouseVentilation",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/agriculture/GreenhouseVentilation.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.016355276107788086
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.016874313354492188,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.03951549530029297,
+     "fn_modules": 0,
+     "lean_lines": 156
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03604841232299805
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.09331917762756348,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "dTo:real",
+    "dQs:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.IrrigationSoilMoisture",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/agriculture/IrrigationSoilMoisture.mo",
+    "model": "IrrigationSoilMoisture",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/agriculture/IrrigationSoilMoisture.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.02045440673828125
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020333290100097656,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05772089958190918,
+     "fn_modules": 0,
+     "lean_lines": 145
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.025510549545288086
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07045125961303711,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "dET:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.AdaptiveCruiseGap",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/automotive/AdaptiveCruiseGap.mo",
+    "model": "AdaptiveCruiseGap",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/automotive/AdaptiveCruiseGap.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.013625860214233398
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01373910903930664,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04630136489868164,
+     "fn_modules": 0,
+     "lean_lines": 124
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.025168418884277344
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08461523056030273,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "a_lead:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.LaneKeepingLateral",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/automotive/LaneKeepingLateral.mo",
+    "model": "LaneKeepingLateral",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/automotive/LaneKeepingLateral.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.017436981201171875
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.022228240966796875,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05198311805725098,
+     "fn_modules": 0,
+     "lean_lines": 154
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03268003463745117
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07365298271179199,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "kappa:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuarterCarSuspension",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/automotive/QuarterCarSuspension.mo",
+    "model": "QuarterCarSuspension",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/automotive/QuarterCarSuspension.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.015767812728881836
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.018957138061523438,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0417172908782959,
+     "fn_modules": 0,
+     "lean_lines": 142
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.020915508270263672
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08597946166992188,
+     "equations": 7,
+     "variables": 7
+    }
+   },
+   "inputs": [
+    "w_road:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.AnesthesiaDepthPKPD",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/biomedical/AnesthesiaDepthPKPD.mo",
+    "model": "AnesthesiaDepthPKPD",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/biomedical/AnesthesiaDepthPKPD.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.013324975967407227
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.015897750854492188,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05075526237487793,
+     "fn_modules": 0,
+     "lean_lines": 157
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.027920961380004883
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07938885688781738,
+     "equations": 7,
+     "variables": 7
+    }
+   },
+   "inputs": [
+    "d_pump:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.BergmanMinimalModelPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/biomedical/BergmanMinimalModelPI.mo",
+    "model": "BergmanMinimalModelPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/biomedical/BergmanMinimalModelPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.018563270568847656
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01804494857788086,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0649564266204834,
+     "fn_modules": 0,
+     "lean_lines": 160
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.028120040893554688
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.10717916488647461,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "Ra:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GlucoseInsulinPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/biomedical/GlucoseInsulinPI.mo",
+    "model": "GlucoseInsulinPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/biomedical/GlucoseInsulinPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.024865150451660156
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020323753356933594,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0445709228515625,
+     "fn_modules": 0,
+     "lean_lines": 145
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.021474599838256836
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.10185623168945312,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "Ra:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.VentilatorPressure",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/biomedical/VentilatorPressure.mo",
+    "model": "VentilatorPressure",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/biomedical/VentilatorPressure.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.018993377685546875
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.03616666793823242,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06344890594482422,
+     "fn_modules": 0,
+     "lean_lines": 148
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02240896224975586
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07985138893127441,
+     "equations": 13,
+     "variables": 13
+    }
+   },
+   "inputs": [
+    "P_ref:real",
+    "dP_ref:real",
+    "ddP_ref:real",
+    "q_leak:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ChilledWaterSupplyPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/buildings/ChilledWaterSupplyPI.mo",
+    "model": "ChilledWaterSupplyPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/buildings/ChilledWaterSupplyPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.025708436965942383
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.033503055572509766,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.03853034973144531,
+     "fn_modules": 0,
+     "lean_lines": 139
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.019054412841796875
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08254003524780273,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "dQload:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.RoomThermalPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/buildings/RoomThermalPI.mo",
+    "model": "RoomThermalPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/buildings/RoomThermalPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.016176223754882812
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020238399505615234,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.052637577056884766,
+     "fn_modules": 0,
+     "lean_lines": 130
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.020981550216674805
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.10628843307495117,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "dTo:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.RoomThermalSaturatedPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/buildings/RoomThermalSaturatedPI.mo",
+    "model": "RoomThermalSaturatedPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/buildings/RoomThermalSaturatedPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.018353700637817383
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.05304741859436035,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.048974037170410156,
+     "fn_modules": 0,
+     "lean_lines": 151
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.022617578506469727
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.09462237358093262,
+     "equations": 7,
+     "variables": 7
+    }
+   },
+   "inputs": [
+    "dTo:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.BouncingBallEvents",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/BouncingBallEvents.mo",
+    "model": "BouncingBallEvents",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/BouncingBallEvents.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.048944950103759766
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.0241091251373291,
+     "wrapped_inputs": 1,
+     "points": 689,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.05181074142456055,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.13980579376220703,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07879948616027832,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CartRingUncertain",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/CartRingUncertain.mo",
+    "model": "CartRingUncertain",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/CartRingUncertain.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04170346260070801
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020439863204956055,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.07451844215393066,
+     "fn_modules": 0,
+     "lean_lines": 177
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.049922943115234375
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08069396018981934,
+     "equations": 12,
+     "variables": 12
+    }
+   },
+   "inputs": [
+    "d1:real",
+    "d2:real",
+    "d3:real",
+    "d4:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ConstantLookaheadGap",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/ConstantLookaheadGap.mo",
+    "model": "ConstantLookaheadGap",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/ConstantLookaheadGap.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.02593851089477539
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.015407800674438477,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.053209781646728516,
+     "fn_modules": 0,
+     "lean_lines": 127
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.032224178314208984
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0970003604888916,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "dy:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.DiodeClampExp",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/DiodeClampExp.mo",
+    "model": "DiodeClampExp",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/DiodeClampExp.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03343367576599121
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.013626575469970703,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0620877742767334,
+     "fn_modules": 0,
+     "lean_lines": 103
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0366365909576416
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08625936508178711,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": [
+    "i:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.DockingAllAnnotations",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/DockingAllAnnotations.mo",
+    "model": "DockingAllAnnotations",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/DockingAllAnnotations.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.030503034591674805
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.018930673599243164,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.10216045379638672,
+     "fn_modules": 0,
+     "lean_lines": 124
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04662513732910156
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07507514953613281,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.EuclideanBallRejected",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/EuclideanBallRejected.mo",
+    "model": "EuclideanBallRejected",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/EuclideanBallRejected.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03375816345214844
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.016746044158935547,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06207752227783203,
+     "fn_modules": 0,
+     "lean_lines": 91
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.037180185317993164
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07814145088195801,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": [
+    "d:real[2]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.FeedthroughOutputRejected",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/FeedthroughOutputRejected.mo",
+    "model": "FeedthroughOutputRejected",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/FeedthroughOutputRejected.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.031452178955078125
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.015394210815429688,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05088305473327637,
+     "fn_modules": 0,
+     "lean_lines": 118
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03387022018432617
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08521890640258789,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": [
+    "n:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GearshiftElseifChain",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/GearshiftElseifChain.mo",
+    "model": "GearshiftElseifChain",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/GearshiftElseifChain.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.031664133071899414
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.019588232040405273,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.13052868843078613,
+     "fn_modules": 0,
+     "lean_lines": 115
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03910398483276367
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08896994590759277,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GeoServicerTracking",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/GeoServicerTracking.mo",
+    "model": "GeoServicerTracking",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/GeoServicerTracking.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03685879707336426
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.048654794692993164,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0859823226928711,
+     "fn_modules": 0,
+     "lean_lines": 179
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0561220645904541
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08663225173950195,
+     "equations": 66,
+     "variables": 66
+    }
+   },
+   "inputs": [
+    "d:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GimbalThreeAxis",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/GimbalThreeAxis.mo",
+    "model": "GimbalThreeAxis",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/GimbalThreeAxis.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03640413284301758
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.019073963165283203,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06300497055053711,
+     "fn_modules": 0,
+     "lean_lines": 106
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.05132699012756348
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07378554344177246,
+     "equations": 9,
+     "variables": 9
+    }
+   },
+   "inputs": [
+    "d:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.LunarHopperHover",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/LunarHopperHover.mo",
+    "model": "LunarHopperHover",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/LunarHopperHover.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03148007392883301
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.021980762481689453,
+     "wrapped_inputs": 3,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.08248066902160645,
+     "fn_modules": 0,
+     "lean_lines": 167
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03932976722717285
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08003807067871094,
+     "equations": 13,
+     "variables": 13
+    }
+   },
+   "inputs": [
+    "wx:real",
+    "wz:real",
+    "wq:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.MotorCommandOutput",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/MotorCommandOutput.mo",
+    "model": "MotorCommandOutput",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/MotorCommandOutput.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03268742561340332
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020017623901367188,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.11531662940979004,
+     "fn_modules": 0,
+     "lean_lines": 123
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.06738471984863281
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07735371589660645,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "n:real",
+    "tl:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.OvenWarmStartFunnel",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/OvenWarmStartFunnel.mo",
+    "model": "OvenWarmStartFunnel",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/OvenWarmStartFunnel.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03998589515686035
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.014859437942504883,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06601166725158691,
+     "fn_modules": 0,
+     "lean_lines": 109
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04967308044433594
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07769608497619629,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.PathFollowScheduled",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/PathFollowScheduled.mo",
+    "model": "PathFollowScheduled",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/PathFollowScheduled.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.037937164306640625
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.02549600601196289,
+     "wrapped_inputs": 3,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.09703707695007324,
+     "fn_modules": 0,
+     "lean_lines": 149
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03528642654418945
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07903766632080078,
+     "equations": 9,
+     "variables": 9
+    }
+   },
+   "inputs": [
+    "dy:real",
+    "dr:real",
+    "du:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.PayloadLiftUncertain",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/PayloadLiftUncertain.mo",
+    "model": "PayloadLiftUncertain",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/PayloadLiftUncertain.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.037116289138793945
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.018646240234375,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05743002891540527,
+     "fn_modules": 0,
+     "lean_lines": 112
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04539346694946289
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07640385627746582,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.PlotterXYTracking",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/PlotterXYTracking.mo",
+    "model": "PlotterXYTracking",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/PlotterXYTracking.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.054551124572753906
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.03302717208862305,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.08174943923950195,
+     "fn_modules": 0,
+     "lean_lines": 127
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04703998565673828
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08683586120605469,
+     "equations": 18,
+     "variables": 18
+    }
+   },
+   "inputs": [
+    "x_ref:real[2]",
+    "v_ref:real[2]",
+    "a_ref:real[2]",
+    "d:real[2]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.QuaternionAttitudeReport",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/QuaternionAttitudeReport.mo",
+    "model": "QuaternionAttitudeReport",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/QuaternionAttitudeReport.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03919076919555664
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.032479047775268555,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06538915634155273,
+     "fn_modules": 0,
+     "lean_lines": 103
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.05589437484741211
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0782616138458252,
+     "equations": 11,
+     "variables": 11
+    }
+   },
+   "inputs": [
+    "d:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ReservoirCascadePoly",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/ReservoirCascadePoly.mo",
+    "model": "ReservoirCascadePoly",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/ReservoirCascadePoly.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04046320915222168
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01572251319885254,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06191253662109375,
+     "fn_modules": 0,
+     "lean_lines": 108
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04854631423950195
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07777547836303711,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": [
+    "q1:real",
+    "q2:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.RobotArmSwingFunnel",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/RobotArmSwingFunnel.mo",
+    "model": "RobotArmSwingFunnel",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/RobotArmSwingFunnel.mo"
+    ],
+    "T": 2.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04477238655090332
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.03109431266784668,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 2.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06979036331176758,
+     "fn_modules": 0,
+     "lean_lines": 128
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.05046272277832031
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07364821434020996,
+     "equations": 9,
+     "variables": 9
+    }
+   },
+   "inputs": [
+    "w:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.SwitchedTrackingFunnel",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/SwitchedTrackingFunnel.mo",
+    "model": "SwitchedTrackingFunnel",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/SwitchedTrackingFunnel.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04017472267150879
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.021938800811767578,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06173086166381836,
+     "fn_modules": 0,
+     "lean_lines": 125
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04015803337097168
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08722138404846191,
+     "equations": 9,
+     "variables": 9
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ThreeZoneRadiant",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/ThreeZoneRadiant.mo",
+    "model": "ThreeZoneRadiant",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/ThreeZoneRadiant.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03070855140686035
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.019793987274169922,
+     "wrapped_inputs": 3,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.07715225219726562,
+     "fn_modules": 0,
+     "lean_lines": 134
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0491642951965332
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07158970832824707,
+     "equations": 9,
+     "variables": 9
+    }
+   },
+   "inputs": [
+    "d1:real",
+    "d2:real",
+    "d3:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TrackedPolyhedral",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/TrackedPolyhedral.mo",
+    "model": "TrackedPolyhedral",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/TrackedPolyhedral.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03525996208190918
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.018074750900268555,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.07700252532958984,
+     "fn_modules": 0,
+     "lean_lines": 111
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03574800491333008
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08516526222229004,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TwinDriveShaft",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/TwinDriveShaft.mo",
+    "model": "TwinDriveShaft",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/TwinDriveShaft.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.032506704330444336
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.016987085342407227,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.058631181716918945,
+     "fn_modules": 0,
+     "lean_lines": 141
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03931427001953125
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08544921875,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "d1:real",
+    "d2:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TwinPendulumHold",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/TwinPendulumHold.mo",
+    "model": "TwinPendulumHold",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/TwinPendulumHold.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.042769670486450195
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01730036735534668,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0674581527709961,
+     "fn_modules": 0,
+     "lean_lines": 138
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.038640499114990234
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07746171951293945,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "d1:real",
+    "d2:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.UncertainInputRejected",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/UncertainInputRejected.mo",
+    "model": "UncertainInputRejected",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/UncertainInputRejected.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03415179252624512
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01652073860168457,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05669403076171875,
+     "fn_modules": 0,
+     "lean_lines": 107
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.038881540298461914
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08461999893188477,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.UnstablePlantRejected",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/UnstablePlantRejected.mo",
+    "model": "UnstablePlantRejected",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/UnstablePlantRejected.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.034126996994018555
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.013589620590209961,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.054303646087646484,
+     "fn_modules": 0,
+     "lean_lines": 95
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.033667802810668945
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07725405693054199,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ValveGainTwoSwitches",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/ValveGainTwoSwitches.mo",
+    "model": "ValveGainTwoSwitches",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/ValveGainTwoSwitches.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.028275012969970703
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01645207405090332,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05762839317321777,
+     "fn_modules": 0,
+     "lean_lines": 115
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03891754150390625
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06783413887023926,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CraneHoistSwing",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/CraneHoistSwing.mo",
+    "model": "CraneHoistSwing",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/CraneHoistSwing.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.015296697616577148
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.021486997604370117,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0464472770690918,
+     "fn_modules": 0,
+     "lean_lines": 138
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.023790359497070312
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07004451751708984,
+     "equations": 7,
+     "variables": 7
+    }
+   },
+   "inputs": [
+    "d_phi:real",
+    "d_h:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CraneTwoAxisSwing",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/CraneTwoAxisSwing.mo",
+    "model": "CraneTwoAxisSwing",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/CraneTwoAxisSwing.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.0177154541015625
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01986837387084961,
+     "wrapped_inputs": 3,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04772067070007324,
+     "fn_modules": 0,
+     "lean_lines": 158
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02806234359741211
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06919384002685547,
+     "equations": 10,
+     "variables": 10
+    }
+   },
+   "inputs": [
+    "d1:real",
+    "d2:real",
+    "d_h:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.InvertedPendulumHold",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/InvertedPendulumHold.mo",
+    "model": "InvertedPendulumHold",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/InvertedPendulumHold.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01330423355102539
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.017108440399169922,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04444599151611328,
+     "fn_modules": 0,
+     "lean_lines": 109
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.026984214782714844
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06722402572631836,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TiltedThrustHeave",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/TiltedThrustHeave.mo",
+    "model": "TiltedThrustHeave",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/TiltedThrustHeave.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.020177602767944336
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.021411418914794922,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04475688934326172,
+     "fn_modules": 0,
+     "lean_lines": 138
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.028870820999145508
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07958841323852539,
+     "equations": 7,
+     "variables": 7
+    }
+   },
+   "inputs": [
+    "dz:real",
+    "dq:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TwoAxisTiltHeave",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/TwoAxisTiltHeave.mo",
+    "model": "TwoAxisTiltHeave",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/capabilities/known-failures/TwoAxisTiltHeave.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.015735149383544922
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.019624948501586914,
+     "wrapped_inputs": 3,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04383111000061035,
+     "fn_modules": 0,
+     "lean_lines": 158
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.023265600204467773
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0872354507446289,
+     "equations": 10,
+     "variables": 10
+    }
+   },
+   "inputs": [
+    "dz:real",
+    "d1:real",
+    "d2:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.BatteryPackThermalFan",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/energy/BatteryPackThermalFan.mo",
+    "model": "BatteryPackThermalFan",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/energy/BatteryPackThermalFan.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01555490493774414
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.018857479095458984,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04584860801696777,
+     "fn_modules": 0,
+     "lean_lines": 147
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.023310184478759766
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07428336143493652,
+     "equations": 7,
+     "variables": 7
+    }
+   },
+   "inputs": [
+    "dQ:real",
+    "dTamb:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.BuckConverterPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/energy/BuckConverterPI.mo",
+    "model": "BuckConverterPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/energy/BuckConverterPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.02338695526123047
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.03155994415283203,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05337834358215332,
+     "fn_modules": 0,
+     "lean_lines": 151
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.028688907623291016
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.09230303764343262,
+     "equations": 12,
+     "variables": 12
+    }
+   },
+   "inputs": [
+    "v_ref:real",
+    "dv_ref:real",
+    "ddv_ref:real",
+    "i_load:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GridFrequencyDroopAGC",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/energy/GridFrequencyDroopAGC.mo",
+    "model": "GridFrequencyDroopAGC",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/energy/GridFrequencyDroopAGC.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01626896858215332
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.015551090240478516,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05091595649719238,
+     "fn_modules": 0,
+     "lean_lines": 130
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.030207395553588867
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07329392433166504,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "dPL:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TwoAreaTieLineLFC",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/energy/TwoAreaTieLineLFC.mo",
+    "model": "TwoAreaTieLineLFC",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/energy/TwoAreaTieLineLFC.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01799297332763672
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.028154850006103516,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05938386917114258,
+     "fn_modules": 0,
+     "lean_lines": 192
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.029536962509155273
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08100056648254395,
+     "equations": 11,
+     "variables": 11
+    }
+   },
+   "inputs": [
+    "dPL1:real",
+    "dPL2:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.WindTurbinePitchPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/energy/WindTurbinePitchPI.mo",
+    "model": "WindTurbinePitchPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/energy/WindTurbinePitchPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01513218879699707
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.02284693717956543,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04127216339111328,
+     "fn_modules": 0,
+     "lean_lines": 133
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.03181600570678711
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07534527778625488,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "dv_wind:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.DynamicPositioningSurge",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/marine/DynamicPositioningSurge.mo",
+    "model": "DynamicPositioningSurge",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/marine/DynamicPositioningSurge.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.017618417739868164
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.017580747604370117,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.051424503326416016,
+     "fn_modules": 0,
+     "lean_lines": 127
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.01992487907409668
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07024455070495605,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "F_wave:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ShipHeadingNomoto",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/marine/ShipHeadingNomoto.mo",
+    "model": "ShipHeadingNomoto",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/marine/ShipHeadingNomoto.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.013386964797973633
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.024591445922851562,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04239225387573242,
+     "fn_modules": 0,
+     "lean_lines": 142
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.023850202560424805
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08747529983520508,
+     "equations": 11,
+     "variables": 11
+    }
+   },
+   "inputs": [
+    "psi_ref:real",
+    "r_ref:real",
+    "a_ref:real",
+    "d_wave:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.ShipHeadingNorrbin",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/marine/ShipHeadingNorrbin.mo",
+    "model": "ShipHeadingNorrbin",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/marine/ShipHeadingNorrbin.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014471769332885742
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.024724721908569336,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.054433345794677734,
+     "fn_modules": 0,
+     "lean_lines": 130
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.025784015655517578
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0915672779083252,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "d_wave:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.HardDiskTrackFollow",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/precision/HardDiskTrackFollow.mo",
+    "model": "HardDiskTrackFollow",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/precision/HardDiskTrackFollow.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.011987686157226562
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.023777484893798828,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04387831687927246,
+     "fn_modules": 0,
+     "lean_lines": 150
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.020934343338012695
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07860779762268066,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "a_ro:real",
+    "a_w:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.WaferStageScan",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/precision/WaferStageScan.mo",
+    "model": "WaferStageScan",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/precision/WaferStageScan.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014645814895629883
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.028716564178466797,
+     "wrapped_inputs": 5,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.06689977645874023,
+     "fn_modules": 0,
+     "lean_lines": 171
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.030652761459350586
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08745765686035156,
+     "equations": 15,
+     "variables": 15
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "a_floor:real",
+    "F_rip:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CSTRArrheniusPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/process/CSTRArrheniusPI.mo",
+    "model": "CSTRArrheniusPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/process/CSTRArrheniusPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.018317222595214844
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.022405147552490234,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05234956741333008,
+     "fn_modules": 0,
+     "lean_lines": 162
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.025633573532104492
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0811305046081543,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "dTf:real",
+    "dCaf:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CSTRTemperatureLinearized",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/process/CSTRTemperatureLinearized.mo",
+    "model": "CSTRTemperatureLinearized",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/process/CSTRTemperatureLinearized.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01756119728088379
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.02209949493408203,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04437589645385742,
+     "fn_modules": 0,
+     "lean_lines": 138
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0238950252532959
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0775907039642334,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "dTf:real",
+    "dCaf:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.HeatExchangerOutletPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/process/HeatExchangerOutletPI.mo",
+    "model": "HeatExchangerOutletPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/process/HeatExchangerOutletPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.017244815826416016
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.018436193466186523,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04719662666320801,
+     "fn_modules": 0,
+     "lean_lines": 130
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.025880098342895508
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08818340301513672,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "dTin:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TrainCouplerForce",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/rail/TrainCouplerForce.mo",
+    "model": "TrainCouplerForce",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/rail/TrainCouplerForce.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.016818761825561523
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01874566078186035,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.044179677963256836,
+     "fn_modules": 0,
+     "lean_lines": 144
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.024554967880249023
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08003067970275879,
+     "equations": 8,
+     "variables": 8
+    }
+   },
+   "inputs": [
+    "F_g1:real",
+    "F_g2:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TrainSpeedDavis",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/rail/TrainSpeedDavis.mo",
+    "model": "TrainSpeedDavis",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/rail/TrainSpeedDavis.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.016653776168823242
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.019478559494018555,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05865216255187988,
+     "fn_modules": 0,
+     "lean_lines": 133
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.028656959533691406
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08670783042907715,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "d_grade:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TrainSpeedGrade",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/rail/TrainSpeedGrade.mo",
+    "model": "TrainSpeedGrade",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/rail/TrainSpeedGrade.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.015472650527954102
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.02823328971862793,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04817652702331543,
+     "fn_modules": 0,
+     "lean_lines": 142
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.025005817413330078
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07447528839111328,
+     "equations": 11,
+     "variables": 11
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "F_grade:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CNCFeedAxis",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/robotics/CNCFeedAxis.mo",
+    "model": "CNCFeedAxis",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/robotics/CNCFeedAxis.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.018607616424560547
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.024312973022460938,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.059900760650634766,
+     "fn_modules": 0,
+     "lean_lines": 145
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02348923683166504
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0863494873046875,
+     "equations": 12,
+     "variables": 12
+    }
+   },
+   "inputs": [
+    "x_ref:real",
+    "v_ref:real",
+    "a_ref:real",
+    "F_cut:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CartPoleLQR",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/robotics/CartPoleLQR.mo",
+    "model": "CartPoleLQR",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/robotics/CartPoleLQR.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.026387453079223633
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.023452281951904297,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.049257755279541016,
+     "fn_modules": 0,
+     "lean_lines": 151
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.029698610305786133
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0776205062866211,
+     "equations": 7,
+     "variables": 7
+    }
+   },
+   "inputs": [
+    "F_d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.FlexibleJointServo",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/robotics/FlexibleJointServo.mo",
+    "model": "FlexibleJointServo",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/robotics/FlexibleJointServo.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.022329330444335938
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.027607440948486328,
+     "wrapped_inputs": 7,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.07068276405334473,
+     "fn_modules": 0,
+     "lean_lines": 187
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.029817819595336914
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07281279563903809,
+     "equations": 22,
+     "variables": 22
+    }
+   },
+   "inputs": [
+    "q_ref:real",
+    "w_ref:real",
+    "a_ref:real",
+    "j_ref:real",
+    "s_ref:real",
+    "tau_load:real",
+    "tau_rip:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GantryPayload",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/robotics/GantryPayload.mo",
+    "model": "GantryPayload",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/robotics/GantryPayload.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.022417306900024414
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.0190582275390625,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04389071464538574,
+     "fn_modules": 0,
+     "lean_lines": 129
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.023009538650512695
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07512640953063965,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "a_vib:real",
+    "a_drag:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.WebTensionControl",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/robotics/WebTensionControl.mo",
+    "model": "WebTensionControl",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/robotics/WebTensionControl.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01876211166381836
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.021042823791503906,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.052210330963134766,
+     "fn_modules": 0,
+     "lean_lines": 138
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.025829076766967773
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.0652928352355957,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "v_lead:real",
+    "F_d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.AsymmetricDamper",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/switching/AsymmetricDamper.mo",
+    "model": "AsymmetricDamper",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/switching/AsymmetricDamper.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014687299728393555
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.016231775283813477,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04453301429748535,
+     "fn_modules": 0,
+     "lean_lines": 112
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02072906494140625
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07196450233459473,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "f:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.BumpStopSuspension",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/switching/BumpStopSuspension.mo",
+    "model": "BumpStopSuspension",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/switching/BumpStopSuspension.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014809370040893555
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01958179473876953,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04772186279296875,
+     "fn_modules": 0,
+     "lean_lines": 124
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0202023983001709
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07373166084289551,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "f:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.GainScheduledPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/switching/GainScheduledPI.mo",
+    "model": "GainScheduledPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/switching/GainScheduledPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.013944387435913086
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.020170927047729492,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05842757225036621,
+     "fn_modules": 0,
+     "lean_lines": 121
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.024439334869384766
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06988191604614258,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": [
+    "tau:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.SwitchedPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/switching/SwitchedPI.mo",
+    "model": "SwitchedPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/switching/SwitchedPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014284849166870117
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.017208337783813477,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04096841812133789,
+     "fn_modules": 0,
+     "lean_lines": 107
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.020722150802612305
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08989071846008301,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.SwitchedPILeak",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/switching/SwitchedPILeak.mo",
+    "model": "SwitchedPILeak",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/switching/SwitchedPILeak.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014798641204833984
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.017828702926635742,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05129599571228027,
+     "fn_modules": 0,
+     "lean_lines": 115
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.026955366134643555
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07293939590454102,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.SwitchedUnstable",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/switching/SwitchedUnstable.mo",
+    "model": "SwitchedUnstable",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/switching/SwitchedUnstable.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014579296112060547
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01421046257019043,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.0372006893157959,
+     "fn_modules": 0,
+     "lean_lines": 98
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.01782512664794922
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06925654411315918,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": [
+    "d:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.CanalPoolLevelPI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/water/CanalPoolLevelPI.mo",
+    "model": "CanalPoolLevelPI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/water/CanalPoolLevelPI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.01536107063293457
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.022833824157714844,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05683279037475586,
+     "fn_modules": 0,
+     "lean_lines": 127
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.02103590965270996
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.08366870880126953,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "dqoff:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TwoTankLevelLinearized",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/water/TwoTankLevelLinearized.mo",
+    "model": "TwoTankLevelLinearized",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/water/TwoTankLevelLinearized.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.016031742095947266
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.014895439147949219,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04332089424133301,
+     "fn_modules": 0,
+     "lean_lines": 130
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.022420167922973633
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.06925630569458008,
+     "equations": 5,
+     "variables": 5
+    }
+   },
+   "inputs": [
+    "dqd:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.TwoTankLevelNonlinear",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/water/TwoTankLevelNonlinear.mo",
+    "model": "TwoTankLevelNonlinear",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/water/TwoTankLevelNonlinear.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.013637065887451172
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01705455780029297,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04220247268676758,
+     "fn_modules": 0,
+     "lean_lines": 142
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.020853519439697266
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07486319541931152,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "dqd:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "DC1.WaterTowerPressurePI",
+    "group": "DynaCert 1 examples",
+    "file": "/home/micah/Research/development/dynacert/examples/water/WaterTowerPressurePI.mo",
+    "model": "WaterTowerPressurePI",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert/examples/water/WaterTowerPressurePI.mo"
+    ],
+    "T": 10.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.014309167861938477
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.01876354217529297,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 10.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.04619765281677246,
+     "fn_modules": 0,
+     "lean_lines": 136
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.023784637451171875
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.07184195518493652,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": [
+    "dqdem:real"
+   ]
+  }
+ ]
+}

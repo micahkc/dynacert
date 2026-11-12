@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynacert.dev/schema/record-1.json",
+  "title": "DynaCert certificate record",
+  "description": "One record per guarantee set (spec model). See docs/record.md.",
+  "type": "object",
+  "required": ["schema", "created", "spec", "theorem", "assumptions", "guarantees", "methods",
+               "hashes", "versions", "axioms", "times", "policy"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "dynacert.record/1"},
+    "created": {"type": "string", "description": "ISO 8601 time of the check run"},
+    "updated": {"type": "string", "description": "ISO 8601 time of the last change (validate)"},
+    "spec": {
+      "type": "object",
+      "required": ["model", "source", "plant", "plant_class", "horizon", "library_version"],
+      "additionalProperties": false,
+      "properties": {
+        "model": {"type": "string"},
+        "source": {"type": "string", "description": "spec .mo file, relative to the repo root"},
+        "plant": {"type": "string"},
+        "plant_class": {"type": "string"},
+        "horizon": {"$ref": "#/$defs/rationalOrNull"},
+        "library_version": {"type": "string"},
+        "reader": {"type": "string", "description": "which spec reader produced the spec data"}
+      }
+    },
+    "theorem": {
+      "type": "object",
+      "required": ["name", "file", "built"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": ["string", "null"], "description": "fully qualified Lean name"},
+        "file": {"type": ["string", "null"]},
+        "built": {"type": "boolean", "description": "true only after a Lean build succeeded"},
+        "note": {"type": "string"}
+      }
+    },
+    "assumptions": {"type": "array", "items": {"$ref": "#/$defs/block"}},
+    "guarantees": {"type": "array", "items": {"$ref": "#/$defs/guarantee"}},
+    "methods": {"type": "array", "items": {"$ref": "#/$defs/method"}},
+    "hashes": {
+      "type": "object",
+      "required": ["plant", "spec", "spec_lean"],
+      "additionalProperties": false,
+      "properties": {
+        "plant": {"$ref": "#/$defs/sourceHash"},
+        "spec": {"$ref": "#/$defs/sourceHash"},
+        "spec_lean": {
+          "type": "object",
+          "required": ["file", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "file": {"type": ["string", "null"]},
+            "sha256": {"$ref": "#/$defs/shaOrNull"}
+          }
+        }
+      }
+    },
+    "versions": {
+      "type": "object",
+      "required": ["dynacert", "library", "rumoca", "lean", "mathlib", "gnc_lean"],
+      "additionalProperties": false,
+      "properties": {
+        "dynacert": {"type": "string"},
+        "library": {"type": ["string", "null"]},
+        "rumoca": {"type": ["string", "null"]},
+        "lean": {"type": ["string", "null"]},
+        "mathlib": {"type": ["string", "null"]},
+        "gnc_lean": {"type": ["string", "null"]}
+      }
+    },
+    "axioms": {
+      "type": "object",
+      "required": ["audited", "list"],
+      "additionalProperties": false,
+      "properties": {
+        "audited": {"type": "boolean"},
+        "list": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "times": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["search_seconds", "kernel_seconds"],
+        "additionalProperties": false,
+        "properties": {
+          "search_seconds": {"type": ["number", "null"]},
+          "kernel_seconds": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "policy": {"enum": ["all", "first"]},
+    "validation": {
+      "type": ["object", "null"],
+      "required": ["ran", "n", "seed"],
+      "additionalProperties": false,
+      "properties": {
+        "ran": {"type": "boolean"},
+        "n": {"type": "integer"},
+        "seed": {"type": "integer"},
+        "stub": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "rational": {"type": "string", "pattern": "^-?[0-9]+(/[0-9]+)?$"},
+    "rationalOrNull": {"oneOf": [{"$ref": "#/$defs/rational"}, {"type": "null"}]},
+    "shaOrNull": {"oneOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]},
+    "sourceHash": {
+      "type": "object",
+      "required": ["sha256", "classes", "files", "external"],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {"$ref": "#/$defs/shaOrNull"},
+        "classes": {"type": "array", "items": {"type": "string"}},
+        "files": {"type": "array", "items": {"type": "string"}},
+        "external": {"type": "array", "items": {"type": "string"}},
+        "library": {"type": "array", "items": {"type": "string"}},
+        "error": {"type": "string"}
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["kind", "name"],
+      "properties": {
+        "kind": {"enum": ["Interval", "VaryingInterval", "Box", "PeakBounded", "BallBounded",
+                          "Reference", "ReferenceEnvelope"]},
+        "name": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["method", "bound", "built", "stub"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {"type": "string"},
+        "bound": {"$ref": "#/$defs/rational"},
+        "built": {"type": "boolean"},
+        "stub": {"type": "boolean"}
+      }
+    },
+    "margin": {
+      "type": "object",
+      "required": ["lo", "hi"],
+      "additionalProperties": false,
+      "properties": {
+        "lo": {"type": ["number", "null"], "description": "from the kept built bound"},
+        "hi": {"type": ["number", "null"], "description": "from the worst run found"}
+      }
+    },
+    "guarantee": {
+      "type": "object",
+      "required": ["id", "name", "kind", "target", "limit", "tolerance", "verdict", "margin",
+                   "kept", "built", "candidates", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "kind": {"enum": ["Bound", "Upper", "Lower"]},
+        "target": {"type": "string"},
+        "description": {"type": "string"},
+        "limit": {"$ref": "#/$defs/rational"},
+        "tolerance": {"$ref": "#/$defs/rational"},
+        "verdict": {"enum": ["proved", "violated", "undecided"]},
+        "margin": {"$ref": "#/$defs/margin"},
+        "unchecked_margin_lo": {"type": ["number", "null"],
+                                "description": "lower end the kept candidate would give if it built; never a verdict"},
+        "kept": {"oneOf": [{"$ref": "#/$defs/candidate"}, {"type": "null"}]},
+        "built": {"type": "array", "items": {"type": "string"},
+                  "description": "every method whose result for this guarantee built"},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+        "evidence": {
+          "oneOf": [{"type": "null"}, {
+            "type": "object",
+            "required": ["worst", "runs", "method", "counterexample"],
+            "additionalProperties": false,
+            "properties": {
+              "worst": {"type": ["number", "null"]},
+              "runs": {"type": ["integer", "null"]},
+              "method": {"type": ["string", "null"]},
+              "counterexample": {"type": ["string", "null"]},
+              "stub": {"type": "boolean"}
+            }
+          }]
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": ["name", "stub", "applies", "status", "search_seconds", "kernel_seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "cost": {"type": ["integer", "null"]},
+        "stub": {"type": "boolean"},
+        "applies": {"type": ["boolean", "null"]},
+        "reason": {"type": "string", "description": "why the method refused, failed or was skipped"},
+        "status": {"enum": ["refused", "no candidate", "not built", "built", "build failed",
+                            "error", "skipped"]},
+        "bounds": {"type": "object", "additionalProperties": {"$ref": "#/$defs/rational"}},
+        "theorem": {"type": ["string", "null"]},
+        "file": {"type": ["string", "null"]},
+        "search_seconds": {"type": ["number", "null"]},
+        "kernel_seconds": {"type": ["number", "null"]},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,1276 @@
+{
+ "meta": {
+  "date": "2026-11-11",
+  "rumoca": "rumoca 0.10.3",
+  "rumoca_bin": "/home/micah/.cargo/bin/rumoca",
+  "pinned": "/home/micah/Research/development/rumoca/lean_target/rumoca-dynacert-pinned",
+  "pinned_version": "rumoca 0.10.1",
+  "omc": "OpenModelica 1.26.1",
+  "msl": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0",
+  "cp_public": "/home/micah/Research/development/modelica_models",
+  "cp_full": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+ },
+ "results": [
+  {
+   "candidate": {
+    "id": "probe.ArrayFnPow",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/ArrayFnPow.mo",
+    "model": "ArrayFnPow",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/ArrayFnPow.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03824472427368164
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 0.04020071029663086,
+     "wrapped_inputs": 0,
+     "error": "   [EL005] invalid Solve IR contract: pure-call argument or slot interface is\n  \u2502 invalid",
+     "construct": "function calls in the solve IR"
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.11469769477844238,
+     "fn_modules": 1,
+     "lean_lines": 92
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.08135294914245605
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.43628478050231934,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.Arrays",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Arrays.mo",
+    "model": "Arrays",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Arrays.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04882168769836426
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.08894109725952148,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.1526501178741455,
+     "fn_modules": 0,
+     "lean_lines": 99
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.11582231521606445
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.20420336723327637,
+     "equations": 9,
+     "variables": 9
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.AssertParam",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/AssertParam.mo",
+    "model": "AssertParam",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/AssertParam.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03587222099304199
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.08701467514038086,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.09134268760681152,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.07065439224243164,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.41288328170776367,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.AssertState",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/AssertState.mo",
+    "model": "AssertState",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/AssertState.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.05418872833251953
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.07433891296386719,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.16425633430480957,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.07966828346252441,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.25151586532592773,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.BoolParam",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/BoolParam.mo",
+    "model": "BoolParam",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/BoolParam.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.1270277500152588
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.13167309761047363,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.18585705757141113,
+     "error": "   template render error: unsupported-feature:lean-dae-scalar:boolean\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/BoolParam.mo:4:13]\n 3 \u2502   Real x(start = 1, fixed = true);\n 4 \u2502   parameter Boolean flag = true;\n   \u00b7             \u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\n   \u00b7                   \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.07734394073486328,
+     "error": "   template render error: unsupported-feature:sympy-dae-scalar:boolean\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/BoolParam.mo:4:13]\n 3 \u2502   Real x(start = 1, fixed = true);\n 4 \u2502   parameter Boolean flag = true;\n   \u00b7             \u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\n   \u00b7                   \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.30970048904418945,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.Conn",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Conn.mo",
+    "model": "Conn",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Conn.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.14821743965148926
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.20038461685180664,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.11490583419799805,
+     "fn_modules": 0,
+     "lean_lines": 112
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.20651507377624512
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.20815277099609375,
+     "equations": 11,
+     "variables": 11
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.Delay",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Delay.mo",
+    "model": "Delay",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Delay.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.13383269309997559
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.037920236587524414,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.050958871841430664,
+     "error": "   unsupported-feature:runtime_events: Target 'lean-dae' does not support\n  \u2502 feature 'runtime_events': delay-history or terminal-event runtime support\n  \u2502 is required (see `rumoca targets` for a target supporting the\n  \u2502 'runtime_events' column)",
+     "construct": "other"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.05293464660644531,
+     "error": "   unsupported-feature:runtime_events: Target 'sympy-dae' does not support\n  \u2502 feature 'runtime_events': delay-history or terminal-event runtime support\n  \u2502 is required (see `rumoca targets` for a target supporting the\n  \u2502 'runtime_events' column)",
+     "construct": "other"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.23926615715026855,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.DerOfExpr",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/DerOfExpr.mo",
+    "model": "DerOfExpr",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/DerOfExpr.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": false,
+     "seconds": 0.04678177833557129,
+     "error": "   [ED019] unsupported Flat semantic owner `derivative expression`: der(...)\n  \u2502 must have exactly one resolved variable-reference operand\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/DerOfExpr.mo:6:3]\n 5 \u2502   b = 2*a;\n 6 \u2502   der(a + b) = -a;\n   \u00b7   \u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500",
+     "construct": "other"
+    },
+    "simulate": {
+     "ok": false,
+     "skipped": "compile failed"
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.05147123336791992,
+     "error": "   [ED019] unsupported Flat semantic owner `derivative expression`: der(...)\n  \u2502 must have exactly one resolved variable-reference operand\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/DerOfExpr.mo:6:3]\n 5 \u2502   b = 2*a;\n 6 \u2502   der(a + b) = -a;\n   \u00b7   \u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500",
+     "construct": "other"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.08286142349243164,
+     "error": "   [ED019] unsupported Flat semantic owner `derivative expression`: der(...)\n  \u2502 must have exactly one resolved variable-reference operand\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/DerOfExpr.mo:6:3]\n 5 \u2502   b = 2*a;\n 6 \u2502   der(a + b) = -a;\n   \u00b7   \u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500",
+     "construct": "other"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.25907278060913086,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.Enum",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Enum.mo",
+    "model": "Enum",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Enum.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04442763328552246
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.04547762870788574,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.09469223022460938,
+     "error": "   template render error: unsupported-feature:lean-dae-scalar:enumeration\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Enum.mo:3:13]\n 2 \u2502   type Mode = enumeration(fast, slow);\n 3 \u2502   parameter Mode mode = Mode.fast;\n   \u00b7             \u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\n   \u00b7                 \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.07974410057067871,
+     "error": "   template render error: unsupported-feature:sympy-dae-scalar:enumeration\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Enum.mo:3:13]\n 2 \u2502   type Mode = enumeration(fast, slow);\n 3 \u2502   parameter Mode mode = Mode.fast;\n   \u00b7             \u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\n   \u00b7                 \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.2878749370574951,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.Ext",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Ext.mo",
+    "model": "Ext",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Ext.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03859424591064453
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 0.06795883178710938,
+     "wrapped_inputs": 0,
+     "error": "   [EL005] invalid Solve IR contract: pure-call argument or slot interface is\n  \u2502 invalid",
+     "construct": "function calls in the solve IR"
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.1342148780822754,
+     "error": "   unsupported-feature:external_functions: Target 'lean-dae' does not support\n  \u2502 feature 'external_functions': external declarations present (see `rumoca\n  \u2502 targets` for a target supporting the 'external_functions' column)",
+     "construct": "external functions"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.0857534408569336,
+     "error": "   unsupported-feature:external_functions: Target 'sympy-dae' does not support\n  \u2502 feature 'external_functions': external declarations present (see `rumoca\n  \u2502 targets` for a target supporting the 'external_functions' column)",
+     "construct": "external functions"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.21865630149841309,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.FnAlgorithm",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/FnAlgorithm.mo",
+    "model": "FnAlgorithm",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/FnAlgorithm.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.06245708465576172
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.08808636665344238,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.19883251190185547,
+     "fn_modules": 1,
+     "lean_lines": 92
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0648491382598877
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.10265398025512695,
+     "equations": 6,
+     "variables": 6
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.ForLoopIf",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/ForLoopIf.mo",
+    "model": "ForLoopIf",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/ForLoopIf.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.06641864776611328
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.07339811325073242,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.12201380729675293,
+     "fn_modules": 0,
+     "lean_lines": 93
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.04013681411743164
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.2079319953918457,
+     "equations": 4,
+     "variables": 4
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.IfExpr",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IfExpr.mo",
+    "model": "IfExpr",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IfExpr.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.044090986251831055
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.0536191463470459,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.05594801902770996,
+     "fn_modules": 0,
+     "lean_lines": 91
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.10346722602844238
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.15106987953186035,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.IfNoEventCond",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IfNoEventCond.mo",
+    "model": "IfNoEventCond",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IfNoEventCond.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.08736729621887207
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.07986283302307129,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.19933438301086426,
+     "fn_modules": 0,
+     "lean_lines": 91
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.16988682746887207
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.2823755741119385,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.InitialEquation",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/InitialEquation.mo",
+    "model": "InitialEquation",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/InitialEquation.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.10389041900634766
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.14290809631347656,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.12667369842529297,
+     "error": "   unsupported-feature:initialization: Target 'lean-dae' does not support\n  \u2502 feature 'initialization': initial equations present (see `rumoca targets`\n  \u2502 for a target supporting the 'initialization' column)",
+     "construct": "initial equations"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.12143826484680176,
+     "error": "   unsupported-feature:initialization: Target 'sympy-dae' does not support\n  \u2502 feature 'initialization': initial equations present (see `rumoca targets`\n  \u2502 for a target supporting the 'initialization' column)",
+     "construct": "initial equations"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.2717163562774658,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.IntPar",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IntPar.mo",
+    "model": "IntPar",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IntPar.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.06540727615356445
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.12894916534423828,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.3224620819091797,
+     "error": "   template render error: unsupported-feature:lean-dae-scalar:integer\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IntPar.mo:2:13]\n 1 \u2502 model IntPar\n 2 \u2502   parameter Integer n = 3;\n   \u00b7             \u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\n   \u00b7                 \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.08904242515563965,
+     "error": "   template render error: unsupported-feature:sympy-dae-scalar:integer\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/IntPar.mo:2:13]\n 1 \u2502 model IntPar\n 2 \u2502   parameter Integer n = 3;\n   \u00b7             \u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\n   \u00b7                 \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.30814385414123535,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.MatrixConcat",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MatrixConcat.mo",
+    "model": "MatrixConcat",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MatrixConcat.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.09905600547790527
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.11994767189025879,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.1014258861541748,
+     "error": "   template render error: unsupported-feature:lean-dae-array-\n  \u2502 builtin:promoted_cat1\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MatrixConcat.mo:2:29]\n 1 \u2502 model MatrixConcat\n 2 \u2502   parameter Real J[2, 2] = [2, 0.1; 0.1, 2];\n   \u00b7                             \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500",
+     "construct": "lean-dae: array builtins"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.04790830612182617,
+     "error": "   template render error: unsupported-feature:sympy-dae-array-\n  \u2502 builtin:promoted_cat1\n   \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MatrixConcat.mo:2:29]\n 1 \u2502 model MatrixConcat\n 2 \u2502   parameter Real J[2, 2] = [2, 0.1; 0.1, 2];\n   \u00b7                             \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500",
+     "construct": "lean-dae: array builtins"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.4056999683380127,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.MaxExpr",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MaxExpr.mo",
+    "model": "MaxExpr",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MaxExpr.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04105401039123535
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.04130744934082031,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.15622401237487793,
+     "fn_modules": 0,
+     "lean_lines": 91
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.17958927154541016
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.1810164451599121,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.MultiOut",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MultiOut.mo",
+    "model": "MultiOut",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MultiOut.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.12689447402954102
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.14888978004455566,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.2416841983795166,
+     "error": "   template render error: unsupported-feature:lean-dae-multiple-outputs\n    \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MultiOut.mo:13:12]\n 12 \u2502 equation\n 13 \u2502   (a, b) = f(x);\n    \u00b7            \u2500\u2500\u252c\u2500\n    \u00b7              \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: functions with several outputs"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.07516646385192871,
+     "error": "   template render error: unsupported-feature:sympy-dae-multiple-outputs\n    \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/MultiOut.mo:2:12]\n  1 \u2502     model MultiOut\n  2 \u2502 \u256d\u2500\u25b6   function f\n  3 \u2502 \u2502       input Real x;\n  4 \u2502 \u2502       output Real a;",
+     "construct": "lean-dae: functions with several outputs"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.18980669975280762,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.NoEventIf",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/NoEventIf.mo",
+    "model": "NoEventIf",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/NoEventIf.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.0523989200592041
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.03958296775817871,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.10234498977661133,
+     "fn_modules": 0,
+     "lean_lines": 91
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.08025670051574707
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.2634589672088623,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.NoEventMax",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/NoEventMax.mo",
+    "model": "NoEventMax",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/NoEventMax.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.033074140548706055
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.10170888900756836,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.11604118347167969,
+     "fn_modules": 0,
+     "lean_lines": 91
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.0869302749633789
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.29302000999450684,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.Rec",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Rec.mo",
+    "model": "Rec",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Rec.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.10012674331665039
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.16200757026672363,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.3273191452026367,
+     "fn_modules": 0,
+     "lean_lines": 92
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.06189370155334473
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.09818243980407715,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.RecFn",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/RecFn.mo",
+    "model": "RecFn",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/RecFn.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.04780888557434082
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.06989765167236328,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.3072514533996582,
+     "error": "   template render error: unsupported-feature:lean-dae-expression:field\n    \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/RecFn.mo:15:3]\n 14 \u2502 equation\n 15 \u2502   s = f(x);\n    \u00b7   \u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\n    \u00b7       \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: expression form"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.04977226257324219,
+     "error": "   template render error: unsupported-feature:sympy-dae-expression:record\n    \u256d\u2500[/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/RecFn.mo:10:10]\n  9 \u2502   algorithm\n 10 \u2502     s := S(a = x, b = 2*x);\n    \u00b7          \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    \u00b7                  \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: expression form"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.10303735733032227,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.RecVar",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/RecVar.mo",
+    "model": "RecVar",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/RecVar.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.13395905494689941
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.06497955322265625,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.1251678466796875,
+     "fn_modules": 0,
+     "lean_lines": 93
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.028052806854248047
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.09627747535705566,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.Redecl",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Redecl.mo",
+    "model": "Redecl",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/Redecl.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.021949052810668945
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.024483680725097656,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.07608485221862793,
+     "fn_modules": 0,
+     "lean_lines": 94
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.11010169982910156
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.17933106422424316,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.TimeEvent",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/TimeEvent.mo",
+    "model": "TimeEvent",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/TimeEvent.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.028460264205932617
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.037973642349243164,
+     "wrapped_inputs": 0,
+     "points": 502,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.1012732982635498,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.07524299621582031,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.19714069366455078,
+     "equations": 1,
+     "variables": 1
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.WhenReinit",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/WhenReinit.mo",
+    "model": "WhenReinit",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/WhenReinit.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.018818140029907227
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.0309145450592041,
+     "wrapped_inputs": 0,
+     "points": 505,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.17793941497802734,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.10273265838623047,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.20023298263549805,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "probe.WhenSample",
+    "group": "construct probes",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/WhenSample.mo",
+    "model": "WhenSample",
+    "roots": [],
+    "omc": [
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/probes/WhenSample.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.03476428985595703
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.04016828536987305,
+     "wrapped_inputs": 0,
+     "points": 511,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.040555715560913086,
+     "error": "   unsupported-feature:clocks: Target 'lean-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.036692142486572266,
+     "error": "   unsupported-feature:clocks: Target 'sympy-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.2147979736328125,
+     "equations": 2,
+     "variables": 2
+    }
+   },
+   "inputs": []
+  }
+ ]
+}

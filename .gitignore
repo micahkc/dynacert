@@ -1,5 +1,8 @@
-/.lake
+.lake/
 __pycache__/
 *.pyc
 *.egg-info/
+/build/
+/out/
 .pytest_cache/
+.docker-stage/

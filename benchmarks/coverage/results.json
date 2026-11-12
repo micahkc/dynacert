@@ -1,0 +1,1375 @@
+{
+ "meta": {
+  "date": "2026-11-11",
+  "rumoca": "rumoca 0.10.3",
+  "rumoca_bin": "/home/micah/.cargo/bin/rumoca",
+  "pinned": "/home/micah/Research/development/rumoca/lean_target/rumoca-dynacert-pinned",
+  "pinned_version": "rumoca 0.10.1",
+  "omc": "OpenModelica 1.26.1",
+  "msl": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0",
+  "cp_public": "/home/micah/Research/development/modelica_models",
+  "cp_full": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+ },
+ "results": [
+  {
+   "candidate": {
+    "id": "CP.RigidBody.QuadrotorSIL",
+    "group": "CogniPilot (public)",
+    "file": "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+    "model": "RigidBody.Examples.QuadrotorSIL",
+    "roots": [
+     "/home/micah/Research/development/modelica_models"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroup/package.mo",
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+     "/home/micah/Research/development/modelica_models/Geodesy/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.29609060287475586
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.38559985160827637,
+     "wrapped_inputs": 1,
+     "points": 503,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.62445068359375,
+     "error": "   template render error: unsupported-feature:lean-dae-array-\n  \u2502 builtin:promoted_cat1\n    \u256d\u2500[/home/micah/Research/development/modelica_models/RigidBody/package.mo:12:7]\n 11 \u2502         parameter Real J[3, 3] = [\n 12 \u2502 \u256d\u2500\u25b6       ixx, ixy, ixz;\n 13 \u2502 \u2502         ixy, iyy, iyz;",
+     "construct": "lean-dae: array builtins"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.24520134925842285,
+     "error": "   template render error: unsupported-feature:sympy-dae-array-\n  \u2502 builtin:promoted_cat1\n    \u256d\u2500[/home/micah/Research/development/modelica_models/RigidBody/package.mo:12:7]\n 11 \u2502         parameter Real J[3, 3] = [\n 12 \u2502 \u256d\u2500\u25b6       ixx, ixy, ixz;\n 13 \u2502 \u2502         ixy, iyy, iyz;",
+     "construct": "lean-dae: array builtins"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.14734530448913574,
+     "equations": 196,
+     "variables": 196
+    }
+   },
+   "inputs": [
+    "omega_cmd:real[4]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.RigidBody.RoverPlant",
+    "group": "CogniPilot (public)",
+    "file": "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+    "model": "RigidBody.Examples.RoverPlant",
+    "roots": [
+     "/home/micah/Research/development/modelica_models"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroup/package.mo",
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+     "/home/micah/Research/development/modelica_models/Geodesy/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.2244737148284912
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.3427712917327881,
+     "wrapped_inputs": 2,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.39075350761413574,
+     "error": "   template render error: unsupported-feature:lean-dae-array-\n  \u2502 builtin:promoted_cat1\n    \u256d\u2500[/home/micah/Research/development/modelica_models/RigidBody/package.mo:12:7]\n 11 \u2502         parameter Real J[3, 3] = [\n 12 \u2502 \u256d\u2500\u25b6       ixx, ixy, ixz;\n 13 \u2502 \u2502         ixy, iyy, iyz;",
+     "construct": "lean-dae: array builtins"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.21369600296020508,
+     "error": "   template render error: unsupported-feature:sympy-dae-array-\n  \u2502 builtin:promoted_cat1\n    \u256d\u2500[/home/micah/Research/development/modelica_models/RigidBody/package.mo:12:7]\n 11 \u2502         parameter Real J[3, 3] = [\n 12 \u2502 \u256d\u2500\u25b6       ixx, ixy, ixz;\n 13 \u2502 \u2502         ixy, iyy, iyz;",
+     "construct": "lean-dae: array builtins"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.14370346069335938,
+     "equations": 90,
+     "variables": 90
+    }
+   },
+   "inputs": [
+    "steering:real",
+    "throttle:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.RigidBody.FixedWingPlant",
+    "group": "CogniPilot (public)",
+    "file": "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+    "model": "RigidBody.Examples.FixedWingPlant",
+    "roots": [
+     "/home/micah/Research/development/modelica_models"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroup/package.mo",
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+     "/home/micah/Research/development/modelica_models/Geodesy/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.1884443759918213
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.26944851875305176,
+     "wrapped_inputs": 4,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.3024461269378662,
+     "error": "   template render error: unsupported-feature:lean-dae-array-\n  \u2502 builtin:promoted_cat1\n    \u256d\u2500[/home/micah/Research/development/modelica_models/RigidBody/package.mo:12:7]\n 11 \u2502         parameter Real J[3, 3] = [\n 12 \u2502 \u256d\u2500\u25b6       ixx, ixy, ixz;\n 13 \u2502 \u2502         ixy, iyy, iyz;",
+     "construct": "lean-dae: array builtins"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.239302396774292,
+     "error": "   template render error: unsupported-feature:sympy-dae-array-\n  \u2502 builtin:promoted_cat1\n    \u256d\u2500[/home/micah/Research/development/modelica_models/RigidBody/package.mo:12:7]\n 11 \u2502         parameter Real J[3, 3] = [\n 12 \u2502 \u256d\u2500\u25b6       ixx, ixy, ixz;\n 13 \u2502 \u2502         ixy, iyy, iyz;",
+     "construct": "lean-dae: array builtins"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.14283370971679688,
+     "equations": 102,
+     "variables": 102
+    }
+   },
+   "inputs": [
+    "aileron:real",
+    "elevator:real",
+    "throttle:real",
+    "rudder:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.LieGroup.SO3.Quaternion",
+    "group": "CogniPilot (public)",
+    "file": "/home/micah/Research/development/modelica_models/LieGroup/package.mo",
+    "model": "LieGroup.SO3.Quaternion",
+    "roots": [
+     "/home/micah/Research/development/modelica_models"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroup/package.mo",
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+     "/home/micah/Research/development/modelica_models/Geodesy/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.13638830184936523
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.19524335861206055,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.25302648544311523,
+     "fn_modules": 3,
+     "lean_lines": 106
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.14933276176452637
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.12907767295837402,
+     "equations": 17,
+     "variables": 17
+    }
+   },
+   "inputs": [
+    "omega:real[3]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.LieGroupsAttitude",
+    "group": "CogniPilot (public)",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/harness/LieGroupsAttitude.mo",
+    "model": "LieGroupsAttitude",
+    "roots": [
+     "/home/micah/Research/development/modelica_models"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroup/package.mo",
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+     "/home/micah/Research/development/modelica_models/Geodesy/package.mo",
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/harness/LieGroupsAttitude.mo"
+    ],
+    "T": 1.0,
+    "note": "harness model calling the library's functions"
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": -0.5407707691192627
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.42955541610717773,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.4320211410522461,
+     "fn_modules": 7,
+     "lean_lines": 108
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.20679473876953125
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.12431788444519043,
+     "equations": 29,
+     "variables": 29
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "CP.GeodesyTrack",
+    "group": "CogniPilot (public)",
+    "file": "/home/micah/Research/development/dynacert2/benchmarks/coverage/harness/GeodesyTrack.mo",
+    "model": "GeodesyTrack",
+    "roots": [
+     "/home/micah/Research/development/modelica_models"
+    ],
+    "omc": [
+     "/home/micah/Research/development/modelica_models/LieGroup/package.mo",
+     "/home/micah/Research/development/modelica_models/LieGroups/package.mo",
+     "/home/micah/Research/development/modelica_models/RigidBody/package.mo",
+     "/home/micah/Research/development/modelica_models/Geodesy/package.mo",
+     "/home/micah/Research/development/dynacert2/benchmarks/coverage/harness/GeodesyTrack.mo"
+    ],
+    "T": 1.0,
+    "note": "harness model calling the library's functions"
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": -0.5680673122406006
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.1675868034362793,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": true,
+     "seconds": 0.17760586738586426,
+     "fn_modules": 1,
+     "lean_lines": 92
+    },
+    "sympy": {
+     "ok": true,
+     "seconds": 0.15020012855529785
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.1502375602722168,
+     "equations": 3,
+     "variables": 3
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "CP.Vehicles.Templates.QuadrotorPlant",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo",
+    "model": "Vehicles.Templates.QuadrotorPlant",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 1.1305632591247559
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 1.0080680847167969,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 1.2984769344329834,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.9000439643859863,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.40529537200927734,
+     "equations": 202,
+     "variables": 202
+    }
+   },
+   "inputs": [
+    "omega_cmd:real[4]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.Vehicles.Rdd2.LogLinearController",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo",
+    "model": "Vehicles.Rdd2.LogLinearController",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.8803606033325195
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 1.0308735370635986,
+     "wrapped_inputs": 8,
+     "points": 601,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 1.072838306427002,
+     "error": "   unsupported-feature:clocks: Target 'lean-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 1.0501577854156494,
+     "error": "   unsupported-feature:clocks: Target 'sympy-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.41524195671081543,
+     "equations": 55,
+     "variables": 55
+    }
+   },
+   "inputs": [
+    "positionWorld:real[3]",
+    "velocityWorld:real[3]",
+    "quaternionWorldBody:real[4]",
+    "positionReferenceWorld:real[3]",
+    "velocityReferenceWorld:real[3]",
+    "accelerationReferenceWorld:real[3]",
+    "headingQuaternionReference:real[4]",
+    "resetIntegral:boolean"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.Vehicles.Rdd2.Plant",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo",
+    "model": "Vehicles.Rdd2.Plant",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 1.0747807025909424
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 1.6807823181152344,
+     "wrapped_inputs": 1,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 1.2957537174224854,
+     "error": "   template render error: unsupported-feature:lean-dae-role:discrete_value\n   \u256d\u2500[/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo:8:5]\n 7 \u2502     \"Calibrated inertial packet in body Forward-Left-Up axes\"\n 8 \u2502     Boolean valid \"True when the sample can be used\";\n   \u00b7     \u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7           \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: variable role (discrete / Integer / Boolean)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 1.055999994277954,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.3676266670227051,
+     "equations": 429,
+     "variables": 429
+    }
+   },
+   "inputs": [
+    "commands.motor:real[4]"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.Vehicles.Rdd2.WaypointVehicleSystem",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo",
+    "model": "Vehicles.Rdd2.WaypointVehicleSystem",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 2.907472610473633
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 24.942325353622437,
+     "wrapped_inputs": 0,
+     "points": 2021,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 2.089909076690674,
+     "error": "   [ED019] unsupported Flat semantic owner `function conditional`:\n  \u2502 `LLBS.so3Log` leaves output `phi` without a definition on some branch\n    \u256d\u2500[/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo:93:7]\n 92 \u2502     if th < 1e-6 then\n 93 \u2502       phi := vee(0.5*(R - transpose(R)));\n    \u00b7       \u2500\u252c\u2500",
+     "construct": "function output unassigned on a branch"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 1.4828331470489502,
+     "error": "   [ED019] unsupported Flat semantic owner `function conditional`:\n  \u2502 `LLBS.so3Log` leaves output `phi` without a definition on some branch\n    \u256d\u2500[/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo:93:7]\n 92 \u2502     if th < 1e-6 then\n 93 \u2502       phi := vee(0.5*(R - transpose(R)));\n    \u00b7       \u2500\u252c\u2500",
+     "construct": "function output unassigned on a branch"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 3.030982494354248,
+     "equations": 2338,
+     "variables": 2338
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "CP.Vehicles.Templates.FixedWingPlant",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo",
+    "model": "Vehicles.Templates.FixedWingPlant",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.9069156646728516
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 1.1528370380401611,
+     "wrapped_inputs": 4,
+     "points": 509,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 1.0504827499389648,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.6636691093444824,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.345473051071167,
+     "equations": 247,
+     "variables": 247
+    }
+   },
+   "inputs": [
+    "ail:real",
+    "elev:real",
+    "rud:real",
+    "thr:real"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "CP.Vehicles.Cubs2.ClosedLoopVehicle",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo",
+    "model": "Vehicles.Cubs2.ClosedLoopVehicle",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 1.040724515914917
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 3.1549177169799805,
+     "wrapped_inputs": 0,
+     "points": 809,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 1.9353666305541992,
+     "error": "   unsupported-feature:clocks: Target 'lean-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 1.074282169342041,
+     "error": "   unsupported-feature:clocks: Target 'sympy-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.42345142364501953,
+     "equations": 639,
+     "variables": 639
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "CP.Tests.LieGroupsTests",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+    "model": "Tests.LieGroupsTests",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": "assertion-based test model"
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 1.4524452686309814
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 1.0792121887207031,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 1.2784337997436523,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 1.0236563682556152,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.41579413414001465,
+     "equations": 263,
+     "variables": 263
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "CP.Tests.GeodesyTests",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+    "model": "Tests.GeodesyTests",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": "assertion-based test model"
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.9802405834197998
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.791731595993042,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 1.1547691822052002,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.7917754650115967,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.4466118812561035,
+     "equations": 0,
+     "variables": 0
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "CP.Tests.LogLinearTests",
+    "group": "CogniPilot (full tree)",
+    "file": "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+    "model": "Tests.LogLinearTests",
+    "roots": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W"
+    ],
+    "omc": [
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Avionics/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Control/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Estimation/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/FohVerification/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Geodesy/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LLBS/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LieGroups/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/LinearAlgebra/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/MathUtilities/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Planning/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Polynomials/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/RigidBody/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Tests/package.mo",
+     "/home/micah/Research/development/backstepping/cognipilot/modelica_models_W/Vehicles/package.mo"
+    ],
+    "T": 1.0,
+    "note": "assertion-based test model"
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 0.8810679912567139
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 0.8298430442810059,
+     "wrapped_inputs": 0,
+     "points": 601,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 0.9989809989929199,
+     "error": "   unsupported-feature:clocks: Target 'lean-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 0.5108938217163086,
+     "error": "   unsupported-feature:clocks: Target 'sympy-dae' does not support feature\n  \u2502 'clocks': clock partition entries present (see `rumoca targets` for a\n  \u2502 target supporting the 'clocks' column)",
+     "construct": "clocks (when sample(...) partitions)"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.3920001983642578,
+     "equations": 55,
+     "variables": 55
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.PID_Controller",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Blocks.Examples.PID_Controller",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 10.428843021392822
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 7.635281562805176,
+     "wrapped_inputs": 0,
+     "points": 509,
+     "t_end": 4.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 7.426781177520752,
+     "error": "   unsupported-feature:initialization: Target 'lean-dae' does not support\n  \u2502 feature 'initialization': initial equations present (see `rumoca targets`\n  \u2502 for a target supporting the 'initialization' column)",
+     "construct": "initial equations"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 7.445573806762695,
+     "error": "   unsupported-feature:initialization: Target 'sympy-dae' does not support\n  \u2502 feature 'initialization': initial equations present (see `rumoca targets`\n  \u2502 for a target supporting the 'initialization' column)",
+     "construct": "initial equations"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.5253665447235107,
+     "equations": 89,
+     "variables": 89
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.Filter",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Blocks.Examples.Filter",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": false,
+     "seconds": 7.058303117752075,
+     "error": "   [ED019] unsupported Flat semantic owner `function loop domain`: a `while`\n  \u2502 loop of\n  \u2502 `Modelica.Blocks.Continuous.Internal.Filter.Utilities.normalizationFactor.\n  \u2502 findInterval` has no translation-time iteration bound: its condition reads\n  \u2502 a value no translation-time constant or guard bounds (a run-time value, or\n  \u2502 a tunable parameter passed to the function, which stays settable, MLS",
+     "construct": "while loop without a static bound (function)"
+    },
+    "simulate": {
+     "ok": false,
+     "skipped": "compile failed"
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 9.919316053390503,
+     "error": "   [ED019] unsupported Flat semantic owner `function statement`:\n  \u2502 `Modelica.Blocks.Continuous.Internal.Filter.Utilities.normalizationFactor.\n  \u2502 findInterval` contains a statement without a checked DAE owner\n      \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Blocks/Continuous.mo:4019:22]\n 4018 \u2502             else\n 4019 \u2502                while residue >= 0 loop",
+     "construct": "function statement without a DAE owner (while)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 5.9269795417785645,
+     "error": "   [ED019] unsupported Flat semantic owner `function statement`:\n  \u2502 `Modelica.Blocks.Continuous.Internal.Filter.Utilities.normalizationFactor.\n  \u2502 findInterval` contains a statement without a checked DAE owner\n      \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Blocks/Continuous.mo:4019:22]\n 4018 \u2502             else\n 4019 \u2502                while residue >= 0 loop",
+     "construct": "function statement without a DAE owner (while)"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.65916109085083,
+     "equations": 34,
+     "variables": 34
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.First",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Mechanics.Rotational.Examples.First",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 10.823106288909912
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 7.447935104370117,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 10.076811075210571,
+     "error": "   template render error: unsupported-feature:lean-dae-scalar:boolean\n   \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Mechanics/Rotational/Interfaces/PartialElementaryOneFlangeAndSupport2.mo:4:13]\n 3 \u2502   \"Partial model for a component with one rotational 1-dim. shaft flange and a support used for textual modeling, i.e., for elementary models\"\n 4 \u2502   parameter Boolean useSupport=false\n   \u00b7             \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                      \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 5.52341890335083,
+     "error": "   template render error: unsupported-feature:sympy-dae-scalar:boolean\n   \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Mechanics/Rotational/Interfaces/PartialElementaryOneFlangeAndSupport2.mo:4:13]\n 3 \u2502   \"Partial model for a component with one rotational 1-dim. shaft flange and a support used for textual modeling, i.e., for elementary models\"\n 4 \u2502   parameter Boolean useSupport=false\n   \u00b7             \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                      \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.4290082454681396,
+     "equations": 54,
+     "variables": 54
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.CoupledClutches",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Mechanics.Rotational.Examples.CoupledClutches",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 6.484065055847168
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 7.053416013717651,
+     "wrapped_inputs": 0,
+     "error": "   [EX002] external C function\n  \u2502 `Modelica.Blocks.Tables.Internal.getTable1DValueNoDer2` calls\n  \u2502 `ModelicaStandardTables_CombiTable1D_getValue`, which this runtime cannot\n  \u2502 execute",
+     "construct": "external functions / tables"
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 8.51376986503601,
+     "error": "   [ED001] unbalanced model: 115 equations, 112 unknowns (balance = 3);\n  \u2502 unknowns[state=14 algebraic=79 output=4 discrete_real=0 discrete_value=15]\n  \u2502 equations[continuous=100 discrete_real=0 b1c_definition=15]\n   \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Mechanics/Rotational/Examples/CoupledClutches.mo:2:7]\n 1 \u2502 within Modelica.Mechanics.Rotational.Examples;\n 2 \u2502 model CoupledClutches \"Drive train with 3 dynamically coupled clutches\"",
+     "construct": "when / pre / discrete equations (unbalanced in the DAE)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 3.820945978164673,
+     "error": "   [ED001] unbalanced model: 115 equations, 112 unknowns (balance = 3);\n  \u2502 unknowns[state=14 algebraic=79 output=4 discrete_real=0 discrete_value=15]\n  \u2502 equations[continuous=100 discrete_real=0 b1c_definition=15]\n   \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Mechanics/Rotational/Examples/CoupledClutches.mo:2:7]\n 1 \u2502 within Modelica.Mechanics.Rotational.Examples;\n 2 \u2502 model CoupledClutches \"Drive train with 3 dynamically coupled clutches\"",
+     "construct": "when / pre / discrete equations (unbalanced in the DAE)"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.549022912979126,
+     "equations": 106,
+     "variables": 106
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.SignConvention",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Mechanics.Translational.Examples.SignConvention",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 7.949803590774536
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 5.988649845123291,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 10.55617070198059,
+     "error": "   template render error: unsupported-feature:lean-dae-scalar:boolean\n   \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Mechanics/Translational/Interfaces/PartialElementaryOneFlangeAndSupport2.mo:4:13]\n 3 \u2502   \"Partial model for a component with one translational 1-dim. shaft flange and a support used for textual modeling, i.e., for elementary models\"\n 4 \u2502   parameter Boolean useSupport=false\n   \u00b7             \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                      \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 6.531596899032593,
+     "error": "   template render error: unsupported-feature:sympy-dae-scalar:boolean\n   \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Mechanics/Translational/Interfaces/PartialElementaryOneFlangeAndSupport2.mo:4:13]\n 3 \u2502   \"Partial model for a component with one translational 1-dim. shaft flange and a support used for textual modeling, i.e., for elementary models\"\n 4 \u2502   parameter Boolean useSupport=false\n   \u00b7             \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                      \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: Integer / Boolean / String / enumeration variables"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.2389824390411377,
+     "equations": 41,
+     "variables": 41
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.ChuaCircuit",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Electrical.Analog.Examples.ChuaCircuit",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 9.286881685256958
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 6.410260438919067,
+     "wrapped_inputs": 0,
+     "points": 693,
+     "t_end": 50000.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 8.416574239730835,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 5.59879469871521,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.319941520690918,
+     "equations": 44,
+     "variables": 44
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.DCPM_Start",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Electrical.Machines.Examples.DCMachines.DCPM_Start",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 7.405775785446167
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 4.705911636352539,
+     "wrapped_inputs": 0,
+     "points": 504,
+     "t_end": 2.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 6.2234108448028564,
+     "error": "   template render error: invalid operation: unsupported-feature:lean-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:479)\n     \u256d\u2500[inline:479:1]\n 478 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 4.060283184051514,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.0901210308074951,
+     "equations": 200,
+     "variables": 200
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.TwoMasses",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Thermal.HeatTransfer.Examples.TwoMasses",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 7.04900336265564
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 5.131272792816162,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 1.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 7.977718114852905,
+     "error": "   unsupported-feature:initialization: Target 'lean-dae' does not support\n  \u2502 feature 'initialization': initial equations present (see `rumoca targets`\n  \u2502 for a target supporting the 'initialization' column)",
+     "construct": "initial equations"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 4.231431245803833,
+     "error": "   unsupported-feature:initialization: Target 'sympy-dae' does not support\n  \u2502 feature 'initialization': initial equations present (see `rumoca targets`\n  \u2502 for a target supporting the 'initialization' column)",
+     "construct": "initial equations"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 0.87831711769104,
+     "equations": 20,
+     "variables": 20
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.DoublePendulum",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Mechanics.MultiBody.Examples.Elementary.DoublePendulum",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 7.733079671859741
+    },
+    "simulate": {
+     "ok": true,
+     "seconds": 8.719026565551758,
+     "wrapped_inputs": 0,
+     "points": 501,
+     "t_end": 3.0
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 9.562110185623169,
+     "error": "   template render error: unsupported-feature:lean-dae-role:discrete_value\n    \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Mechanics/MultiBody/package.mo:52:9]\n 51 \u2502     annotation (Dialog(tab=\"Animation\", group=\"if animateWorld = true\", enable=enableAnimation and animateWorld));\n 52 \u2502   input Types.Color axisColor_x=Modelica.Mechanics.MultiBody.Types.Defaults.FrameColor\n    \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    \u00b7                    \u2570\u2500\u2500 error here",
+     "construct": "lean-dae: variable role (discrete / Integer / Boolean)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 5.582985877990723,
+     "error": "   template render error: invalid operation: unsupported-feature:sympy-dae-\n  \u2502 events: when/reinit/pre/sample, time events, discrete variables, delays\n  \u2502 and clocks are not supported; only if-expressions (continuous-time\n  \u2502 switching) are (in inline:418)\n     \u256d\u2500[inline:418:1]\n 417 \u2502       or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}",
+     "construct": "lean-dae: when / pre / sample / discrete variables / assert"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.2109403610229492,
+     "equations": 1302,
+     "variables": 1302
+    }
+   },
+   "inputs": []
+  },
+  {
+   "candidate": {
+    "id": "MSL.HeatingSystem",
+    "group": "Modelica Standard Library 4.1.0",
+    "file": "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/package.mo",
+    "model": "Modelica.Fluid.Examples.HeatingSystem",
+    "roots": [
+     "/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0"
+    ],
+    "omc": [
+     "MSL"
+    ],
+    "T": null,
+    "note": ""
+   },
+   "stages": {
+    "compile": {
+     "ok": true,
+     "seconds": 13.37465763092041
+    },
+    "simulate": {
+     "ok": false,
+     "seconds": 13.010898113250732,
+     "wrapped_inputs": 0,
+     "error": "   [EL005] DAE structural proof failed: constant call of\n  \u2502 `Modelica.Media.Water.StandardWater.specificHeatCapacityCp` cannot be\n  \u2502 evaluated: function assertion failed: `bpro__cv` is used without a value",
+     "construct": "assert in a function (constant evaluation)"
+    },
+    "lean": {
+     "ok": false,
+     "seconds": 3.053818464279175,
+     "error": "   [EI012] cannot instantiate partial class `Medium.BaseProperties` for\n  \u2502 component `pump.medium`\n     \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Fluid/Interfaces.mo:552:7]\n 551 \u2502\n 552 \u2502       Medium.BaseProperties medium(\n     \u00b7       \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+     "construct": "replaceable Medium package (Modelica.Media)"
+    },
+    "sympy": {
+     "ok": false,
+     "seconds": 2.3126275539398193,
+     "error": "   [EI012] cannot instantiate partial class `Medium.BaseProperties` for\n  \u2502 component `pump.medium`\n     \u256d\u2500[/home/micah/Research/development/rumoca/rumoca/target/msl/ModelicaStandardLibrary-4.1.0/Modelica 4.1.0/Fluid/Interfaces.mo:552:7]\n 551 \u2502\n 552 \u2502       Medium.BaseProperties medium(\n     \u00b7       \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+     "construct": "replaceable Medium package (Modelica.Media)"
+    },
+    "omc": {
+     "ok": true,
+     "seconds": 1.9050285816192627,
+     "equations": 538,
+     "variables": 538
+    }
+   },
+   "inputs": []
+  }
+ ]
+}

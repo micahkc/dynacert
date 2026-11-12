@@ -1,0 +1,436 @@
+{
+ "meta": {
+  "generated": "2026-11-11 15:39",
+  "machine": "micah-Precision-3591",
+  "cora": "CORA CORA v2026.1.0",
+  "julia": "Julia 1.12.5, ReachabilityAnalysis 0.33.0"
+ },
+ "benchmarks": [
+  {
+   "name": "BLDF01",
+   "source": "ARCH-COMP AFF",
+   "n": 48,
+   "inputs": 1,
+   "params": 0,
+   "T": 20.0,
+   "quantity": "max",
+   "output": "y1",
+   "spec": "BDS01: y1 <= 5.1e-3; BDU01: y1 <= 4e-3",
+   "cora": {
+    "tool": "CORA",
+    "name": "BLDF01",
+    "time_s": 4.517492,
+    "bound": 0.005314017320968404,
+    "nsets": 2000,
+    "alg": "standard",
+    "cora": "CORA v2026.1.0",
+    "status": "ok",
+    "peak_rss_mb": 1099.7109375
+   },
+   "cora_bound": 0.005314017320968404,
+   "cora_time_s": 4.517492,
+   "jr": {
+    "alg": "LGG09",
+    "bound": 0.004567308562895787,
+    "delta": 0.002,
+    "name": "BLDF01",
+    "status": "ok",
+    "time_first_s": 3.837381888,
+    "time_s": 0.025643966,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 0.004567308562895787,
+   "jr_time_s": 0.025643966,
+   "dynacert": {
+    "status": "timeout (1200 s)",
+    "search_s": 1200,
+    "float": {
+     "status": "ok",
+     "search_s": 932.3915432989888,
+     "bound_dev": 0.023963451634374817,
+     "y_eq": 0.0,
+     "sup": 0.023963451634374817,
+     "inf": -0.023963451634374817,
+     "alpha": 0.020034665689500034,
+     "certified": false
+    },
+    "tool": "DynaCert"
+   },
+   "dynacert_bound": null,
+   "dynacert_time_s": 1200
+  },
+  {
+   "name": "BLDC01",
+   "source": "ARCH-COMP AFF",
+   "n": 49,
+   "inputs": 0,
+   "params": 0,
+   "T": 20.0,
+   "quantity": "max",
+   "output": "y1",
+   "spec": "BDS01: y1 <= 5.1e-3; BDU01: y1 <= 4e-3",
+   "cora": {
+    "tool": "CORA",
+    "name": "BLDC01",
+    "time_s": 2.414636,
+    "bound": 0.005301559337389161,
+    "nsets": 2000,
+    "alg": "standard",
+    "cora": "CORA v2026.1.0",
+    "status": "ok",
+    "peak_rss_mb": 992.0546875
+   },
+   "cora_bound": 0.005301559337389161,
+   "cora_time_s": 2.414636,
+   "jr": {
+    "alg": "LGG09",
+    "bound": 0.004542651670355595,
+    "delta": 0.002,
+    "name": "BLDC01",
+    "status": "ok",
+    "time_first_s": 0.164825005,
+    "time_s": 0.022290857,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 0.004542651670355595,
+   "jr_time_s": 0.022290857,
+   "dynacert": {
+    "status": "timeout (1200 s)",
+    "search_s": 1200,
+    "float": {
+     "status": "ok",
+     "search_s": 932.3915432989888,
+     "bound_dev": 0.023963451634374817,
+     "y_eq": 0.0,
+     "sup": 0.023963451634374817,
+     "inf": -0.023963451634374817,
+     "alpha": 0.020034665689500034,
+     "certified": false
+    },
+    "tool": "DynaCert",
+    "note": "same LMI problem as BLDF01"
+   },
+   "dynacert_bound": null,
+   "dynacert_time_s": 1200
+  },
+  {
+   "name": "ISSF01",
+   "source": "ARCH-COMP AFF",
+   "n": 270,
+   "inputs": 3,
+   "params": 0,
+   "T": 20.0,
+   "quantity": "maxabs",
+   "output": "y3",
+   "spec": "ISS01: |y3| <= 7e-4; ISU01: |y3| <= 5e-4",
+   "cora": {
+    "tool": "CORA",
+    "status": "skipped",
+    "reason": "not run: CORA stores every reachable set; at n = 270 this exceeds the 8 GB per-run memory rule"
+   },
+   "cora_bound": null,
+   "cora_time_s": null,
+   "jr": {
+    "alg": "LGG09",
+    "bound": 0.0006906243653573875,
+    "delta": 0.0006,
+    "name": "ISSF01",
+    "status": "ok",
+    "time_first_s": 4.902471345,
+    "time_s": 0.920206254,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 0.0006906243653573875,
+   "jr_time_s": 0.920206254,
+   "dynacert": {
+    "status": "no-certificate",
+    "search_s": 5.386684579018038,
+    "float": {
+     "status": "no-certificate",
+     "search_s": 1.9121873739932198
+    },
+    "tool": "DynaCert"
+   },
+   "dynacert_bound": null,
+   "dynacert_time_s": 5.386684579018038
+  },
+  {
+   "name": "HEAT01",
+   "source": "ARCH-COMP AFF",
+   "n": 125,
+   "inputs": 0,
+   "params": 0,
+   "T": 40.0,
+   "quantity": "max",
+   "output": "y1",
+   "spec": "y <= 0.10369885 + 1e-4",
+   "cora": {
+    "tool": "CORA",
+    "status": "skipped",
+    "reason": "not rerun under the memory cap (n = 125); an earlier uncapped run gave 0.1037 in 109 s (adaptive, error 1e-4)"
+   },
+   "cora_bound": null,
+   "cora_time_s": null,
+   "jr": {
+    "alg": "LGG09",
+    "bound": 0.10375561972009564,
+    "delta": 0.02,
+    "name": "HEAT01",
+    "status": "ok",
+    "time_first_s": 0.052897597,
+    "time_s": 0.031294526,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 0.10375561972009564,
+   "jr_time_s": 0.031294526,
+   "dynacert": {
+    "status": "timeout (1200 s)",
+    "search_s": 1200,
+    "float": {
+     "status": "timeout (1200 s)",
+     "search_s": 1200
+    },
+    "tool": "DynaCert"
+   },
+   "dynacert_bound": null,
+   "dynacert_time_s": 1200
+  },
+  {
+   "name": "PLAN01",
+   "source": "ARCH-COMP AFF",
+   "n": 9,
+   "inputs": 1,
+   "params": 1,
+   "T": 20.0,
+   "quantity": "max",
+   "output": "y1",
+   "spec": "x1, x4, x7 >= -50 (here: sup -x1)",
+   "cora": {
+    "tool": "CORA",
+    "name": "PLAN01",
+    "time_s": 8.664605,
+    "bound": 44.91537530147205,
+    "nsets": 2000,
+    "alg": "linParamSys",
+    "cora": "CORA v2026.1.0",
+    "status": "ok",
+    "peak_rss_mb": 1240.4375
+   },
+   "cora_bound": 44.91537530147205,
+   "cora_time_s": 8.664605,
+   "jr": {
+    "alg": "ASB07",
+    "bound": 165417.30551339872,
+    "delta": 0.01,
+    "name": "PLAN01",
+    "status": "ok",
+    "time_first_s": 15.739842993,
+    "time_s": 0.065566988,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 165417.30551339872,
+   "jr_time_s": 0.065566988,
+   "dynacert": {
+    "status": "ok",
+    "search_s": 1.0110052670061123,
+    "bound_dev": 33.04739676840215,
+    "y_eq": 0.0,
+    "sup": 33.04739676840215,
+    "inf": -33.04739676840215,
+    "alpha": 0.3178508142965446,
+    "n": 9,
+    "tool": "DynaCert"
+   },
+   "dynacert_bound": 33.04739676840215,
+   "dynacert_time_s": 1.0110052670061123
+  },
+  {
+   "name": "ClosedLoop",
+   "source": "DynaCert 1",
+   "n": 2,
+   "inputs": 1,
+   "params": 0,
+   "T": 20.0,
+   "quantity": "maxabs",
+   "output": "e",
+   "spec": "DynaCert 1 certified |e| <= 0.843764 (all t >= 0)",
+   "cora": {
+    "tool": "CORA",
+    "name": "ClosedLoop",
+    "time_s": 3.000899,
+    "bound": 0.7621045220102035,
+    "nsets": 2000,
+    "alg": "standard",
+    "cora": "CORA v2026.1.0",
+    "status": "ok",
+    "peak_rss_mb": 1057.39453125
+   },
+   "cora_bound": 0.7621045220102035,
+   "cora_time_s": 3.000899,
+   "jr": {
+    "alg": "LGG09",
+    "bound": 0.7665431945957943,
+    "delta": 0.01,
+    "name": "ClosedLoop",
+    "status": "ok",
+    "time_first_s": 0.001243454,
+    "time_s": 0.001186822,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 0.7665431945957943,
+   "jr_time_s": 0.001186822,
+   "dynacert": {
+    "status": "ok",
+    "search_s": 0.4121770990022924,
+    "bound_dev": 0.8436704466558667,
+    "y_eq": 0.0,
+    "sup": 0.8436704466558667,
+    "inf": -0.8436704466558667,
+    "alpha": 0.49652184342298583,
+    "n": 2,
+    "searched_bound": 0.8436704466558667,
+    "certified": 0.8437640029873039,
+    "theorem": "ClosedLoop.Cert.certified",
+    "tool": "DynaCert"
+   },
+   "dynacert_bound": 0.8437640029873039,
+   "dynacert_time_s": 0.4121770990022924
+  },
+  {
+   "name": "TrainCouplerForce",
+   "source": "DynaCert 1",
+   "n": 4,
+   "inputs": 2,
+   "params": 0,
+   "T": 94.2,
+   "quantity": "maxabs",
+   "output": "F_c",
+   "spec": "DynaCert 1 certified |F_c| <= 305.22 (all t >= 0)",
+   "cora": {
+    "tool": "CORA",
+    "name": "TrainCouplerForce",
+    "time_s": 3.384572,
+    "bound": 147.5990185296032,
+    "nsets": 2000,
+    "alg": "standard",
+    "cora": "CORA v2026.1.0",
+    "status": "ok",
+    "peak_rss_mb": 1061.9296875
+   },
+   "cora_bound": 147.5990185296032,
+   "cora_time_s": 3.384572,
+   "jr": {
+    "alg": "LGG09",
+    "bound": 144.3218002649308,
+    "delta": 0.0471,
+    "name": "TrainCouplerForce",
+    "status": "ok",
+    "time_first_s": 0.001469929,
+    "time_s": 0.001408961,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 144.3218002649308,
+   "jr_time_s": 0.001408961,
+   "dynacert": {
+    "status": "ok",
+    "search_s": 0.4808836560114287,
+    "bound_dev": 294.26138933764133,
+    "y_eq": 0.0,
+    "sup": 294.26138933764133,
+    "inf": -294.26138933764133,
+    "alpha": 0.10546405659148818,
+    "n": 4,
+    "searched_bound": 294.26138933764133,
+    "certified": 305.21976706215304,
+    "theorem": "TrainCouplerForce.Cert.certified",
+    "tool": "DynaCert"
+   },
+   "dynacert_bound": 305.21976706215304,
+   "dynacert_time_s": 0.4808836560114287
+  },
+  {
+   "name": "CartRingUncertain",
+   "source": "DynaCert 1",
+   "n": 8,
+   "inputs": 4,
+   "params": 4,
+   "T": 31.9,
+   "quantity": "maxabs",
+   "output": "x1",
+   "spec": "DynaCert 1 certified |x1| <= 0.335744 (all t >= 0)",
+   "cora": {
+    "tool": "CORA",
+    "name": "CartRingUncertain",
+    "time_s": 0.851227,
+    "bound": 0.5398419114268068,
+    "nsets": 500,
+    "alg": "linParamSys-const",
+    "cora": "CORA v2026.1.0",
+    "status": "ok",
+    "peak_rss_mb": 1008.265625
+   },
+   "cora_bound": 0.5398419114268068,
+   "cora_time_s": 0.851227,
+   "jr": {
+    "alg": "ASB07",
+    "bound": 0.20558346873595498,
+    "delta": 0.01595,
+    "name": "CartRingUncertain",
+    "status": "ok",
+    "time_first_s": 0.125858407,
+    "time_s": 0.344011764,
+    "tool": "JuliaReach",
+    "versions": {
+     "ReachabilityAnalysis": "0.33.0",
+     "julia": "1.12.5"
+    }
+   },
+   "jr_bound": 0.20558346873595498,
+   "jr_time_s": 0.344011764,
+   "dynacert": {
+    "status": "ok",
+    "search_s": 3.8768252230074722,
+    "bound_dev": 0.329232693911593,
+    "y_eq": 0.0,
+    "sup": 0.329232693911593,
+    "inf": -0.329232693911593,
+    "alpha": 0.23280475573829962,
+    "n": 8,
+    "searched_bound": 0.329232693911593,
+    "certified": 0.33574351978171896,
+    "theorem": "CartRingUncertain.Cert.certified",
+    "tool": "DynaCert"
+   },
+   "dynacert_bound": 0.33574351978171896,
+   "dynacert_time_s": 3.8768252230074722
+  }
+ ]
+}
