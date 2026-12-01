@@ -11,11 +11,9 @@ How it works (docs/spec-library.md, "Recognition"):
   DAE as data (`Model.to_dict()`: variables with declaration spans and the source text) and
   the flat Modelica (`render("flat-modelica")`: declarations with bindings and modifiers,
   equations, with flattened names such as `'plant.x'`).
-* Recognition: each library block declares its interface variable (`value`, `y` or `u`) with
-  `annotation(__Dynacert(kind = "Assume.Interval", version = "0.1.0"))`. rumoca's DAE does not
-  carry vendor annotations, so the reader follows the variable's declaration span into the
-  library source and reads the annotation there. A variable `c.value` declared with
-  `kind = "Assume.Interval"` makes `c` an Interval instance.
+* Recognition is by class provenance (decision 5): a component is a block when its class is
+  exactly one of `DynaCert.Assume.*`, `DynaCert.Guarantee.*`, `DynaCert.Horizon`; a spec
+  modifies their parameters only (R4). See `dynacert.claim.provenance`.
 * Parameters (`c.min`, `x0.nominal`, ...) are evaluated exactly (Fractions) from the flat
   bindings.
 * Targets: a block output is bound to the plant by a binding (`plant(c = c.value)` gives
@@ -70,6 +68,7 @@ _TOKEN = re.compile(r"""
   | (?P<str>"(?:[^"\\]|\\.)*")
   | (?P<q>'(?:[^'\\]|\\.)*')
   | (?P<num>(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)
+  | (?P<bare>[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*(?:\[\d+(?:,\d+)*\]\.[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)+)
   | (?P<id>[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)
   | (?P<op>==|<>|<=|>=|:=|\.\+|\.-|\.\*|\./|\.\^|[-+*/^(){}\[\],;=<>:])
 """, re.X | re.S)
@@ -255,6 +254,8 @@ class Parser:
             return ("str", tok[1:-1])
         if kind == "q":
             return ("name", tok[1:-1])
+        if kind == "bare":                  # gust[1].bound (unquoted flattened name)
+            return ("name", tok)
         if kind == "kw" and tok in ("true", "false"):
             return ("bool", tok == "true")
         if kind == "id" or (kind == "kw" and tok == "initial"):
@@ -363,7 +364,39 @@ def parse_flat(text: str) -> Flat:
             decls[d.name] = d
         else:
             (eqs if section == "eq" else init).append(_equation(p))
+    # rumoca 0.10.3 quotes flattened names ('plant.x'); the dynacert-v2 build writes them bare
+    # (plant.x), which tokenizes as a dotted identifier: make declared ones names
+    fix = lambda e: _declared_names(e, decls)   # noqa: E731
+    eqs, init = [fix(e) for e in eqs], [fix(e) for e in init]
+    for d in decls.values():
+        d.binding = fix(d.binding)
+        d.mods = [(each, a, fix(e)) for each, a, e in d.mods]
+        d.dims = [fix(x) for x in d.dims]
     return Flat(name, decls, eqs, init)
+
+
+def _declared_names(e, decls):
+    if isinstance(e, list):
+        return [_declared_names(x, decls) for x in e]
+    if not isinstance(e, tuple) or not e:
+        return e
+    if e[0] == "id" and e[1] in decls:
+        return ("name", e[1])
+    if e[0] in ("num", "str", "bool", "name", "id"):
+        return e
+    if e[0] == "for":                      # ('for', [(var, range)], body)
+        return ("for", [(v, _declared_names(r, decls)) for v, r in e[1]],
+                _declared_names(e[2], decls))
+    if e[0] == "comp":                     # ('comp', body, [(var, range)])
+        return ("comp", _declared_names(e[1], decls),
+                [(v, _declared_names(r, decls)) for v, r in e[2]])
+    if e[0] == "ifeq":
+        return ("ifeq", [(_declared_names(c, decls), _declared_names(b, decls))
+                         for c, b in e[1]])
+    if e[0] == "if":
+        return ("if", [(_declared_names(c, decls), _declared_names(v, decls))
+                       for c, v in e[1]], _declared_names(e[2], decls))
+    return tuple(x if isinstance(x, str) else _declared_names(x, decls) for x in e)
 
 
 def _skip_statement(p):
@@ -394,7 +427,7 @@ def _decl(p) -> Decl:
             dims.append(p.range_expr())
         p.expect("]")
     kind, tok = p.next()
-    if kind not in ("q", "id"):
+    if kind not in ("q", "id", "bare"):
         raise SpecError(f"expected a component name in rumoca's flat Modelica, found {tok!r}")
     name = tok[1:-1] if kind == "q" else tok
     mods = []
@@ -823,9 +856,12 @@ class Compiled:
     flat: Flat
     dae: dict
     shapes: dict = field(default_factory=dict)   # variable -> dims (tuple of ints)
+    provenance: list | None = None   # rumoca's class provenance per component (dynacert-v2)
 
 
 def compile_spec(path, model: str | None = None, roots=()) -> Compiled:
+    from ..claim import rumoca_env
+    rumoca_env.ensure()                 # DynaCert 2's rumoca (provenance, dynacert-sem)
     import rumoca
     path = Path(path).resolve()
     model = model or infer_model(path)
@@ -839,12 +875,12 @@ def compile_spec(path, model: str | None = None, roots=()) -> Compiled:
     st = dae["storage"]
     shapes = {v["name"]: tuple(st["value_types"][v["value_type"]]["dimensions"])
               for v in st["variables"]}
-    return Compiled(model, path, text, parse_flat(text), dae, shapes)
+    prov = m.provenance() if hasattr(m, "provenance") else None
+    return Compiled(model, path, text, parse_flat(text), dae, shapes, prov)
 
 
 # ---- recognition ---------------------------------------------------------------------------
 
-_DC = re.compile(r"__Dynacert\s*\(([^()]*)\)")
 
 
 @dataclass
@@ -883,28 +919,10 @@ def _declaration_text(text: str, start: int) -> str:
 
 
 def recognize(c: Compiled) -> list[Instance]:
-    """DynaCert block instances: variables whose declaration carries a `__Dynacert(kind=...)`
-    annotation in the library source."""
-    files = {f[0]: f[2] for f in c.dae["source_map"]["files"]}
-    out = []
-    for v in c.dae["storage"]["variables"]:
-        span = (v.get("declaration") or {}).get("span")
-        if not span or span["source"] not in files:
-            continue
-        decl = _declaration_text(files[span["source"]], span["start"])
-        m = _DC.search(decl)
-        if not m:
-            continue
-        attrs = dict(re.findall(r'(\w+)\s*=\s*"([^"]*)"', m.group(1)))
-        kind = attrs.get("kind")
-        if kind not in KINDS:
-            raise SpecError(f"{v['name']}: unknown DynaCert block kind {kind!r}")
-        name = v["name"]
-        inst, _, member = name.rpartition(".")
-        if member != KINDS[kind][0] or not inst:
-            continue
-        out.append(Instance(inst, kind, attrs.get("version", ""), name))
-    return out
+    """DynaCert block instances, recognized by class provenance (decision 5, no annotations):
+    `dynacert.claim.provenance.recognize`, which also enforces R4 (parameters only)."""
+    from ..claim import provenance
+    return provenance.recognize(c)
 
 
 # ---- binding blocks to the plant -----------------------------------------------------------

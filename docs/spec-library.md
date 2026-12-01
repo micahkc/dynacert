@@ -33,8 +33,8 @@ The reader accepts both forms.
 
 ## Blocks
 
-Each row lists the parameters and the interface variable. Every block also has `final`
-internals that are not part of the interface. Interface variables use the connectors
+Each row lists the parameters and the interface variable. Every block's interface
+variable and internals are `final`. Interface variables use the connectors
 `DynaCert.Interfaces.RealOutput` and `RealInput`, so they also connect to MSL-style plants.
 
 | Block | Parameters (default) | Interface | Meaning in the claim |
@@ -88,14 +88,20 @@ simulate in rumoca 0.10.3 (CLI `rumoca sim`, and the Python binding) and in Open
 
 ## Recognition
 
-In v1 (decision 5) the library blocks carry `__Dynacert` annotations internally, so users
-never write one. Each block's interface variable is declared with
-`annotation(__Dynacert(kind = "Assume.Interval", version = "0.1.0"))`, and the class carries
-the same annotation. rumoca's DAE (0.10.3) does not pass vendor annotations through, so the
-reader follows the interface variable's declaration span (`declaration.span`, into the source
-text in `source_map`) and reads the annotation there. A variable `c.value` with kind
-`Assume.Interval` makes `c` an Interval instance. When rumoca exports class provenance, this
-step can read it instead.
+By class provenance (decision 5): a component is a spec block exactly when its class is one of
+`DynaCert.Assume.*`, `DynaCert.Guarantee.*` or `DynaCert.Horizon` of this library. There are no
+annotations. A spec may modify a block's parameters only (R4): extending a block, aliasing it
+(`block B = DynaCert.Assume.Interval(...)`), redeclaring an element, or modifying anything
+that is not a parameter is rejected with a message saying so. The blocks' interface variables
+and internals are `final`, so rumoca itself rejects modifying them.
+
+rumoca exports each component's class of origin (`Model.provenance()`,
+docs/rumoca-dynacert-v2.md). `dynacert.claim.provenance` accepts a record exactly when
+`class_name` is one of the library's block classes, it comes from the DynaCert library
+package (`top_package`, `class_file`), `modified_class` is false (no `extends`, `redeclared`,
+`redeclare_modifiers`, `class_overrides`) and every modifier names a parameter of the block. A
+component whose class extends or replaces a DynaCert block is rejected. The record says which
+recognizer ran (`spec.reader`: `dynacert.claim (rumoca provenance)`).
 
 ## Reader: `dynacert.spec.read.load(path, model=None, roots=()) -> Spec`
 
@@ -115,7 +121,7 @@ exactly as Fractions (`0.1` gives 1/10). It then resolves targets:
   (`e.u`), and `Spec.expressions["e.u"]` holds the expression in plant-side names
   (`"plant.x - plant.x_ref"`).
 * `Spec.plant` is the top-level non-block component with the most variables. `plant_class`
-  is the class around its declarations. `library_version` comes from the annotations.
+  is the class around its declarations. `library_version` is the library's `annotation(version = ...)`.
 * Arrays of block instances (`d[2]`) form one PeakBounded set. Box elements must each be bound
   to a start value. Inconsistent specs raise `SpecError`.
 

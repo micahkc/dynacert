@@ -133,10 +133,26 @@ def guarantee(g: dict, rec: dict) -> str:
 _TT = re.compile(r"`([^`]*)`")
 
 
+# Unicode that plant descriptions use (pdflatex has no glyphs for these): math-mode forms.
+_UNICODE = {"≈": r"$\approx$", "≤": r"$\le$", "≥": r"$\ge$", "±": r"$\pm$", "×": r"$\times$",
+            "·": r"$\cdot$", "√": r"$\surd$", "²": r"$^2$", "³": r"$^3$", "°": r"$^\circ$",
+            "−": "-", "–": "--", "—": "---", "ω": r"$\omega$", "ψ": r"$\psi$",
+            "θ": r"$\theta$", "φ": r"$\phi$", "ξ": r"$\xi$", "ρ": r"$\rho$", "ζ": r"$\zeta$",
+            "ẑ": r"$\hat z$", "ᵀ": r"$^T$", "₀": r"$_0$", "½": r"$\frac12$"}
+
+
 def latex_escape(s: str) -> str:
     rep = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "$": r"\$", "&": r"\&",
-           "#": r"\#", "^": r"\^{}", "_": r"\_", "%": r"\%", "~": r"\~{}"}
-    return "".join(rep.get(c, c) for c in s)
+           "#": r"\#", "^": r"\^{}", "_": r"\_", "%": r"\%", "~": r"\~{}", **_UNICODE}
+    out = []
+    for c in s:
+        if c in rep:
+            out.append(rep[c])
+        elif ord(c) < 128 or c.isalpha() and ord(c) < 0x250:
+            out.append(c)
+        else:
+            out.append("?")                         # no glyph in pdflatex's T1 fonts
+    return "".join(out)
 
 
 def to_latex(s: str) -> str:

@@ -99,7 +99,8 @@ def _tolerance(g) -> Fraction:
 
 
 def new(spec: sets.Spec, runs, *, root: Path, policy: str = "all", model=None,
-        reader: str = "", spec_lean: Path | None = None, search_dirs=()) -> dict:
+        reader: str = "", spec_lean: Path | None = None, search_dirs=(),
+        check: str = "kernel") -> dict:
     """A record from a check run. `runs` are `check.MethodRun`s (any object with the same
     attributes)."""
     root = Path(root)
@@ -157,6 +158,7 @@ def new(spec: sets.Spec, runs, *, root: Path, policy: str = "all", model=None,
             r.stub for r in runs) else "emit and the Lean build step are not available yet; "
             "the claim generator waits on research items R1, R3, R4")
 
+    theorem["check"] = check
     rec = {
         "schema": SCHEMA_ID, "created": _now(),
         "spec": {"model": spec.model, "source": hashing._rel(src, root), "plant": spec.plant,
@@ -190,6 +192,8 @@ def recompute(rec: dict) -> dict:
         m = _verdict.margin(gobj, certified, worst)
         g["margin"] = {"lo": m.lo, "hi": m.hi}
         g["verdict"] = m.verdict.value
+        if m.verdict is _verdict.Verdict.PROVED:      # how the certificate was checked
+            g["verdict"] = _verdict.proved_label(rec["theorem"].get("check"))
         g["unchecked_margin_lo"] = (
             _verdict.margin(gobj, Fraction(best["bound"]), None).lo
             if best and not best["built"] else None)

@@ -127,7 +127,8 @@ def run(problem, *, kept: dict | None = None, n: int = 200, seed: int = 0,
         T: float | None = None, budget_s: float | None = None, methods=METHODS,
         backend: str = "auto", out_dir: str | Path | None = None,
         runs_dir: str | Path | None = None, samples: int = 5, segments: int | None = None,
-        beta=mc.BETA, verbose=None) -> dict[str, Evidence]:
+        beta=mc.BETA, verbose=None, worst_dir: str | Path | None = None,
+        falsify_dir: str | Path | None = None) -> dict[str, Evidence]:
     """Validate every guarantee of `problem.spec` against `problem.model`.
 
     `kept` maps a guarantee id to its kept certified bound (or to several, e.g. per method; the
@@ -247,6 +248,30 @@ def run(problem, *, kept: dict | None = None, n: int = 200, seed: int = 0,
             except Exception as e:  # noqa: BLE001
                 notes_all.append(f"sample run {k + 1} not written: {e}")
                 break
+    # (additive, for `dynacert plot`) the worst run per guarantee, and the falsifier's best
+    # scenario, whether or not they violate anything; inputs (disturbances) included
+    for d, pick in ((worst_dir, lambda cs: cs), (falsify_dir,
+                    lambda cs: [c for c in cs if c[1].startswith("falsify")])):
+        if d is None:
+            continue
+        d = Path(d)
+        d.mkdir(parents=True, exist_ok=True)
+        for g in gs:
+            cs = pick(best[g.id])
+            if not cs:
+                continue
+            sc, how, scn, spc, be = max(cs, key=lambda c: c[0])
+            b = bounds[g.id][0]
+            try:
+                mahscsv.write_run(d / f"{_slug(g.id)}.csv", be.run(scn), spc, scn, ycols,
+                                  {"spec": spec.model, "guarantee": g.id, "kind": kinds[g.id],
+                                   "target": g.target, "y": ycols[g.id],
+                                   "limit": str(g.limit),
+                                   "kept_bound": None if b is None else str(b),
+                                   "worst": _value(kinds[g.id], sc), "T": Tsim,
+                                   "method": how, "backend": be.name})
+            except Exception as e:  # noqa: BLE001
+                notes_all.append(f"{g.id}: worst-run export failed: {e}")
     evidence = {}
     for g in gs:
         gid, kind = g.id, kinds[g.id]

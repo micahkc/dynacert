@@ -20,7 +20,15 @@ from pathlib import Path
 from . import text as T
 
 VERDICT_COLOR = {"proved": "green!45!black", "violated": "red!70!black",
-                 "undecided": "orange!80!black"}
+                 "undecided": "orange!80!black", "proved (native)": "teal!70!black",
+                 "certified (not kernel-checked)": "blue!60!black"}
+
+CHECK_TEXT = {
+    "kernel": "kernel: every fact decided by the Lean kernel (decide +kernel)",
+    "native": "native: numeric facts by native_decide, which trusts Lean's compiler "
+              "(extra axioms below); not a kernel-only proof",
+    "none": "none: no Lean build; the emitter's exact Python re-check of every fact. "
+            "Check later with --check kernel or lake build in OUT"}
 
 
 # ---- figures ---------------------------------------------------------------------------------
@@ -50,23 +58,29 @@ def bounds_figure(rec: dict, path: Path) -> Path | None:
         ax.axvspan(L if g["kind"] != "Lower" else lo - pad, hi + pad if g["kind"] != "Lower"
                    else L, color="#d62728", alpha=0.10, lw=0)
         ax.axvline(L, color="#d62728", lw=1.6, label="limit")
-        for c in g["candidates"]:
+        span = (hi - lo) or 1.0
+        placed = []                       # x positions of labels already drawn, per row
+        for c in sorted(g["candidates"], key=lambda c: Fraction(c["bound"])):
             b = float(Fraction(c["bound"]))
             kept = g["kept"] and c["method"] == g["kept"]["method"]
             ax.plot([b], [0], marker="D" if kept else "|", ms=9 if kept else 14,
                     mfc="#1f77b4" if c["built"] else "white", mec="#1f77b4", mew=1.5,
                     ls="none", label=("kept bound" + ("" if c["built"] else " (not built)"))
                     if kept else None)
-            ax.annotate(c["method"], (b, 0), (0, 9), textcoords="offset points",
-                        ha="center", fontsize=6.5, color="#1f77b4")
+            # labels of nearby bounds alternate above and below the axis instead of overlapping
+            near = [p for p in placed if abs(p[0] - b) < 0.12 * span]
+            above = not near or not near[-1][1]
+            placed.append((b, above))
+            ax.annotate(c["method"], (b, 0), (0, 10 if above else -16),
+                        textcoords="offset points", ha="center", fontsize=6.5, color="#1f77b4")
         if ev and ev["worst"] is not None:
             ax.plot([ev["worst"]], [0], marker="x", color="black", ms=8, mew=1.8, ls="none",
                     label="worst run found")
         ax.set_xlim(lo - pad, hi + pad)
         ax.set_yticks([])
         ax.set_ylim(-1, 1)
-        sym = {"Bound": "|y|", "Upper": "y", "Lower": "y"}[g["kind"]]
-        ax.set_title(f"{g['id']}: {sym} of {g['name']}", fontsize=8, loc="left")
+        from .plots import guarantee_title
+        ax.set_title(guarantee_title(g), fontsize=8, loc="left")
         ax.tick_params(labelsize=7)
         for s in ("left", "right", "top"):
             ax.spines[s].set_visible(False)
@@ -180,7 +194,11 @@ def _worst_cell(g) -> str:
     if not ev or ev["worst"] is None:
         return "not run"
     s = f"{ev['worst']:.4g}"
-    bits = [b for b in (ev.get("method"), f"{ev['runs']} runs" if ev.get("runs") else None,
+    from .plots import method_words
+    m = ev.get("method")
+    m = "found by optimization (falsify)" if m and m.startswith("falsify") else (
+        method_words(m) if m else None)
+    bits = [b for b in (m, f"{ev['runs']} runs" if ev.get("runs") else None,
                         "stub" if ev.get("stub") else None) if b]
     return _e(s + (f" ({', '.join(bits)})" if bits else ""))
 
@@ -215,6 +233,11 @@ def latex(rec: dict, figures: list[tuple[Path, str]], stale: list[str]) -> str:
         banners.append(_e("Stub results: produced by stand-in methods or validators to "
                           "exercise the pipeline. The numbers below are not a search result "
                           "and nothing here is a certificate."))
+    chk = rec["theorem"].get("check", "kernel")
+    if chk != "kernel":
+        banners.append(_e("Check mode " + CHECK_TEXT[chk] + ". Verdicts read \u201c"
+                          + ("proved (native)" if chk == "native" else
+                             "certified (not kernel-checked)") + "\u201d, never \u201cproved\u201d."))
     if not rec["theorem"]["built"]:
         note = rec["theorem"].get("note", "")
         banners.append(_e("No Lean theorem has been built for this spec, so no guarantee can "
@@ -258,7 +281,7 @@ def latex(rec: dict, figures: list[tuple[Path, str]], stale: list[str]) -> str:
 
     L.append(r"\section*{Methods}")
     L.append(r"\begin{tabularx}{\linewidth}{@{}l l r r Y@{}}\toprule")
-    L.append(r"Method & Status & Search [s] & Kernel [s] & Reason or note\\\midrule")
+    L.append(r"Method & Status & Search [s] & Lean build [s] & Reason or note\\\midrule")
     for m in rec["methods"]:
         fmt = lambda x: "--" if x is None else f"{x:.3g}"
         note = m.get("reason") or "; ".join(m.get("notes", []))
@@ -291,7 +314,11 @@ def latex(rec: dict, figures: list[tuple[Path, str]], stale: list[str]) -> str:
              _e(", ".join(hs["spec"]["files"]) or "nothing")),
             ("Spec.lean", _tt(hs["spec_lean"]["sha256"][:16]) if hs["spec_lean"]["sha256"]
              else "not generated"),
-            ("Axioms", _e(", ".join(ax["list"])) if ax["audited"] else "not audited")]
+            ("Check", _e(CHECK_TEXT[chk])),
+            ("Axioms", (_e(", ".join(ax["list"])) + (
+                _e(" (native_decide adds: " + ", ".join(ax["native"]) + ")")
+                if ax.get("native") else "")) if ax["audited"] else "not audited"),
+            ("Audit", _e(ax.get("audit") or "not run"))]
     ext = sorted(set(hs["plant"]["external"]) | set(hs["spec"]["external"]))
     if ext:
         rows.append(("Not hashed", _e(", ".join(ext))))
@@ -314,12 +341,25 @@ def render(rec: dict, record_dir: Path, out: Path, *, stale: list[str] = (),
         figs = []
         f = bounds_figure(rec, td / "bounds.pdf")
         if f:
-            figs.append((f, "Limit (red), candidate bounds (blue; filled when built), "
-                            "worst run found (black cross)."))
+            figs.append((f, "The red line is the limit; values to its right break the "
+                            "guarantee. Blue marks are the bounds the methods found (filled: "
+                            "checked by Lean, hollow: not checked). The black cross is the worst "
+                            "simulated run."))
         f = runs_figure(rec, Path(record_dir), td / "runs.pdf")
         if f:
             figs.append((f, "Simulated runs (grey), counterexample (red), limit (dashed red), "
                             "kept bound (blue; dotted when not built)."))
+        from . import plots          # OUT/backend/{runs,falsify} (dynacert validate -o OUT)
+        f = plots.runs_figure(rec, Path(record_dir), td / "mc_runs.png")
+        if f:
+            figs.append((f, "Simulated runs inside the assumptions (grey), the worst one "
+                            "(orange), the limit (red, dashed) and the bound Lean checked "
+                            "(blue; dotted when not checked)."))
+        f = plots.worst_figure(rec, Path(record_dir), td / "worst_case.png")
+        if f:
+            figs.append((f, "The worst disturbance an optimizer found within its bounds (left) "
+                            "and the trajectory it causes (right), against the limit and the "
+                            "checked bound."))
         tex = latex(rec, figs, list(stale))
         (td / "report.tex").write_text(tex)
         if keep_tex:

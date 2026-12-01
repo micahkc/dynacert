@@ -32,7 +32,8 @@
       "properties": {
         "name": {"type": ["string", "null"], "description": "fully qualified Lean name"},
         "file": {"type": ["string", "null"]},
-        "built": {"type": "boolean", "description": "true only after a Lean build succeeded"},
+        "built": {"type": "boolean", "description": "true only after the requested check succeeded (a Lean build for check kernel/native; the exact Python re-check for check none)"},
+        "check": {"enum": ["kernel", "native", "none"], "description": "how the certificate was checked: decide +kernel (kernel), native_decide (native: trusts the compiler, extra axioms), or not by Lean at all (none: the emitter's exact Python re-check)"},
         "note": {"type": "string"}
       }
     },
@@ -76,7 +77,9 @@
       "additionalProperties": false,
       "properties": {
         "audited": {"type": "boolean"},
-        "list": {"type": "array", "items": {"type": "string"}}
+        "list": {"type": "array", "items": {"type": "string"}},
+        "native": {"type": "array", "items": {"type": "string"}, "description": "check native: the axioms native_decide adds (read from #print axioms of a probe), accepted on top of the trust policy"},
+        "audit": {"type": "string", "description": "how audit_cert.py was run on the certificate, e.g. --strict or --strict --allow-native"}
       }
     },
     "times": {
@@ -165,7 +168,7 @@
         "description": {"type": "string"},
         "limit": {"$ref": "#/$defs/rational"},
         "tolerance": {"$ref": "#/$defs/rational"},
-        "verdict": {"enum": ["proved", "violated", "undecided"]},
+        "verdict": {"enum": ["proved", "proved (native)", "certified (not kernel-checked)", "violated", "undecided"]},
         "margin": {"$ref": "#/$defs/margin"},
         "unchecked_margin_lo": {"type": ["number", "null"],
                                 "description": "lower end the kept candidate would give if it built; never a verdict"},

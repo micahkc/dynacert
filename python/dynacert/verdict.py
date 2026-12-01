@@ -25,6 +25,17 @@ class Verdict(str, Enum):
     UNDECIDED = "undecided"
 
 
+#: The verdict a would-be "proved" margin gets under each `--check` mode. Only `kernel`
+#: (every fact decided by the Lean kernel) earns the plain "proved".
+PROVED_AS = {"kernel": "proved", "native": "proved (native)",
+             "none": "certified (not kernel-checked)"}
+PROVED_LABELS = frozenset(PROVED_AS.values())
+
+
+def proved_label(check: str | None) -> str:
+    return PROVED_AS[check or "kernel"]
+
+
 @dataclass(frozen=True)
 class Margin:
     """The interval [lo, hi] on m*; None where no evidence exists for that end."""

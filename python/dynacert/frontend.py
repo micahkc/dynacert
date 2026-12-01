@@ -180,7 +180,9 @@ def problem_text(c: rd.Compiled, spec: sets.Spec, b: rd.Binder) -> tuple[str, di
             bind = f" = {rd.show(d.binding, True, rename)}"
         else:
             bind = ""
-        pre = " ".join(d.prefixes)
+        # rumoca 0.10.3's flat Modelica dropped a component's input/output prefixes; the
+        # dynacert-v2 build keeps them. Causality here comes from the blocks alone.
+        pre = " ".join(x for x in d.prefixes if x not in ("input", "output"))
         lines.append(f"  {pre + ' ' if pre else ''}{d.type}{dims} '{d.name}'{mod}{bind}{desc};")
         declared.add(d.name)
     # block outputs that are their own targets

@@ -133,7 +133,7 @@ def test_built_bound_proves_and_tightest_built_is_kept(tree):
     assert g["verdict"] == "proved" and g["margin"]["lo"] == pytest.approx(0.1)
     assert g["built"] == ["fake"]
     assert rec["theorem"] == {"name": "ClosedLoopTracking.Cert.certified",
-                              "file": "Cert.lean", "built": True}
+                              "file": "Cert.lean", "built": True, "check": "kernel"}
     assert rec["times"]["fake"]["kernel_seconds"] == 1.5
 
 
