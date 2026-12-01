@@ -136,9 +136,11 @@ REGISTERED_SIMP_LEMMAS = {
     "Matrix.cons_val_two", "Matrix.cons_val_three", "Matrix.cons_val_four",
     "mulVec", "dotProduct", "vecHead", "vecTail", "of_apply", "cons_val_zero", "cons_val_one",
     "cons_val_succ", "head_cons", "empty_val", "smul_apply", "fromBlocks",
+    # simproc deciding literal `Nat` comparisons (`Sem.get i v` on an in-range index; emit)
+    "Nat.reduceLT",
     "Fin.sum_univ_succ", "Fin.sum_univ_zero", "Fin.sum_univ_two", "Fin.sum_univ_three",
     "Fin.sum_univ_four", "Fin.isValue", "Fin.succ_zero_eq_one", "Fin.succ_one_eq_two",
-    "Fin.reduceFinMk", "Fin.val_succ", "Fin.coe_ofNat_eq_mod", "Fin.mk_one", "Fin.zero_eta", "Fin.val_zero", "Fin.val_one", "Fin.val_two",
+    "Fin.reduceFinMk", "Fin.reduceSucc", "Fin.val_succ", "Fin.coe_ofNat_eq_mod", "Fin.mk_one", "Fin.zero_eta", "Fin.val_zero", "Fin.val_one", "Fin.val_two",
     "Pi.add_apply", "Pi.sub_apply", "Pi.neg_apply", "Pi.smul_apply", "Pi.mul_apply",
     "Function.comp", "Function.comp_apply", "Sum.elim_inl", "Sum.elim_inr",
     "Finset.sum_const", "Finset.card_univ", "Fintype.card_fin", "Finset.sum_sum_type",
@@ -320,7 +322,10 @@ class FileReport:
 
 
 def profile_of(path: Path) -> str:
-    return "model" if path.name in ("Model.lean", "Spec.lean") else "cert"
+    # Model.lean and Model/Sem.lean are rumoca's transcriptions; Spec.lean is the claim.
+    if path.name in ("Model.lean", "Spec.lean") or (path.name == "Sem.lean" and path.parent.name == "Model"):
+        return "model"
+    return "cert"
 
 
 def _local_names(toks: list[Tok]) -> set[str]:
@@ -428,10 +433,20 @@ def library_names() -> set[str]:
 def imported_names(path: Path, seen: set[Path] | None = None) -> set[str]:
     """Names declared in the `Certs.*` files this file imports (recursively)."""
     seen = set() if seen is None else seen
+    names: set[str] = set()
+    # DynaCert 2 standalone projects: `import Spec` (the sibling Spec.lean, `def problem`) and
+    # the certificate's own modules (`import CertM0`): sibling files of the same directory
+    toks0 = tokenize(path.read_text(encoding="utf-8"))
+    for i, t in enumerate(toks0):
+        if t.text == "import" and t.col == 0 and i + 1 < len(toks0):
+            sib = path.resolve().parent / f"{toks0[i + 1].text}.lean"
+            if "." not in toks0[i + 1].text and sib.exists() and sib not in seen:
+                seen.add(sib)
+                names |= declared_names(tokenize(sib.read_text(encoding="utf-8")))
+                names |= imported_names(sib, seen)
     root = next((a for a in path.resolve().parents if a.name == "Certs"), None)
     if root is None:
-        return set()
-    names: set[str] = set()
+        return names
     toks = tokenize(path.read_text(encoding="utf-8"))
     for i, t in enumerate(toks):
         if t.text == "import" and t.col == 0 and i + 1 < len(toks):
@@ -446,6 +461,12 @@ def imported_names(path: Path, seen: set[Path] | None = None) -> set[str]:
     return names
 
 
+#: `--allow-native` (DynaCert 2 `--check native`): the tactic `native_decide` is accepted in
+#: certificate files. It trusts Lean's compiler (axiom `Lean.ofReduceBool`), so a certificate
+#: audited this way is never reported as kernel-checked. Everything else is unchanged.
+ALLOW_NATIVE = False
+
+
 def audit_tokens(path: str, src: str, profile: str,
                  extra_names: set[str] | None = None) -> FileReport:
     rep = FileReport(path, profile)
@@ -457,6 +478,8 @@ def audit_tokens(path: str, src: str, profile: str,
     # 1. forbidden tokens anywhere
     for t in toks:
         key = t.text
+        if key == "native_decide" and ALLOW_NATIVE and profile == "cert":
+            continue
         if key in FORBIDDEN_TOKENS:
             add(t, "error", "forbidden", f"`{key}`: {FORBIDDEN_TOKENS[key]}")
         elif "." in key and any(key.endswith("." + f) or key.startswith(f + ".")
@@ -488,7 +511,8 @@ def audit_tokens(path: str, src: str, profile: str,
                 add(t, "error", "option", f"set_option `{opt}` is not allowed")
         if t.text == "import" and profile == "cert":
             mod = toks[i + 1].text if i + 1 < len(toks) else ""
-            if not (mod.startswith(ALLOWED_IMPORTS) or mod == "Mathlib"):
+            if not (mod.startswith(ALLOWED_IMPORTS) or mod in ("Mathlib", "Spec")
+                    or re.fullmatch(r"Cert[A-Za-z0-9_]*", mod)):
                 add(t, "error", "import", f"import `{mod}` outside the allowed roots")
     # set_option ... in (inside declarations) and attribute contents
     for i, t in enumerate(toks):
@@ -526,7 +550,9 @@ def audit_tokens(path: str, src: str, profile: str,
                 f"expected exactly one `theorem certified`, found {len(found)}")
         else:
             i = found[0]
-            if toks[i + 2].text != ":" or not toks[i + 3].text.startswith("Spec."):
+            # DynaCert 2: Spec.lean has a top-level `def problem`, so `problem.Claim` (emit)
+            if toks[i + 2].text != ":" or not (toks[i + 3].text.startswith("Spec.")
+                                                 or toks[i + 3].text == "problem.Claim"):
                 add(toks[i], "error", "shape",
                     "`theorem certified` must state a `Spec.*` proposition directly "
                     "(`theorem certified : Spec.Claim …`)")
@@ -617,7 +643,7 @@ def audit_tokens(path: str, src: str, profile: str,
             continue
         if name in LEGACY_TACTICS:
             add(t, "warning", "legacy-tactic", f"`{name}` (search tactic; DynaCert 1 legacy)")
-        elif name not in CORE_TACTICS:
+        elif name not in CORE_TACTICS and not (ALLOW_NATIVE and name == "native_decide"):
             add(t, "error", "tactic", f"tactic `{name}` is not in the allowed list")
             continue
         nxt = toks[i + 1] if i + 1 < len(toks) else None
@@ -658,7 +684,9 @@ def iter_lean(paths: list[str]) -> list[Path]:
     files: list[Path] = []
     for p in map(Path, paths):
         if p.is_dir():
-            files.extend(sorted(q for q in p.rglob("*.lean") if ".lake" not in q.parts))
+            # backend/ holds copies of intermediate files, not part of the checked project
+            files.extend(sorted(q for q in p.rglob("*.lean")
+                                if ".lake" not in q.parts and "backend" not in q.relative_to(p).parts))
         elif p.suffix == ".lean":
             files.append(p)
         else:
@@ -670,9 +698,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--strict", action="store_true", help="legacy tactics are errors")
+    ap.add_argument("--allow-native", action="store_true",
+                    help="accept the tactic native_decide in certificate files (dynacert "
+                         "--check native; trusts the compiler)")
     ap.add_argument("--json", action="store_true", help="machine-readable report on stdout")
     ap.add_argument("-q", "--quiet", action="store_true", help="print errors only")
     args = ap.parse_args(argv)
+    global ALLOW_NATIVE
+    ALLOW_NATIVE = args.allow_native
     try:
         files = iter_lean(args.paths)
     except FileNotFoundError as e:
@@ -697,7 +730,7 @@ def main(argv: list[str] | None = None) -> int:
                 if f.severity == "error" or not args.quiet:
                     print(f)
         legacy = sum(1 for r in reports for f in r.findings if f.rule == "legacy-tactic")
-        print(f"audit_cert: {len(reports)} files, {n_err} errors, {n_warn} warnings"
+        print(f"audit_cert{' (native_decide allowed)' if ALLOW_NATIVE else ''}: {len(reports)} files, {n_err} errors, {n_warn} warnings"
               f" ({legacy} legacy-tactic uses)")
     return 1 if n_err else 0
 

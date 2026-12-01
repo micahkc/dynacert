@@ -7,8 +7,11 @@ A method is a plugin behind the contract in `python/dynacert/methods/contract.py
    each guarantee id to the bound the candidate would prove (exact `Fraction`s, rounded as
    DynaCert 1 rounds); `Candidate.data` holds the method's matrices, multipliers, levels,
    regions and witnesses.
-3. `emit(candidate, model, spec) -> str`: Cert.lean. **Not ported yet**: every method raises
-   `NotImplementedError` until the claim generator exists (R1, R3, R4).
+3. `emit(candidate, model, spec, claim=None) -> str`: Cert.lean, through `dynacert.emit`
+   (D16): `dynacert.emit.emit(candidate, claim, model=model)`. The certificate is stated about
+   the claim's `Problem` (Spec.lean's `def problem`), so the claim is required. Emitters exist
+   for `lmi` (single LTI model, fixed start), `sector` and `compose` (QC blocks, atoms `unit`
+   and `sin`); `polyhedral` and `switched` still raise `NotImplementedError`.
 
 `portfolio()` lists the registered methods cheapest first.
 

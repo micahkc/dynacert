@@ -107,6 +107,15 @@ rational witnesses.
   weaker statement under the expected name.
 - No certificate file defines a `Spec.*` name or opens `namespace …Spec`, so it cannot shadow
   `Spec.Claim` with its own definition.
+- DynaCert 2 (added for the emitters, D16, approved by the lead 2026-11-18): the generated
+  Spec.lean has a top-level `def problem`, so `theorem certified : problem.Claim` is also
+  accepted; `import Spec` is an allowed import, and the names declared in the sibling
+  `Spec.lean` count as file-declared names (so `simp only [problem, …]` passes). The simproc
+  `Nat.reduceLT` and `Fin.reduceSucc` are registered simp lemmas: they decide literal `Nat`
+  comparisons and normalize `Fin.succ` of a literal; this is
+  how `Sem.get v i` is read at a literal in-range index. A large certificate is split into
+  modules (`CertCommon`, `CertM0`, …, imported by Cert.lean): imports `Cert*` without a dot
+  are allowed, and names declared in such sibling files count as file-declared names.
 
 Data definitions are not otherwise restricted: a `def` whose body is a term (rational matrices,
 structures built from `by decide +kernel` fields) is checked like any other term.

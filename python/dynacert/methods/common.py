@@ -86,8 +86,14 @@ class SearchMethod:
     name = ""
     cost = 100
 
-    def emit(self, candidate: Candidate, model: Model, spec: Spec) -> str:
-        raise NotImplementedError(f"{self.name}: Lean emission is not ported yet")
+    def emit(self, candidate: Candidate, model: Model, spec: Spec, claim=None) -> str:
+        """Cert.lean via `dynacert.emit` (D16). The certificate is stated about the claim's
+        `Problem`, so the claim (`claim.build.Claim` or a `Problem`) is required."""
+        if claim is None:
+            raise NotImplementedError(f"{self.name}: emission needs the claim; call "
+                                      "dynacert.emit.emit(candidate, claim, model=model)")
+        from ..emit import emit
+        return emit(candidate, claim, model=model, spec=spec)
 
     def __repr__(self) -> str:
         return f"<method {self.name} cost {self.cost}>"
