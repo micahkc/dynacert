@@ -34,3 +34,9 @@ import Dynacert.Normal.QC
 import Dynacert.Lie.NormalTube
 import Dynacert.Lie.Field
 import Dynacert.Lie.QuatFn
+import Dynacert.QC.Flow
+import Dynacert.QC.Sound
+import Dynacert.QC.Methods
+import Dynacert.QC.Atoms
+import Dynacert.QC.Init
+import Dynacert.QC.Examples
