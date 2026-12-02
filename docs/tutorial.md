@@ -18,7 +18,7 @@ You need three things:
 
 - **This repository**, on branch `v2`.
 - **The Lean library, built once.** Run `cd lean && ../scripts/lean-capped.sh lake build` (about 3 minutes, peak 6.5 GB). See `docs/lean.md`.
-- **rumoca's `dynacert-v2` build.** DynaCert finds it automatically when it sits next to this repository at `../rumoca/rumoca-dynacert-v2`. Otherwise set `DYNACERT_RUMOCA_V2` to its folder (see `docs/rumoca-dynacert-v2.md`).
+- **A rumoca build from branch `dynacert-upstream`** (its CLI and Python binding). DynaCert finds it automatically when it sits next to this repository at `../rumoca/rumoca-dynacert-up`. Otherwise set `DYNACERT_RUMOCA_V2` to its folder (see `docs/rumoca-dynacert-v2.md`). The code-generation targets are in this repository (`rumoca-targets/`).
 
 The commands below run DynaCert 2 from the checkout:
 
@@ -91,7 +91,7 @@ switched: refused: no if-expressions in the equations (not a switched model)
 sector: refused: the closed loop is linear: no residual channels (use lmi)
 compose: refused: the closed loop is linear: no residual channels (use lmi)
 lake build of out/msd (capped at 8G)
-MSD-1: proved  margin [+0.156, n/a]  (kept 0.8438 from lmi)
+MSD-1: proved  margin [+0.156, n/a]  (kept 0.8439 from lmi)
 out: out/msd  (report.pdf, record.json, Cert.lean)
 ```
 
@@ -101,12 +101,12 @@ The whole run takes about 1.5 minutes. The first line names the rumoca build use
 
 1. **Writes the claim.** rumoca compiles the plant and spec, and DynaCert turns them into `Spec.lean`, the exact statement to be proved. The claim depends on those two files only, never on how it gets proved.
 2. **Searches.** It runs every certificate method, cheapest first. Each method either refuses with a reason or finds a bound:
-   - lmi proves |x| ≤ 0.8438;
+   - lmi proves |x| ≤ 0.8439;
    - polyhedral would give a slightly tighter 0.8371, but it has no Lean emitter yet.
 3. **Writes and checks the proof.** It writes `Cert.lean` and has Lean check it, under a memory cap.
 4. **Reports the verdict.** "Proved" is reported only when Lean accepts the proof *and* `#print axioms certified` lists only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). A `sorry` anywhere would show up there and block the verdict.
 
-The **margin** is (limit − bound) / tolerance = (1 − 0.8438) / 1 = +0.156. A positive margin means the guarantee is met with room to spare.
+The **margin** is (limit − bound) / tolerance = (1 − 0.8439) / 1 = +0.156. A positive margin means the guarantee is met with room to spare.
 
 ## 4. What was proved: read `Spec.lean`
 
@@ -213,7 +213,7 @@ The exact meaning of each block, and why the claim is phrased this way, is in `d
   theorem certified : problem.Claim := Cert.main
   ```
 
-The idea behind `lmi_sound`: V can't grow past a level `c` while |d| ≤ 1. Every x with V(x) ≤ c also has |x| ≤ 0.8438. So the position never leaves that bound.
+The idea behind `lmi_sound`: V can't grow past a level `c` while |d| ≤ 1. Every x with V(x) ≤ c also has |x| ≤ 0.8439. So the position never leaves that bound.
 
 The Python code that found `P` is **not** trusted. If it got anything wrong, Lean would reject the file.
 
@@ -236,7 +236,7 @@ A proof says the bound holds. Simulation shows how close real disturbances get t
 
 ```bash
 dynacert validate examples/tutorial/MassSpringDamper.mo examples/tutorial/MassSpringDamperSpec.mo -o out/msd -n 100
-# MSD-1: proved  margin [+0.156, +0.25]  (kept 0.8438 from lmi, worst run 0.7497)
+# MSD-1: proved  margin [+0.156, +0.25]  (kept 0.8439 from lmi, worst run 0.7497)
 dynacert plot out/msd                    # writes out/msd/plots/runs.png and worst.png
 ```
 
@@ -247,11 +247,11 @@ Both commands also refresh `out/msd/report.pdf`.
 - **Random disturbances (Monte Carlo).** It simulates random signals within ±1 N.
 - **An optimized worst case (falsification).** It searches for the disturbance that pushes x as far as possible.
 
-The worst case found reaches |x| = 0.7497. So the true worst case lies between 0.7497 (reached) and 0.8438 (proved). That is the margin interval [+0.156, +0.25].
+The worst case found reaches |x| = 0.7497. So the true worst case lies between 0.7497 (reached) and 0.8439 (proved). That is the margin interval [+0.156, +0.25].
 
 ![Monte Carlo runs](img/tutorial-runs.png)
 
-*Grey: 50 random-disturbance runs. Orange: the worst case found by optimization. Red dashed: the 1 m limit. Blue: the proved bound, 0.8438 m. No run can cross the blue line, because the theorem forbids it.*
+*Grey: 50 random-disturbance runs. Orange: the worst case found by optimization. Red dashed: the 1 m limit. Blue: the proved bound, 0.8439 m. No run can cross the blue line, because the theorem forbids it.*
 
 ![Worst-case disturbance](img/tutorial-worst.png)
 
@@ -342,7 +342,7 @@ The other files from the run are in `out/msd/backend/`:
 
 **Break it.** Lower the limit to `limit = 0.7` in the spec and run `prove` again:
 
-- lmi's bound of 0.8438 no longer fits, so the guarantee can't be proved;
+- lmi's bound of 0.8439 no longer fits, so the guarantee can't be proved;
 - `validate` then finds a run above 0.7, so the verdict becomes **violated**, with a counterexample in `backend/falsify/`.
 
 **Find the largest disturbance it can take.** `maximize` scales the named blocks' bounds up and down, screening each level by the search alone and skipping Lean. It then proves the best level it found:
