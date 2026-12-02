@@ -1,0 +1,13 @@
+name = "{{ model_name | sanitize | lower }}"
+defaultTargets = ["{{ model_name | sanitize }}"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "5e932f97dd25535344f80f9dd8da3aab83df0fe6"
+
+[[lean_lib]]
+name = "Rumoca"
+
+[[lean_lib]]
+name = "{{ model_name | sanitize }}"

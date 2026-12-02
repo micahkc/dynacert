@@ -1,14 +1,19 @@
 """Where DynaCert 2's rumoca is (docs/rumoca-dynacert-v2.md).
 
-DynaCert 2 needs rumoca's `dynacert-v2` build: the Python binding with `Model.provenance()`,
-the CLI, and the template targets (`dynacert_sem`, `sympy_dae`, `lean_dae`). It never uses or
-changes DynaCert 1's installed binding (`~/.local`, rumoca 0.10.3), which has neither.
+DynaCert 2 needs a rumoca build with `Model.provenance()` (rumoca branch `dynacert-upstream`,
+worktree `../rumoca/rumoca-dynacert-up`): its Python binding and its CLI. The code-generation
+targets (`dynacert_sem`, `sympy_dae`, `lean_dae`) are DynaCert's own, in `rumoca-targets/` of
+this repository. It never uses or changes DynaCert 1's installed binding (`~/.local`, rumoca
+0.10.3).
 
-Environment (either form):
+Environment (all optional):
 
-* `DYNACERT_RUMOCA_V2=<rumoca-dynacert-v2 worktree>`: the three below are derived from it;
-* `DYNACERT_RUMOCA` (CLI binary), `DYNACERT_TARGETS` (codegen target directory) and
-  `PYTHONPATH=<worktree>/target/dynacert-py` (binding), set separately.
+* `DYNACERT_RUMOCA_V2=<rumoca worktree>`: the CLI (`target/msl-fast/rumoca`, else
+  `target/debug/rumoca`) and the binding (`target/dynacert-py`) are taken from it. Without it,
+  `../rumoca/rumoca-dynacert-up` next to this checkout is used when it has a built binding;
+* `DYNACERT_RUMOCA` (CLI binary), `DYNACERT_TARGETS` (target directory, default
+  `<repo>/rumoca-targets`) and `PYTHONPATH=<worktree>/target/dynacert-py` (binding) override
+  the parts separately.
 
 `ensure()` puts the binding first on `sys.path` (before anything imports `rumoca`), exports
 `DYNACERT_RUMOCA`/`DYNACERT_TARGETS` for `dynacert.frontend`, and checks all three; it raises
@@ -26,17 +31,24 @@ class RumocaMissing(RuntimeError):
     pass
 
 
-HELP = ("set DYNACERT_RUMOCA_V2 to the rumoca-dynacert-v2 worktree (or DYNACERT_RUMOCA, "
-        "DYNACERT_TARGETS and PYTHONPATH=<worktree>/target/dynacert-py); see "
-        "docs/rumoca-dynacert-v2.md")
+HELP = ("set DYNACERT_RUMOCA_V2 to the rumoca-dynacert-up worktree (or DYNACERT_RUMOCA and "
+        "PYTHONPATH=<worktree>/target/dynacert-py); see docs/rumoca-dynacert-v2.md")
 
 _done = None
 
 
 REPO = Path(__file__).resolve().parents[3]
-#: Where the dynacert-v2 rumoca worktree sits next to this checkout (used when no variable is
-#: set): <repo>/../rumoca/rumoca-dynacert-v2.
-SIBLING = REPO.parent / "rumoca" / "rumoca-dynacert-v2"
+#: Where DynaCert 2's rumoca worktree sits next to this checkout (used when no variable is
+#: set): <repo>/../rumoca/rumoca-dynacert-up.
+SIBLING = REPO.parent / "rumoca" / "rumoca-dynacert-up"
+#: DynaCert's own code-generation targets.
+TARGETS = REPO / "rumoca-targets"
+
+
+def _cli(w: Path) -> Path:
+    """The worktree's CLI: the optimized `msl-fast` build if there is one, else the debug one."""
+    fast = w / "target" / "msl-fast" / "rumoca"
+    return fast if fast.is_file() else w / "target" / "debug" / "rumoca"
 
 
 def paths() -> dict:
@@ -48,9 +60,9 @@ def paths() -> dict:
     return {
         "worktree": W,
         "bin": Path(os.environ["DYNACERT_RUMOCA"]) if os.environ.get("DYNACERT_RUMOCA") else (
-            W / "target" / "debug" / "rumoca" if W else None),
+            _cli(W) if W else None),
         "targets": Path(os.environ["DYNACERT_TARGETS"]) if os.environ.get("DYNACERT_TARGETS")
-        else (W / "examples" / "codegen" if W else None),
+        else TARGETS,
         "python": W / "target" / "dynacert-py" if W else None,
     }
 
@@ -94,7 +106,7 @@ def ensure() -> dict:
 
 
 def describe(p: dict) -> str:
-    """`rumoca <version> (dynacert-v2 <branch>@<commit>[+dirty], <worktree>)`."""
+    """`rumoca <version> (<branch>@<commit>[+dirty], <worktree>)`."""
     import subprocess
     try:
         v = subprocess.run([str(p["bin"]), "--version"], capture_output=True, text=True,

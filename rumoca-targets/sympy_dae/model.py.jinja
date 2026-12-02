@@ -1,0 +1,628 @@
+{#- sympy-dae: SymPy view of the checked DAE IR.
+
+    Mirrors examples/codegen/lean_dae/model.lean.jinja: the same variable
+    grouping, the same equation owners in the same order, and the same
+    fail-closed feature set (`unsupported-feature:sympy-dae-*`). Sub-expressions
+    are fully parenthesized; readability is secondary to an exact reading. -#}
+
+{#- ---------------------------------------------------------------- names -#}
+{%- macro pystr(s) -%}
+{%- if s is none -%}None
+{%- else -%}"{{ s | string | replace("\\", "\\\\") | replace('"', '\\"') | replace("\n", "\\n") | replace("\r", "\\r") }}"
+{%- endif -%}
+{%- endmacro -%}
+
+{#- JSON-shaped template value -> Python literal -#}
+{%- macro pyval(v) -%}
+{%- if v is none -%}None
+{%- elif v is boolean -%}{{ "True" if v else "False" }}
+{%- elif v is string -%}{{ pystr(v) }}
+{%- elif v is number -%}{{ v }}
+{%- elif v is mapping -%}{{ "{" }}{% for k in v %}{{ pystr(k) }}: {{ pyval(v[k]) }}{{ ", " if not loop.last else "" }}{% endfor %}{{ "}" }}
+{%- elif v is sequence -%}[{% for x in v %}{{ pyval(x) }}{{ ", " if not loop.last else "" }}{% endfor %}]
+{%- else -%}{{ pystr(v) }}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro binder_name(bd) -%}b_{{ bd.display_name | sanitize }}{%- endmacro -%}
+
+{%- macro dims_of(id) -%}{{ dae.expressions[id].value_type.dimensions | length }}{%- endmacro -%}
+
+{#- Parameters may also be Integer, Boolean, String or an enumeration (as lean-dae):
+    Integer and enumeration parameters are integer symbols (an enumeration literal is
+    its 1-based ordinal), Boolean and String parameters plain symbols. -#}
+{%- macro check_type(type_id, provenance, role) -%}
+{%- set ty = dae.value_types[type_id].value_type -%}
+{%- if ty.scalar != "real" and not (role in ["parameter", "constant"] and ty.scalar in ["integer", "boolean", "string", "enumeration"]) -%}{{ fail_at("unsupported-feature:sympy-dae-scalar:" ~ ty.scalar, provenance) }}
+{%- elif ty.dimensions | length > 2 -%}{{ fail_at("unsupported-feature:sympy-dae-rank:" ~ (ty.dimensions | length), provenance) }}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro shape_of(type_id) -%}
+{%- set d = dae.value_types[type_id].value_type.dimensions -%}
+({% for n in d %}{{ n }}{{ ", " if not loop.last or d | length == 1 else "" }}{% endfor %})
+{%- endmacro -%}
+
+{%- macro group_of(role) -%}
+{%- if role in ["parameter", "constant"] -%}P
+{%- elif role == "input" -%}U
+{%- elif role == "state" -%}X
+{%- elif role in ["algebraic", "output"] -%}Y
+{%- else -%}?
+{%- endif -%}
+{%- endmacro -%}
+
+{#- ---------------------------------------------------------- expressions -#}
+{%- macro fin_binder(c) -%}
+{%- set bd = dae.domains[c.domain].domain.binders[c.ordinal] -%}
+{%- if bd.lower == 1 and bd.step == 1 and bd.upper > 0 -%}yes{%- endif -%}
+{%- endmacro -%}
+
+{%- macro coordinate(c, provenance) -%}
+{%- if c.kind in ["parameter", "input", "state", "algebraic"] -%}
+{%- set v = dae.variables[c.id] -%}
+{%- set g = group_of(v.role) -%}
+{%- if g == "?" -%}{{ fail_at("unsupported-feature:sympy-dae-role:" ~ v.role, provenance) }}{%- endif -%}
+{{ g }}[{{ pystr(v.name) }}]
+{%- elif c.kind == "derivative" -%}DX[{{ pystr(dae.variables[c.id].name) }}]
+{%- elif c.kind == "time" -%}t
+{%- elif c.kind == "function_parameter" -%}{{ fn_param(c.function, c.ordinal) }}
+{%- elif c.kind == "binder" -%}Integer({{ binder_name(dae.domains[c.domain].domain.binders[c.ordinal]) }})
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-coordinate:" ~ c.kind, provenance) }}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro is_int_literal(id) -%}
+{%- set o = dae.expressions[id].operation -%}
+{%- if o.kind == "literal" and o.value.integer is defined -%}yes{%- endif -%}
+{%- endmacro -%}
+
+{#- subscript position `pos` of `base`: literal k -> `k-1`, whole-range binder -> `b_i - 1` -#}
+{%- macro direct_subscript(base, pos, sid) -%}
+{%- set o = dae.expressions[sid].operation -%}
+{%- if o.kind == "literal" and o.value.integer is defined -%}{{ o.value.integer - 1 }}
+{%- elif o.kind == "coordinate" and o.coordinate.kind == "binder" and fin_binder(o.coordinate) == "yes" and dae.domains[o.coordinate.domain].domain.binders[o.coordinate.ordinal].upper == dae.expressions[base].value_type.dimensions[pos] -%}{{ binder_name(dae.domains[o.coordinate.domain].domain.binders[o.coordinate.ordinal]) }} - 1
+{%- endif -%}
+{%- endmacro -%}
+
+{#- `v[a:s:b]` with literal bounds -#}
+{%- macro slice_expr(e, op) -%}
+{%- if op.subscripts | length != 1 or dae.expressions[op.base].value_type.dimensions | length != 1 -%}{{ fail_at("unsupported-feature:sympy-dae-subscript:slice-rank", e.provenance) }}{%- endif -%}
+{%- set r = dae.expressions[op.subscripts[0].expression].operation -%}
+{%- if r.kind != "range" or r.start.value is not defined or r.stop.value is not defined -%}{{ fail_at("unsupported-feature:sympy-dae-subscript:dynamic-slice", e.provenance) }}{%- endif -%}
+{%- set step = 1 if r.explicit_step is none else r.explicit_step.value -%}
+{%- set k = e.value_type.dimensions[0] -%}
+{%- if step is not number or step < 1 or r.start.value < 1 or k < 1 -%}{{ fail_at("unsupported-feature:sympy-dae-subscript:slice-range", e.provenance) }}{%- endif -%}
+_slice({{ expr(op.base) }}, {{ r.start.value - 1 }}, {{ step }}, {{ k }})
+{%- endmacro -%}
+
+{%- macro index_expr(e, op) -%}
+{%- set ns = namespace(direct=true) -%}
+{%- if op.subscripts | selectattr("kind", "equalto", "slice") | list | length > 0 -%}{{ slice_expr(e, op) }}{%- else -%}
+{%- for s in op.subscripts -%}
+{%- if s.kind != "index" -%}{{ fail_at("unsupported-feature:sympy-dae-subscript:" ~ s.kind, e.provenance) }}{%- endif -%}
+{%- if direct_subscript(op.base, loop.index0, s.expression) == "" -%}{%- set ns.direct = false -%}{%- endif -%}
+{%- endfor -%}
+{%- if ns.direct -%}
+{{ expr(op.base) }}[{% for s in op.subscripts %}{{ direct_subscript(op.base, loop.index0, s.expression) }}{{ ", " if not loop.last else "" }}{% endfor %}]
+{%- elif dae.expressions[op.base].value_type.dimensions | length == 1 and op.subscripts | length == 1 -%}
+_at1({{ expr(op.base) }}, {{ expr(op.subscripts[0].expression) }})
+{%- elif dae.expressions[op.base].value_type.dimensions | length == 2 and op.subscripts | length == 2 -%}
+_at2({{ expr(op.base) }}, {{ expr(op.subscripts[0].expression) }}, {{ expr(op.subscripts[1].expression) }})
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-dynamic-subscript", e.provenance) }}
+{%- endif -%}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro binary(e, op) -%}
+{%- set o = op.operator -%}
+{%- set l = dims_of(op.lhs) | int -%}
+{%- set r = dims_of(op.rhs) | int -%}
+{%- if o in ["add", "elementwise_add", "subtract", "elementwise_subtract"] -%}
+{%- if l != r -%}{{ fail_at("unsupported-feature:sympy-dae-broadcast-" ~ o, e.provenance) }}{%- endif -%}
+({{ expr(op.lhs) }} {{ "+" if o in ["add", "elementwise_add"] else "-" }} {{ expr(op.rhs) }})
+{%- elif o == "multiply" or (o == "elementwise_multiply" and (l == 0 or r == 0)) -%}
+{%- if (l == 0 or r == 0) or (l == 2 and r == 1) or (l == 2 and r == 2) -%}({{ expr(op.lhs) }} * {{ expr(op.rhs) }})
+{%- elif l == 1 and r == 1 -%}_dot({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- elif l == 1 and r == 2 -%}_vecmat({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-multiply-shape", e.provenance) }}
+{%- endif -%}
+{%- elif o == "elementwise_multiply" -%}_hadamard({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- elif o in ["divide", "elementwise_divide"] -%}
+{%- if r != 0 and o == "divide" -%}{{ fail_at("unsupported-feature:sympy-dae-divide-by-array", e.provenance) }}
+{%- elif r == 0 -%}({{ expr(op.lhs) }} / {{ expr(op.rhs) }})
+{%- elif l == 1 and r == 1 -%}_ediv({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-elementwise-divide-shape", e.provenance) }}
+{%- endif -%}
+{%- elif o in ["power", "elementwise_power"] -%}
+{%- if r != 0 -%}{{ fail_at("unsupported-feature:sympy-dae-array-power", e.provenance) }}
+{%- elif l == 2 and o == "power" and is_int_literal(op.rhs) == "yes" and dae.expressions[op.rhs].operation.value.integer >= 0 -%}({{ expr(op.lhs) }} ** {{ dae.expressions[op.rhs].operation.value.integer }})
+{%- elif l != 0 and o == "elementwise_power" -%}_epow({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- elif l != 0 -%}{{ fail_at("unsupported-feature:sympy-dae-array-power", e.provenance) }}
+{%- elif is_int_literal(op.rhs) == "yes" and dae.expressions[op.rhs].operation.value.integer >= 0 -%}({{ expr(op.lhs) }} ** {{ dae.expressions[op.rhs].operation.value.integer }})
+{%- else -%}({{ expr(op.lhs) }} ** {{ expr(op.rhs) }})
+{%- endif -%}
+{%- elif o in ["equal", "not_equal", "less", "less_equal", "greater", "greater_equal"] -%}
+{{ {"equal": "Eq", "not_equal": "Ne", "less": "Lt", "less_equal": "Le", "greater": "Gt", "greater_equal": "Ge"}[o] }}({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- elif o == "and" -%}And({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- elif o == "or" -%}Or({{ expr(op.lhs) }}, {{ expr(op.rhs) }})
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-binary:" ~ o, e.provenance) }}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro builtin(e, op) -%}
+{%- set a = op.arguments -%}
+{%- set b = op.builtin -%}
+{%- set scalar_args = namespace(ok=true) -%}
+{%- for arg in a %}{% if dims_of(arg) | int != 0 %}{% set scalar_args.ok = false %}{% endif %}{% endfor -%}
+{%- if b in ["no_event", "homotopy"] -%}{{ expr(a[0]) }}
+{%- elif b == "smooth" -%}{{ expr(a[1]) }}
+{%- elif b == "transpose" -%}{{ expr(a[0]) }}.T
+{%- elif b == "cross" -%}{{ expr(a[0]) }}.cross({{ expr(a[1]) }})
+{%- elif b == "skew" -%}_skew({{ expr(a[0]) }})
+{%- elif b == "sum" and dims_of(a[0]) | int == 1 -%}Add(*{{ expr(a[0]) }})
+{%- elif b == "fill" and dims_of(a[0]) | int == 0 and e.value_type.dimensions | length in [1, 2] -%}_fill({{ expr(a[0]) }}, {{ shape_of(e.value_type_id) }})
+{%- elif b == "zeros" -%}{{ check_type(e.value_type_id, e.provenance) }}_zeros({{ shape_of(e.value_type_id) }})
+{%- elif b == "identity" -%}{{ check_type(e.value_type_id, e.provenance) }}_identity({{ shape_of(e.value_type_id) }})
+{%- elif not scalar_args.ok -%}{{ fail_at("unsupported-feature:sympy-dae-array-builtin:" ~ b, e.provenance) }}
+{%- elif b in ["sin", "cos", "tan", "exp", "log", "sqrt", "sinh", "cosh", "tanh", "asin", "acos", "atan"] -%}{{ b }}({{ expr(a[0]) }})
+{%- elif b == "log10" -%}log({{ expr(a[0]) }}, 10)
+{%- elif b == "abs" -%}Abs({{ expr(a[0]) }})
+{%- elif b == "sign" -%}sign({{ expr(a[0]) }})
+{%- elif b == "atan2" -%}atan2({{ expr(a[0]) }}, {{ expr(a[1]) }})
+{%- elif b in ["min", "max"] and a | length == 2 -%}{{ "Min" if b == "min" else "Max" }}({{ expr(a[0]) }}, {{ expr(a[1]) }})
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-builtin:" ~ b, e.provenance) }}
+{%- endif -%}
+{%- endmacro -%}
+
+{#- A real literal is read exactly from its decimal text, as Lean's OfScientific does. -#}
+{%- macro real_literal(value, provenance) -%}
+{%- set s = value | string -%}
+{%- if s | lower in ["inf", "-inf", "nan", "infinity", "-infinity"] -%}{{ fail_at("unsupported-feature:sympy-dae-nonfinite-literal", provenance) }}
+{%- else -%}Rational("{{ s }}")
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro expr(id) -%}
+{%- set e = dae.expressions[id] -%}
+{%- set op = e.operation -%}
+{%- if op.kind == "literal" -%}
+  {%- if op.value.real is defined -%}{{ real_literal(op.value.real, e.provenance) }}
+  {%- elif op.value.integer is defined -%}Integer({{ op.value.integer }})
+  {%- elif op.value.boolean is defined -%}{{ "true" if op.value.boolean else "false" }}
+  {%- elif op.value.enumeration is defined -%}Integer({{ op.value.enumeration }})
+  {%- elif op.value.string is defined -%}{{ pystr(op.value.string) }}
+  {%- else -%}{{ fail_at("unsupported-feature:sympy-dae-literal", e.provenance) }}
+  {%- endif -%}
+{%- elif op.kind == "coordinate" -%}{{ coordinate(op.coordinate, e.provenance) }}
+{%- elif op.kind == "unary" -%}
+  {%- if op.operator == "plus" -%}{{ expr(op.operand) }}
+  {%- elif op.operator == "negate" -%}(-{{ expr(op.operand) }})
+  {%- elif op.operator == "not" -%}Not({{ expr(op.operand) }})
+  {%- else -%}{{ fail_at("unsupported-feature:sympy-dae-unary:" ~ op.operator, e.provenance) }}
+  {%- endif -%}
+{%- elif op.kind == "binary" -%}{{ binary(e, op) }}
+{%- elif op.kind == "conditional" -%}
+  _piecewise({% for ordinal in range(0, op.operands | length - 1, 2) %}({{ expr(op.operands[ordinal + 1]) }}, {{ expr(op.operands[ordinal]) }}), {% endfor %}({{ expr(op.operands[op.operands | length - 1]) }}, true))
+{%- elif op.kind == "array" -%}
+  {%- if e.value_type.dimensions | length == 2 -%}_rows([{% for el in op.elements %}{{ expr(el) }}{{ ", " if not loop.last else "" }}{% endfor %}])
+  {%- else -%}Matrix([{% for el in op.elements %}{{ expr(el) }}{{ ", " if not loop.last else "" }}{% endfor %}])
+  {%- endif -%}
+{%- elif op.kind == "index" -%}{{ index_expr(e, op) }}
+{%- elif op.kind == "builtin" -%}{{ builtin(e, op) }}
+{%- elif op.kind == "call" -%}{{ call_expr(e, op) }}
+{%- elif op.kind == "function_value" -%}{{ def_name(op.function, op.definition) }}
+{%- elif op.kind == "comprehension" -%}{{ comprehension(e, op) }}
+{%- elif op.kind == "array_update" -%}{{ array_update(e, op) }}
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-expression:" ~ op.kind, e.provenance) }}
+{%- endif -%}
+{%- endmacro -%}
+
+{#- ------------------------------------------------------------ equations -#}
+{%- macro residual(id) -%}
+{%- set op = dae.expressions[id].operation -%}
+{%- if op.kind == "binary" and op.operator in ["subtract", "elementwise_subtract"] -%}
+Eq({{ expr(op.lhs) }}, {{ expr(op.rhs) }}, evaluate=False)
+{%- else -%}
+Eq({{ expr(id) }}, {{ "_zeros(" ~ shape_of(dae.expressions[id].value_type_id) ~ ")" if dims_of(id) | int > 0 else "Integer(0)" }}, evaluate=False)
+{%- endif -%}
+{%- endmacro -%}
+
+{#- One Lean `Equations` conjunct: a residual is one `Eq`; a structured family
+    is the list of its bodies over every binder value it mentions. -#}
+{%- macro owner_entry(owner) -%}
+{%- if owner.kind == "residual" -%}{{ residual(owner.residual) }}
+{%- elif owner.kind == "structured" -%}
+{%- set body -%}{% for body in owner.bodies %}{{ residual(body) }}{{ ", " if not loop.last else "" }}{% endfor %}{%- endset -%}
+{%- set ns = namespace(loops="") -%}
+{%- for binder in dae.domains[owner.domain].domain.binders if binder_name(binder) in body -%}
+{%- set ns.loops = ns.loops ~ " for " ~ binder_name(binder) ~ " in range(" ~ binder.lower ~ ", " ~ (binder.upper + 1) ~ ", " ~ binder.step ~ ")" -%}
+{%- endfor -%}
+{%- if ns.loops == "" -%}[{{ body }}]
+{%- else -%}[_eq for _eqs in ([{{ body }}]{{ ns.loops }}) for _eq in _eqs]
+{%- endif -%}
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-equation-owner:" ~ owner.kind, owner.provenance) }}
+{%- endif -%}
+{%- endmacro -%}
+
+{#- value-equation `lhs = e` with scalar `e` broadcast over an array `lhs` -#}
+{%- macro assign_value(type_id, id) -%}
+{%- set rank = dae.value_types[type_id].value_type.dimensions | length -%}
+{%- set er = dims_of(id) | int -%}
+{%- if rank == er -%}{{ expr(id) }}
+{%- elif er == 0 and rank in [1, 2] -%}_fill({{ expr(id) }}, {{ shape_of(type_id) }})
+{%- else -%}{{ fail("unsupported-feature:sympy-dae-attribute-shape") }}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro symbol_value(v, prefix) -%}
+{%- set ty = dae.value_types[v.value_type_id].value_type -%}
+{%- set d = ty.dimensions -%}
+{%- set kind = {"real": "real=True", "integer": "integer=True", "enumeration": "integer=True"}[ty.scalar] | default("") -%}
+{%- if d | length == 0 -%}Symbol({{ pystr(prefix ~ v.name) }}{{ ", " ~ kind if kind else "" }})
+{%- elif ty.scalar == "real" -%}_symbols({{ pystr(prefix ~ v.name) }}, {{ shape_of(v.value_type_id) }})
+{%- else -%}_symbols({{ pystr(prefix ~ v.name) }}, {{ shape_of(v.value_type_id) }}, {{ pystr(ty.scalar) }})
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro variable_record(v) -%}
+    {
+        "name": {{ pystr(v.name) }},
+        "role": {{ pystr(v.role) }},
+        "shape": {{ shape_of(v.value_type_id) }},
+        "scalar": {{ pystr(dae.value_types[v.value_type_id].value_type.scalar) }},
+        "symbol": {{ group_of(v.role) }}[{{ pystr(v.name) }}],
+{%- if v.role in ["parameter", "constant"] and v.attributes.binding is not none %}
+        "binding": PARAM_BINDINGS[{{ pystr(v.name) }}],
+{%- else %}
+        "binding": None,
+{%- endif %}
+        "binding_values": {{ pyval(v.attributes.binding_values) }},
+{%- if v.role == "state" and v.attributes.fixed == true and v.attributes.start is not none %}
+        "start": INITIAL[{{ pystr(v.name) }}],
+{%- else %}
+        "start": None,
+{%- endif %}
+        "start_values": {{ pyval(v.attributes.start_values) }},
+        "fixed": {{ pyval(v.attributes.fixed) }},
+        "unit": {{ pystr(v.attributes.unit) }},
+        "description": {{ pystr(v.attributes.description) }},
+        "minimum_values": {{ pyval(v.attributes.minimum_values) }},
+        "maximum_values": {{ pyval(v.attributes.maximum_values) }},
+        "nominal_values": {{ pyval(v.attributes.nominal_values) }},
+        "state_select": {{ pyval(v.attributes.state_select) }},
+        "causality": {{ pyval(v.attributes.causality) }},
+        "path": {{ component_path(v) }},
+        "physical": {{ pyval(v.attributes.physical) if v.attributes.physical is defined else "None" }},
+    },
+{%- endmacro -%}
+
+{#- The instance path of a variable (`mass.a.f` -> ["mass", "a", "f"]),
+    from its component reference rather than by splitting the flat name. -#}
+{%- macro component_path(v) -%}
+{%- if v.attributes.component_reference is none -%}None
+{%- else -%}[{% for part in v.attributes.component_reference.parts %}{{ pystr(part.ident) }}{{ ", " if not loop.last else "" }}{% endfor %}]
+{%- endif -%}
+{%- endmacro -%}
+
+{#- Where an equation came from: "source", or the generated kind
+    ("connection_equation", "flow_balance_equation", ...), with its span.
+    Equations generated from one `connect` share a span. -#}
+{%- macro owner_origin(owner) -%}
+{%- set prov = owner.provenance -%}
+{%- set o = prov.origin -%}
+{"origin": {{ pystr(o.generated if o is mapping else o) }}, "span": ({{ prov.span.source }}, {{ prov.span.start }}, {{ prov.span.end }})}
+{%- endmacro -%}
+
+{%- macro variable_list(name, roles) -%}
+{{ name }} = [
+{%- for v in dae.variables if v.role in roles %}
+    {{ variable_record(v) }}
+{%- endfor %}
+]
+{%- endmacro -%}
+
+{%- macro symbol_table(name, roles, prefix) -%}
+{{ name }} = {
+{%- for v in dae.variables if v.role in roles %}
+    {{ pystr(v.name) }}: {{ symbol_value(v, prefix) }},
+{%- endfor %}
+}
+{%- endmacro -%}
+
+{#- ------------------------------------------------------------ functions -#}
+{#- Each Modelica function is a Python function building SymPy values (`FUNCTIONS`,
+    keyed by its full Modelica path). Call sites read `call("<path>", args...)`;
+    `call` evaluates the function inline by default, and `equations(call=...)`
+    rebuilds `EQUATIONS` with another handler (e.g. one returning an opaque applied
+    `sympy.Function` for structure discovery). Locals: `p_<name>` parameters,
+    `v_<name>_<k>` the k-th assignment of `<name>`, `b_<name>` loop binders. -#}
+{%- macro fn_param(fid, ordinal) -%}p_{{ dae.functions[fid].parameters[ordinal].name | sanitize }}{%- endmacro -%}
+
+{%- macro def_name(fid, d) -%}
+{%- set f = dae.functions[fid] -%}
+{%- set t = f.definitions[d].target -%}
+v_{{ f.values[t].name | sanitize }}_{{ f.definitions[:d] | selectattr("target", "equalto", t) | list | length }}
+{%- endmacro -%}
+
+{%- macro call_expr(e, op) -%}
+{%- set f = dae.functions[op.function] -%}
+{%- if f.external is not none -%}{{ fail_at("unsupported-feature:sympy-dae-external-function", e.provenance) }}{%- endif -%}
+{%- if f.results | length != 1 -%}{{ fail_at("unsupported-feature:sympy-dae-multiple-outputs", e.provenance) }}{%- endif -%}
+call({{ pystr(f.name) }}{% for a in op.arguments %}, {{ expr(a) }}{% endfor %})
+{%- endmacro -%}
+
+{%- macro comprehension(e, op) -%}
+{%- set binders = dae.domains[op.domain].domain.binders -%}
+{%- set dims = e.value_type.dimensions -%}
+{%- if binders | length != dims | length or dims | length > 2 -%}{{ fail_at("unsupported-feature:sympy-dae-comprehension-shape", e.provenance) }}{%- endif -%}
+{%- for bd in binders -%}
+{%- if bd.lower != 1 or bd.step != 1 or bd.upper != dims[loop.index0] -%}{{ fail_at("unsupported-feature:sympy-dae-comprehension-range", e.provenance) }}{%- endif -%}
+{%- endfor -%}
+_comp({{ shape_of(e.value_type_id) }}, lambda {% for bd in binders %}{{ binder_name(bd) }}{{ ", " if not loop.last else "" }}{% endfor %}: {{ expr(op.body) }})
+{%- endmacro -%}
+
+{%- macro array_update(e, op) -%}
+{%- for sub in op.subscripts -%}
+{%- if sub.kind != "index" -%}{{ fail_at("unsupported-feature:sympy-dae-update-subscript:" ~ sub.kind, e.provenance) }}{%- endif -%}
+{%- endfor -%}
+{%- set rank = dae.expressions[op.base].value_type.dimensions | length -%}
+{%- if rank != op.subscripts | length or rank > 2 -%}{{ fail_at("unsupported-feature:sympy-dae-update-shape", e.provenance) }}{%- endif -%}
+_upd({{ expr(op.base) }}, ({% for sub in op.subscripts %}{{ expr(sub.expression) }}, {% endfor %}), {{ expr(op.value) }})
+{%- endmacro -%}
+
+{%- macro fn_fold(f, st, pad) -%}
+{%- set fold = f.folds[st.fold] -%}
+{%- set binders = dae.domains[fold.domain].domain.binders -%}
+{%- for carried in fold.parameter_definitions -%}
+{{ pad }}{{ def_name(f.id, carried) }} = {{ def_name(f.id, fold.initial_definitions[loop.index0]) }}
+{% endfor -%}
+{%- for bd in binders -%}
+{%- if bd.step <= 0 -%}{{ fail_at("unsupported-feature:sympy-dae-loop-range", fold.provenance) }}{%- endif -%}
+{{ pad }}{{ "    " * loop.index0 }}for {{ binder_name(bd) }} in range({{ bd.lower }}, {{ bd.upper + 1 }}, {{ bd.step }}):
+{% endfor -%}
+{%- set inner = pad ~ ("    " * (binders | length)) -%}
+{{ fn_statements(f, st.statements, inner) -}}
+{%- for carried in fold.parameter_definitions -%}
+{{ inner }}{{ def_name(f.id, carried) }} = {{ def_name(f.id, fold.update_definitions[loop.index0]) }}
+{% endfor -%}
+{%- for carried in fold.parameter_definitions -%}
+{{ pad }}{{ def_name(f.id, fold.output_definitions[loop.index0]) }} = {{ def_name(f.id, carried) }}
+{% endfor -%}
+{%- endmacro -%}
+
+{%- macro fn_statements(f, statements, pad) -%}
+{%- for st in statements -%}
+{%- if st.kind == "assignment" -%}{{ pad }}{{ def_name(f.id, st.definition) }} = {{ expr(f.definitions[st.definition].rhs) }}
+{% elif st.kind == "assignment_group" -%}{{ fn_statements(f, st.statements, pad) }}
+{%- elif st.kind == "for" -%}{{ fn_fold(f, st, pad) }}
+{%- else -%}{{ fail_at("unsupported-feature:sympy-dae-function-statement:" ~ st.kind, f.declaration) }}
+{%- endif -%}
+{%- endfor -%}
+{%- endmacro -%}
+
+{%- macro function_def(f) -%}
+{%- if f.external is not none -%}{{ fail_at("unsupported-feature:sympy-dae-external-function", f.declaration) }}{%- endif -%}
+{%- if f.results | length != 1 -%}{{ fail_at("unsupported-feature:sympy-dae-multiple-outputs", f.declaration) }}{%- endif -%}
+def _fn{{ f.id }}({% for prm in f.parameters %}{{ fn_param(f.id, prm.ordinal) }}{{ ", " if not loop.last else "" }}{% endfor %}):
+    """Modelica function `{{ f.name }}`."""
+{{ fn_statements(f, f.statements, "    ") -}}
+{{ "    " }}return {{ def_name(f.id, f.results[0]) }}
+{%- endmacro -%}
+
+{#- Switching: if-expressions are supported (they render inline as conditional expressions;
+    their relations and zero-crossing roots only steer a simulator's event detection). Every other
+    event construct changes the semantics and is rejected, never dropped. -#}
+{%- set sy = dae.systems -%}
+{%- if sy.events.actions | length > 0 or sy.events.time_events | length > 0
+      or sy.discrete_real.residuals | length > 0 or sy.discrete_values.owners | length > 0
+      or sy.initialization.discrete_values | length > 0
+      or sy.temporal.previous | length > 0 or sy.temporal.terminals | length > 0
+      or sy.temporal.delays | length > 0 or sy.clocks.clocks | length > 0 -%}
+{{ fail("unsupported-feature:sympy-dae-events: when/reinit/pre/sample, time events, discrete variables, delays and clocks are not supported; only if-expressions (continuous-time switching) are") }}
+{%- endif -%}
+{%- for v in dae.variables -%}
+{%- if group_of(v.role) == "?" -%}{{ fail_at("unsupported-feature:sympy-dae-role:" ~ v.role, v.declaration) }}{%- endif -%}
+{{- check_type(v.value_type_id, v.declaration, v.role) -}}
+{%- endfor -%}
+{%- if dae.systems.initialization.owners | length > 0 -%}{{ fail("unsupported-feature:sympy-dae-initial-equations") }}{%- endif -%}
+"""Generated by Rumoca - SymPy view of `{{ model_name }}` from the checked DAE IR.
+
+Mirrors the `lean-dae` target: `EQUATIONS[k]` is the k-th conjunct of the Lean
+`Equations` definition (a structured family is a list of `Eq`, one per binder
+value), `PARAM_BINDINGS` is `Params.Bound`, `INITIAL` is `Initial`.
+
+Symbols: `P`, `U`, `X`, `DX`, `Y` map Modelica names to SymPy symbols for
+parameters/constants, inputs, states, state derivatives (`der_<name>`), and
+algebraics/outputs. Arrays are column `Matrix`es (rank 1) or matrices (rank 2)
+of symbols named `<name>[i]` / `<name>[i,j]` (Modelica 1-based). Real literals
+are exact `Rational`s read from their decimal text.
+"""
+
+from sympy import (  # noqa: F401
+    Abs, Add, And, Eq, Ge, Gt, Integer, Le, Lt, Matrix, Max, Min, Ne, Not, Or,
+    Piecewise, Rational, Symbol, acos, asin, atan, atan2, cos, cosh, exp, eye,
+    false, log, sign, sin, sinh, sqrt, tan, tanh, true, zeros,
+)
+from sympy.matrices import MatrixBase
+
+
+_KINDS = {"real": {"real": True}, "integer": {"integer": True},
+          "enumeration": {"integer": True}, "boolean": {}, "string": {}}
+
+
+def _symbols(name, shape, scalar="real"):
+    kw = _KINDS[scalar]
+    if len(shape) == 1:
+        return Matrix([Symbol(f"{name}[{i + 1}]", **kw) for i in range(shape[0])])
+    return Matrix(shape[0], shape[1], lambda i, j: Symbol(f"{name}[{i + 1},{j + 1}]", **kw))
+
+
+def _zeros(shape):
+    return zeros(shape[0], 1) if len(shape) == 1 else zeros(shape[0], shape[1])
+
+
+def _identity(shape):
+    return eye(shape[0])
+
+
+def _fill(value, shape):
+    return _zeros(shape).applyfunc(lambda _: value)
+
+
+def _rows(rows):
+    return Matrix([list(row) for row in rows])
+
+
+def _dot(a, b):
+    return Add(*[x * y for x, y in zip(a, b)])
+
+
+def _vecmat(v, m):
+    return (v.T * m).T
+
+
+def _hadamard(a, b):
+    return a.multiply_elementwise(b)
+
+
+def _ediv(a, b):
+    return Matrix(a.shape[0], a.shape[1], lambda i, j: a[i, j] / b[i, j])
+
+
+def _skew(v):
+    return Matrix([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+
+
+def _at2(m, r, c):
+    """Modelica `m[r, c]` for non-literal subscripts; `0` outside the matrix (as Lean's `Rumoca.at2`)."""
+    if all(getattr(i, "is_Integer", False) or isinstance(i, int) for i in (r, c)):
+        r, c = int(r), int(c)
+        return m[r - 1, c - 1] if 1 <= r <= m.shape[0] and 1 <= c <= m.shape[1] else Integer(0)
+    return Piecewise(*[(m[i, j], And(Eq(r, i + 1), Eq(c, j + 1)))
+                       for i in range(m.shape[0]) for j in range(m.shape[1])], (Integer(0), true))
+
+
+def _slice(v, off, step, k):
+    """Modelica `v[a:s:b]` (`off = a - 1`, `k` elements), as Lean's `Rumoca.slice`."""
+    return Matrix([v[off + step * i] for i in range(k)])
+
+
+def _epow(v, n):
+    return v.applyfunc(lambda e: e ** n)
+
+
+def _comp(shape, body):
+    """`{body(i, j) for i in 1:m, j in 1:n}` (1-based binders)."""
+    if len(shape) == 1:
+        return Matrix([body(i + 1) for i in range(shape[0])])
+    return Matrix(shape[0], shape[1], lambda i, j: body(i + 1, j + 1))
+
+
+def _upd(v, index, value):
+    """Copy of `v` with the (1-based) element `index` replaced, as Lean's `Rumoca.upd1/2`."""
+    out = Matrix(v)
+    if len(index) == 1:
+        out[int(index[0]) - 1] = value
+    else:
+        out[int(index[0]) - 1, int(index[1]) - 1] = value
+    return out
+
+
+def _piecewise(*pairs):
+    """`Piecewise` that also selects between equally shaped matrices, element by element."""
+    first = pairs[0][0]
+    if isinstance(first, MatrixBase):
+        return Matrix(first.shape[0], first.shape[1],
+                      lambda i, j: Piecewise(*[(value[i, j], cond) for value, cond in pairs]))
+    return Piecewise(*pairs)
+
+
+def _at1(v, k):
+    """Modelica `v[k]` for a non-literal `k`; `0` outside `1..n` (as Lean's `Rumoca.at1`)."""
+    if getattr(k, "is_Integer", False) or isinstance(k, int):
+        k = int(k)
+        return v[k - 1] if 1 <= k <= len(v) else Integer(0)
+    return Piecewise(*[(v[j], Eq(k, j + 1)) for j in range(len(v))], (Integer(0), true))
+
+
+{% for f in dae.functions %}
+{{ function_def(f) }}
+
+{% endfor %}
+FUNCTIONS = {
+{%- for f in dae.functions %}
+    {{ pystr(f.name) }}: _fn{{ f.id }},
+{%- endfor %}
+}
+
+
+def _call(name, *args):
+    """Evaluate a Modelica function call inline (the default `call`)."""
+    return FUNCTIONS[name](*args)
+
+
+call = _call
+
+MODEL_NAME = {{ pystr(model_name) }}
+
+t = Symbol("t", real=True)
+
+{{ symbol_table("P", ["parameter", "constant"], "") }}
+
+{{ symbol_table("U", ["input"], "") }}
+
+{{ symbol_table("X", ["state"], "") }}
+
+{{ symbol_table("DX", ["state"], "der_") }}
+
+{{ symbol_table("Y", ["algebraic", "output"], "") }}
+
+SYMBOLS = {**P, **U, **X, **Y}
+
+STATE_NAMES = [{% for v in dae.variables if v.role == "state" %}{{ pystr(v.name) }}{{ ", " if not loop.last else "" }}{% endfor %}]
+INPUT_NAMES = [{% for v in dae.variables if v.role == "input" %}{{ pystr(v.name) }}{{ ", " if not loop.last else "" }}{% endfor %}]
+PARAM_NAMES = [{% for v in dae.variables if v.role in ["parameter", "constant"] %}{{ pystr(v.name) }}{{ ", " if not loop.last else "" }}{% endfor %}]
+ALGEBRAIC_NAMES = [{% for v in dae.variables if v.role in ["algebraic", "output"] %}{{ pystr(v.name) }}{{ ", " if not loop.last else "" }}{% endfor %}]
+
+# `Params.Bound`: parameter/constant bindings.
+PARAM_BINDINGS = {
+{%- for v in dae.variables if v.role in ["parameter", "constant"] and v.attributes.binding is not none %}
+    {{ pystr(v.name) }}: {{ assign_value(v.value_type_id, v.attributes.binding) }},
+{%- endfor %}
+}
+
+# `Initial`: the `fixed = true` start values of the states.
+INITIAL = {
+{%- for v in dae.variables if v.role == "state" and v.attributes.fixed == true and v.attributes.start is not none %}
+    {{ pystr(v.name) }}: {{ assign_value(v.value_type_id, v.attributes.start) }},
+{%- endfor %}
+}
+
+def equations(call=_call):
+    """`Equations t p u x dx y`, one entry per Lean conjunct, in order.
+
+    `call(name, *args)` evaluates each Modelica function call site."""
+    return [
+{%- for owner in dae.systems.continuous.owners %}
+        {{ owner_entry(owner) }},
+{%- endfor %}
+    ]
+
+
+EQUATIONS = equations()
+
+# Provenance of each entry of `EQUATIONS`, in the same order.
+EQUATION_ORIGINS = [
+{%- for owner in dae.systems.continuous.owners %}
+    {{ owner_origin(owner) }},
+{%- endfor %}
+]
+
+{{ variable_list("PARAMETERS", ["parameter", "constant"]) }}
+
+{{ variable_list("INPUTS", ["input"]) }}
+
+{{ variable_list("STATES", ["state"]) }}
+
+{{ variable_list("ALGEBRAICS", ["algebraic", "output"]) }}

@@ -12,10 +12,10 @@ from pathlib import Path
 
 import pytest
 
-W = Path("/home/micah/Research/development/rumoca/rumoca-dynacert-v2")
+W = Path("/home/micah/Research/development/rumoca/rumoca-dynacert-up")
 os.environ.setdefault("DYNACERT_RUMOCA_V2", str(W))
 if not (Path(os.environ["DYNACERT_RUMOCA_V2"]) / "target" / "dynacert-py").is_dir():
-    pytest.skip("needs rumoca's dynacert-v2 build (DYNACERT_RUMOCA_V2)", allow_module_level=True)
+    pytest.skip("needs DynaCert 2's rumoca build (DYNACERT_RUMOCA_V2)", allow_module_level=True)
 
 from dynacert import claim  # noqa: E402
 from dynacert.claim import provenance, sem  # noqa: E402
@@ -191,10 +191,10 @@ def test_closed_loop_tracking_problem():
 def test_spec_lean_is_deterministic_and_states_the_claim(rdd2):
     a, b = claim.spec_lean(rdd2), claim.spec_lean(claim.build(*RDD2))
     assert a == b
-    assert a.startswith("import Dynacert.Sem.Spec\nimport Model.Sem\n")
+    assert a.startswith("import Dynacert.Sem.Spec\nimport Dynacert.Sem.Notation\nimport Model.Sem\n")
     assert "def problem : Dynacert.Sem.Problem 12 6 18 5 where" in a
     assert "theorem problem_model : problem.model = Rdd2Hover.Sem.model := rfl" in a
-    assert "(.const 0.5)" in a                                  # rumoca's literals, verbatim
+    assert "sem% 0.5 * (q0 * p" in a                            # rumoca's literals, verbatim
     for rid in ("RDD2-1", "RDD2-2", "RDD2-3", "RDD2-4", "RDD2-5"):
         assert f"**{rid}**" in a
     assert "1 - plant.qx(t)^2 - plant.qy(t)^2 - plant.qz(t)^2 > 0  (domain of √)" in a
@@ -257,8 +257,10 @@ def readable(monkeypatch):
     monkeypatch.setenv("DYNACERT_READABLE_SPEC", "1")
 
 
-def test_readable_is_off_by_default(msd, monkeypatch):
+def test_readable_is_on_by_default(msd, monkeypatch):
     monkeypatch.delenv("DYNACERT_READABLE_SPEC", raising=False)
+    assert "sem%" in claim.spec_lean(msd)
+    monkeypatch.setenv("DYNACERT_READABLE_SPEC", "0")
     assert "sem%" not in claim.spec_lean(msd)
 
 

@@ -14,10 +14,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-W = Path("/home/micah/Research/development/rumoca/rumoca-dynacert-v2")
+W = Path("/home/micah/Research/development/rumoca/rumoca-dynacert-up")
 os.environ.setdefault("DYNACERT_RUMOCA_V2", str(W))
 if not (Path(os.environ["DYNACERT_RUMOCA_V2"]) / "target" / "dynacert-py").is_dir():
-    pytest.skip("needs rumoca's dynacert-v2 build (DYNACERT_RUMOCA_V2)", allow_module_level=True)
+    pytest.skip("needs DynaCert 2's rumoca build (DYNACERT_RUMOCA_V2)", allow_module_level=True)
 
 from dynacert import cli
 from dynacert.claim import maximize as mx
@@ -276,7 +276,7 @@ def test_maximize_end_to_end(ex, tmp_path, monkeypatch, capsys):
     assert cli.main(["maximize", *_args(ex, out, "--scale", "d", "--stubs", "--no-build",
                                         "--steps", "2")]) == FAILED   # stubs: not built
     spec = (out / "Spec.lean").read_text()
-    assert f"{MODEL}Scaled" in spec and "peak := [(0, (2 : ℚ))]" in spec
+    assert f"{MODEL}Scaled" in spec and "peak := [\n    (0, (2 : ℚ))]" in spec
     assert (out / f"{MODEL}Scaled.mo").is_file()
     assert json.loads((out / "backend" / "maximize" / "levels.json").read_text())
     assert "scale: 2 on d" in capsys.readouterr().out
