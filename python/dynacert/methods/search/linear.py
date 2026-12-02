@@ -130,7 +130,7 @@ def linear_problem(m: Model, sp_: spec_mod.Spec, lean_src: str | None = None):
         raise CertError(str(err)) from err
     arrays = isinstance(m, scalarize.ScalarModel)
     if not sp_.certify:
-        raise CertError("nothing to certify: annotate outputs with __Dynacert(certify)")
+        raise CertError("nothing to certify: the spec has no guarantees")
     eqs = []
     for e in m.equations:
         if not isinstance(e, sp.Equality):

@@ -1,6 +1,6 @@
 """D7: the ported searches against DynaCert 1's certificates (the oracle).
 
-Inputs come from the legacy adapter on each DynaCert 1 certificate's own sympy export
+Inputs come from `methods.dc1_oracle` on each DynaCert 1 certificate's own sympy export
 (`../dynacert/certs/Certs/<Model>/model_sympy.py`); expected bounds are the ones recorded in
 its `certificates.json`. Skipped when the DynaCert 1 checkout is absent.
 """
@@ -17,7 +17,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # this checkout, not DynaCert 1's
 
 from dynacert import methods  # noqa: E402
-from dynacert.methods import legacy  # noqa: E402
+from dynacert.methods import dc1_oracle  # noqa: E402
 from dynacert.methods.common import clear_cache  # noqa: E402
 from dynacert.spec import sets  # noqa: E402
 
@@ -27,7 +27,7 @@ pytestmark = pytest.mark.skipif(not CERTS.is_dir(), reason="DynaCert 1 checkout 
 
 def problem(name):
     d = CERTS / name
-    return legacy.from_sympy(d / "model_sympy.py", str(d / "source.mo"))
+    return dc1_oracle.from_sympy(d / "model_sympy.py", str(d / "source.mo"))
 
 
 def old_bounds(name, method):
@@ -85,7 +85,7 @@ def test_refusals_are_readable():
     clear_cache()
 
 
-def test_legacy_spec_mapping():
+def test_dc1_oracle_spec_mapping():
     m, s = problem("ClosedLoop")
     (d,) = s.of(sets.PeakBounded)
     assert d.targets == ("d",) and d.bound == (Fraction(1),)

@@ -1,7 +1,9 @@
 """Validators (D4): DynaCert 1 defects 7-12 as regressions, MA-HS-CSV, and the sampling sets.
 
-Problems are built from DynaCert 1's annotated examples with `dynacert.validate.legacy` (read
-only). Simulations are short: small n, coarse grids, wall-clock budgets.
+Problems are the converted DynaCert 1 examples (`examples/converted/<Model>/`, plant + envelope +
+guarantees) loaded through the normal front end (`dynacert.frontend`). Where a regression needs
+a particular limit, the spec's guarantee limit is replaced. Simulations are short: small n,
+coarse grids, wall-clock budgets.
 """
 
 from __future__ import annotations
@@ -16,37 +18,54 @@ import numpy as np
 import pytest
 
 from dynacert.spec import sets as S
-from dynacert.validate import DEFAULT_T, legacy, mahscsv, replay, run, tightest
+from dynacert.validate import DEFAULT_T, mahscsv, replay, run, tightest
 from dynacert.validate import collocation as col_mod
 from dynacert.validate.sim import SympyBackend, backend as make_backend
 from dynacert.validate.space import Distribution, ScenarioSpace
 from dynacert.validate.symbolic import ScalarModel
 from dynacert.validate.worstcase import Adjoint
 
-OLD = Path("/home/micah/Research/development/dynacert/examples/capabilities")
-
-pytestmark = pytest.mark.skipif(not OLD.is_dir(), reason="DynaCert 1 examples not present")
+CONVERTED = Path(__file__).resolve().parents[2] / "examples" / "converted"
 
 
 def _rumoca():
     try:
-        legacy.rumoca_bin()
-        import rumoca  # noqa: F401
+        from dynacert.claim import rumoca_env
+        rumoca_env.ensure()
         return True
     except Exception:  # noqa: BLE001
         return False
 
 
-needs_rumoca = pytest.mark.skipif(not _rumoca(), reason="rumoca binary or binding missing")
+needs_rumoca = pytest.mark.skipif(not _rumoca(), reason="DynaCert 2's rumoca missing")
 
 _cache: dict = {}
 
 
-def problem(name, tmp_path_factory, **kw):
-    key = (name, repr(sorted(kw.items())))
-    if key not in _cache:
-        _cache[key] = legacy.load(OLD / f"{name}.mo", work=tmp_path_factory.mktemp(name), **kw)
-    return _cache[key]
+def problem(name, tmp_path_factory=None, limits=None):
+    """The converted model `name` through the front end; `limits` replaces guarantee limits
+    by target (`{"plant.T": 3}`)."""
+    from dynacert import frontend
+    if name not in _cache:
+        _cache[name] = frontend.load(str(CONVERTED / name / f"{name}Guarantees.mo"))
+    p = _cache[name]
+    if limits:
+        gs = [dataclasses.replace(g, limit=Fraction(limits[g.target]))
+              if g.target in limits else g for g in p.spec.guarantees]
+        p = dataclasses.replace(p, spec=dataclasses.replace(p.spec, guarantees=gs))
+    return p
+
+
+def with_spec(p, spec):
+    return dataclasses.replace(p, spec=spec)
+
+
+@pytest.fixture(autouse=True)
+def _no_checkout_writes(monkeypatch, tmp_path):
+    """The converted specs live in this checkout: keep `run`'s default output directory
+    (`<checkout>/certs/Certs/<Spec>`) out of it."""
+    import dynacert.validate as v
+    monkeypatch.setattr(v, "cert_dir", lambda spec: tmp_path / "certs" / spec.model)
 
 
 def space_of(p, T=None, segments=20):
@@ -60,13 +79,13 @@ def space_of(p, T=None, segments=20):
 def test_defect7_initial_box_sampled(tmp_path_factory, tmp_path):
     """OvenWarmStartFunnel: T(0) in [-2, 2], xi(0) in [-1, 1]. DynaCert 1 started every run at
     rest, so its peaks (~0.17 from the disturbance) left the box unexercised."""
-    p = problem("OvenWarmStartFunnel", tmp_path_factory, limits={"T": 3})
+    p = problem("OvenWarmStartFunnel", tmp_path_factory, limits={"plant.T": 3})
     sp_ = space_of(p, T=4)
-    assert [n for n, _, _ in sp_.box] == ["T", "xi"]
+    assert [n for n, _, _ in sp_.box] == ["plant.T", "plant.xi"]
     rng = np.random.default_rng(0)
     scns = [sp_.sample(rng) for _ in range(200)]
     assert all(sp_.admissible(s) for s in scns)
-    t0 = np.array([s.x0["T"] for s in scns])
+    t0 = np.array([s.x0["plant.T"] for s in scns])
     assert t0.min() >= -2 and t0.max() <= 2 and np.ptp(t0) > 3.5   # spread over the box
     ev = run(p, n=20, T=4, methods=("montecarlo",), backend="sympy", out_dir=tmp_path)
     (e,) = ev.values()
@@ -83,7 +102,7 @@ def test_defect7_initial_box_sampled(tmp_path_factory, tmp_path):
 @needs_rumoca
 def test_defect8_spec_horizon(tmp_path_factory, tmp_path):
     """RobotArmSwingFunnel claims [0, 2]; DynaCert 1 simulated [0, 10] (peak far larger)."""
-    p = problem("RobotArmSwingFunnel", tmp_path_factory, limits={"e": 1})
+    p = problem("RobotArmSwingFunnel", tmp_path_factory, limits={"plant.e": 1})
     ev = run(p, n=10, methods=("montecarlo",), backend="sympy", out_dir=tmp_path)
     (e,) = ev.values()
     assert e.T == 2.0 and "spec horizon" in e.horizon
@@ -91,8 +110,7 @@ def test_defect8_spec_horizon(tmp_path_factory, tmp_path):
     # explicit T overrides; "every T" uses the documented default and says so
     (e2,) = run(p, n=2, T=1.0, methods=("montecarlo",), backend="sympy").values()
     assert e2.T == 1.0 and "caller" in e2.horizon
-    q = legacy.Problem(p.model, dataclasses.replace(p.spec, horizon=None), p.source,
-                       p.plant_class)
+    q = with_spec(p, dataclasses.replace(p.spec, horizon=None))
     (e3,) = run(q, n=1, methods=("montecarlo",), backend="sympy", samples=0).values()
     assert e3.T == DEFAULT_T and "every horizon" in e3.horizon and "default" in e3.horizon
 
@@ -101,7 +119,7 @@ def test_defect8_spec_horizon(tmp_path_factory, tmp_path):
 
 @needs_rumoca
 def test_defect9_tightest_kept_bound(tmp_path_factory, tmp_path):
-    p = problem("ThreeZoneRadiant", tmp_path_factory)
+    p = problem("ThreeZoneRadiant", tmp_path_factory, limits={"plant.z1.T": 1})
     g = p.spec.guarantees[0]
     kept = {g.id: {"lmi": Fraction(2), "layered": Fraction(9, 10)}}
     ev = run(p, kept=kept, n=5, T=3, methods=("montecarlo",), backend="sympy", out_dir=tmp_path)
@@ -212,14 +230,14 @@ def test_mahscsv_round_trip(tmp_path):
 @needs_rumoca
 def test_counterexample_replays(tmp_path_factory, tmp_path):
     """A violating run is exported and replays to the same peak from the file alone."""
-    p = problem("ThreeZoneRadiant", tmp_path_factory, limits={"z1.T": Fraction(1, 10)})
+    p = problem("ThreeZoneRadiant", tmp_path_factory, limits={"plant.z1.T": Fraction(1, 10)})
     ev = run(p, n=8, T=3, methods=("montecarlo",), backend="sympy", out_dir=tmp_path,
              runs_dir=tmp_path / "runs", samples=2)
     g = p.spec.guarantees[0]
     e = ev[g.id]
     assert e.margin.hi < 0 and e.verdict.value == "violated"
     cols = mahscsv.read(e.counterexample)
-    assert list(cols)[0] == "time" and f"{g.name}.u" in cols and "d1" in cols
+    assert list(cols)[0] == "time" and f"{g.name}.u" in cols and "plant.d1" in cols
     t = cols["time"]
     assert np.all(np.diff(t) >= 0) and np.any(np.diff(t) == 0)    # event rows
     r = replay(p, e.counterexample)
@@ -235,33 +253,34 @@ def test_sets_ball_varying_reference(tmp_path_factory):
     """BallBounded, VaryingInterval and ReferenceEnvelope samples stay in their sets."""
     p = problem("GimbalThreeAxis", tmp_path_factory)
     spec = dataclasses.replace(p.spec, assumptions=[
-        S.BallBounded("dball", ("d",), Fraction(1, 5))])
-    sp_ = space_of(legacy.Problem(p.model, spec, p.source, p.plant_class), T=2)
+        S.BallBounded("dball", tuple(f"plant.d[{i}]" for i in (1, 2, 3)), Fraction(1, 5))])
+    sp_ = space_of(with_spec(p, spec), T=2)
     rng = np.random.default_rng(1)
     for _ in range(50):
         s = sp_.sample(rng)
-        Z = np.column_stack([s.levels[f"d[{i}]"] for i in (1, 2, 3)])
+        Z = np.column_stack([s.levels[f"plant.d[{i}]"] for i in (1, 2, 3)])
         assert np.max(np.linalg.norm(Z, axis=1)) <= 1 + 1e-12
         assert sp_.admissible(s)
     z = sp_.encode(s) * 5                                # outside, then projected back
     assert sp_.admissible(sp_.decode(z))
     ra = problem("RobotArmSwingFunnel", tmp_path_factory)
     spec = dataclasses.replace(ra.spec, assumptions=[
-        S.VaryingInterval("wv", "w", Fraction(1, 10), Fraction(3, 10))])
-    sp2 = space_of(legacy.Problem(ra.model, spec, ra.source, ra.plant_class))
+        S.VaryingInterval("wv", "plant.w", Fraction(1, 10), Fraction(3, 10))])
+    ra2 = with_spec(ra, spec)
+    sp2 = space_of(ra2)
     s = sp2.sample(rng)
-    r = SympyBackend(ra, sp2).run(s)
-    assert 0.1 - 1e-12 <= r.inputs["w"].min() and r.inputs["w"].max() <= 0.3 + 1e-12
+    r = SympyBackend(ra2, sp2).run(s)
+    assert 0.1 - 1e-12 <= r.inputs["plant.w"].min() and r.inputs["plant.w"].max() <= 0.3 + 1e-12
     # a reference with an envelope: every derivative within its bound
-    ref = S.Reference("r", ("w",), 0, (0,))
+    ref = S.Reference("r", ("plant.w",), 0, (0,))
     env = S.ReferenceEnvelope("renv", "r", (Fraction(1, 20),))
-    sp3 = space_of(legacy.Problem(ra.model, dataclasses.replace(ra.spec, assumptions=[ref, env]),
-                                  ra.source, ra.plant_class))
+    ra3 = with_spec(ra, dataclasses.replace(ra.spec, assumptions=[ref, env]))
+    sp3 = space_of(ra3)
     for _ in range(10):
         s = sp3.sample(rng)
         assert sp3.admissible(s)
-        r = SympyBackend(ra, sp3).run(s)
-        assert np.max(np.abs(r.inputs["w"])) <= 0.05 + 1e-9 and r.inputs["w"][0] == 0
+        r = SympyBackend(ra3, sp3).run(s)
+        assert np.max(np.abs(r.inputs["plant.w"])) <= 0.05 + 1e-9 and r.inputs["plant.w"][0] == 0
 
 
 # ---- the front end's problems (D2) ------------------------------------------------------------

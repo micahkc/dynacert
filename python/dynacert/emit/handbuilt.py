@@ -150,9 +150,9 @@ def _with_limits(spec, limits):
 
 
 def rdd2hover_model_spec():
-    """DynaCert 1's Rdd2Hover export with the spec of docs/decisions.md (legacy adapter)."""
-    from ..methods import legacy
-    return legacy.from_sympy(V1 / "certs/Certs/Rdd2Hover/model_sympy.py",
+    """DynaCert 1's Rdd2Hover export with the spec of docs/decisions.md (`methods.dc1_oracle`)."""
+    from ..methods import dc1_oracle
+    return dc1_oracle.from_sympy(V1 / "certs/Certs/Rdd2Hover/model_sympy.py",
                              str(V1 / "examples/aerospace/Rdd2Hover.mo"))
 
 
@@ -172,9 +172,9 @@ def rdd2hover():
 def from_v1(name: str, limits: dict | None = None):
     """`(Problem, Model, Spec)` from a DynaCert 1 certificate directory's sympy export.
     `limits`: guarantee id -> (kind, limit); default: each guarantee `bound` with limit 10⁶."""
-    from ..methods import legacy
+    from ..methods import dc1_oracle
     d = V1 / "certs/Certs" / name
-    m, s = legacy.from_sympy(d / "model_sympy.py", str(d / "source.mo"))
+    m, s = dc1_oracle.from_sympy(d / "model_sympy.py", str(d / "source.mo"))
     lim = {g.id: ("bound", Fraction(10**6)) for g in s.guarantees}
     lim.update(limits or {})
     s = _with_limits(s, lim)

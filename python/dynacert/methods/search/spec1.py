@@ -2,8 +2,9 @@
 
 DynaCert 2 methods read a `dynacert.spec.sets.Spec`; `from_spec` turns it into this view (one
 entry per scalar component, the shape `scalarize.spec` produces) so the copied DynaCert 1
-search runs unchanged. `from_model` (DynaCert 1's annotation reader) is kept for the legacy
-adapter (`methods.legacy`) only; methods never read annotations.
+search runs unchanged. `from_model` (DynaCert 1's annotation reader) is kept for
+`methods.dc1_oracle` only: it reads the annotation data saved in DynaCert 1's sympy exports
+(`model_sympy.py`), never through rumoca. Methods never read annotations.
 
 DynaCert 1 docstring follows.
 

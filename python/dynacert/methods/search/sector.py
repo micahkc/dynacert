@@ -159,7 +159,7 @@ def extract(prob) -> SectorProblem:
     if spec.initial:
         raise SectorError("initialSet is not supported by the sector method yet")
     if not spec.certify:
-        raise SectorError("nothing to certify: annotate outputs with __Dynacert(certify)")
+        raise SectorError("nothing to certify: the spec has no guarantees")
     vals = _param_values(m)
     pvals = {}
     for v in m.params:

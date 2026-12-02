@@ -1,9 +1,11 @@
-"""Adapter: a DynaCert 1 annotated `.mo` file -> `(Model, Spec)` (stand-in for the 2.0 front end).
+"""DynaCert 1 oracle inputs: a DynaCert 1 certificate's saved sympy export -> `(Model, Spec)`.
 
-DynaCert 1 states the spec as `__Dynacert` annotations on the plant's own declarations. This
-module compiles the model with rumoca's `sympy_dae` target (as DynaCert 1 does), reads the
-annotations with DynaCert 1's reader (`search.spec1.from_model`, copied, not imported from the
-old repo) and maps them to the 2.0 spec data model (`dynacert.spec.sets`):
+DynaCert 1 saved, next to each certificate, the rumoca `sympy_dae` export it searched on
+(`../dynacert/certs/Certs/<Model>/model_sympy.py`). Its variables carry DynaCert 1's spec as
+annotation *data* in that file (no compilation, no rumoca involved). `from_sympy` loads such a
+file and maps that spec to the 2.0 data model (`dynacert.spec.sets`), so the ported searches
+can be compared with DynaCert 1's certified bounds (`methods.oracle_compare`,
+`tests/test_methods.py`, `emit/handbuilt.py`):
 
     disturbance(bound = b)              -> PeakBounded (one target per component)
     disturbance(bound = b, norm = "2")  -> BallBounded
@@ -14,17 +16,14 @@ old repo) and maps them to the 2.0 spec data model (`dynacert.spec.sets`):
     model annotation horizon            -> Spec.horizon
 
 The model is the plant itself, so `Spec.plant` is "" and targets are the model's own names
-(array components as `e[1]`). Only this adapter reads annotations; methods read `Model` and
-`Spec` alone, so they work unchanged once `dynacert.frontend` lands.
+(array components as `e[1]`). Everything else in DynaCert 2 reads specs from Modelica spec
+files (`dynacert.frontend`, `dynacert.claim`); DynaCert 1 annotated `.mo` files are no longer
+compiled (the converter that produced `examples/converted/` is retired, see
+docs/conversion.md).
 """
 
 from __future__ import annotations
 
-import os
-import re
-import shutil
-import subprocess
-import tempfile
 from fractions import Fraction
 from pathlib import Path
 
@@ -35,53 +34,7 @@ from ..spec import sets
 from .search import scalarize
 from .search import spec1
 
-DEFAULT_TARGETS = Path(os.environ.get(
-    "DYNACERT_TARGETS",
-    "/home/micah/Research/development/rumoca/rumoca-dynacert/examples/codegen"))
-DEFAULT_RUMOCAS = (
-    "/home/micah/Research/development/rumoca/lean_target/rumoca-dynacert-physical",
-    "/home/micah/Research/development/rumoca/lean_target/rumoca-dynacert-pinned",
-    "/home/micah/Research/development/rumoca/rumoca-dynacert-target/release/rumoca",
-)
 INF = float("inf")
-
-
-class LegacyError(Exception):
-    pass
-
-
-def rumoca_bin() -> str:
-    b = os.environ.get("DYNACERT_RUMOCA") or next(
-        (p for p in DEFAULT_RUMOCAS if Path(p).exists()), None) or shutil.which("rumoca")
-    if not b:
-        raise LegacyError("rumoca not found (set DYNACERT_RUMOCA)")
-    return b
-
-
-def model_names(mo: Path) -> list[str]:
-    """Classes declared with `model` in a Modelica file, in order."""
-    src = re.sub(r"//[^\n]*|/\*.*?\*/", "", Path(mo).read_text(), flags=re.S)
-    return re.findall(r"(?m)^\s*(?:partial\s+)?model\s+([A-Za-z_]\w*)", src)
-
-
-def infer_model(mo: Path) -> str:
-    """The last model in the file (DynaCert 1's convention)."""
-    names = model_names(mo)
-    if not names:
-        raise LegacyError(f"{mo}: no `model` declarations")
-    return names[-1]
-
-
-def export_sympy(mo: Path, model: str, out: Path) -> Path:
-    cmd = [rumoca_bin(), "compile", str(mo), "--model", model, "--target",
-           str(DEFAULT_TARGETS / "sympy_dae"), "--output", str(out)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode != 0:
-        raise LegacyError(f"rumoca failed (sympy_dae):\n{r.stdout}\n{r.stderr}")
-    pys = list(out.glob("*.py"))
-    if len(pys) != 1:
-        raise LegacyError(f"unexpected rumoca output: {pys}")
-    return pys[0]
 
 
 def _components(m, name: str) -> list[str]:
@@ -165,14 +118,3 @@ def from_sympy(py_file: str | Path, source: str = "") -> tuple[model_mod.Model, 
     `model_sympy.py`, the export its certificate was searched on)."""
     m = model_mod.load(py_file)
     return m, to_spec(m, spec1.from_model(m), source)
-
-
-def load(mo: str | Path, model: str | None = None) -> tuple[model_mod.Model, sets.Spec]:
-    """Compile a DynaCert 1 annotated `.mo` file with rumoca and read its spec."""
-    mo = Path(mo).resolve()
-    if not mo.exists():
-        raise LegacyError(f"{mo}: no such file")
-    model = model or infer_model(mo)
-    with tempfile.TemporaryDirectory(prefix="dynacert-legacy-") as tmp:
-        py = export_sympy(mo, model, Path(tmp))
-        return from_sympy(py, str(mo))

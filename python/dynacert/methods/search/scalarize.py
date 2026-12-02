@@ -11,7 +11,7 @@ The linear methods and the Monte Carlo harness work on scalars. `model(m)` is th
 with every array element as its own scalar variable (named `p[1]`, `K[1,2]`; Lean term `p 0`,
 `K 0 1`) and every equation conjunct split into scalar equations, each with the Lean proof term
 that extracts it from the conjunct (`congrFun h 0`, `h 0 1`, `h 2 (by norm_num) (by norm_num)`).
-`spec(sp, m)` reads the `__Dynacert` annotations of array variables per component (see
+`spec(sp, m)` splits the spec view's array entries into one entry per component (see
 `spec.py`). A model without arrays is returned unchanged.
 
 Untrusted, like the rest of the generator: the emitted Lean evaluates each extracted component

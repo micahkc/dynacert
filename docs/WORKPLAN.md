@@ -9,7 +9,7 @@ never write to it (except the flagship task, which adds example files there).
 | Package | Paths owned |
 |---|---|
 | D1 repo, Docker, local CI; carried-over Lean library; D8 audit | `lean/`, `Dockerfile`, `scripts/ci.sh`, `scripts/audit_cert.py`, `docs/lean.md`, `docs/reproducibility.md` |
-| D2 Modelica library; D3 converter; spec reader | `modelica/DynaCert/`, `python/dynacert/spec/read.py`, `python/dynacert/convert/`, `examples/`, `docs/spec-library.md` |
+| D2 Modelica library; D3 converter (retired, see `docs/conversion.md`); spec reader | `modelica/DynaCert/`, `python/dynacert/spec/read.py`, `examples/`, `docs/spec-library.md` |
 | D5 certificate record; D6 CLI; D13 report | `python/dynacert/record/`, `python/dynacert/cli.py`, `python/dynacert/report/`, `docs/record.md` |
 | D7 method contract and ported search code | `python/dynacert/methods/`, `python/dynacert/exact.py`, `docs/methods.md` |
 | D4 validators | `python/dynacert/validate/`, `docs/validation.md` |

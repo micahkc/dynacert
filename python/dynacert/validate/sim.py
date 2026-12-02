@@ -290,7 +290,7 @@ def unquote_identifiers(text: str) -> tuple[str, dict]:
 class Harness:
     """Modelica source of the model rumoca simulates for a scenario.
 
-    Two forms. *Wrapper* (DynaCert 1 annotated plants, `validate.legacy`): `model DynacertV_<P>`
+    Two forms. *Wrapper* (a plant class without a flat problem model): `model DynacertV_<P>`
     instantiates the plant class as `sys`, with `start` and array-parameter modifiers. *Flat*
     (the front end's problem model, `problem.text`): a copy of the flat problem model,
     renamed, with boxed starts and interval array parameters rewritten in place and its inputs

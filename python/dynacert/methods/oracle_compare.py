@@ -1,8 +1,8 @@
 """Compare the ported searches with DynaCert 1's certificates (the oracle).
 
-For every `../dynacert/certs/Certs/<Model>/certificates.json`, load `(Model, Spec)` with the
-legacy adapter from the certificate's own sympy export (`model_sympy.py`; `--export` recompiles
-`source.mo` with rumoca instead), run the ported method that produced each certificate, and
+For every `../dynacert/certs/Certs/<Model>/certificates.json`, load `(Model, Spec)` from the
+certificate's own sympy export (`model_sympy.py`, `methods.dc1_oracle`; a certificate without
+one is reported as a load error), run the ported method that produced each certificate, and
 compare the bounds per output:
 
     exact     same rational
@@ -54,18 +54,20 @@ def verdict(old: Fraction, new: Fraction | None) -> str:
     return "tighter" if new < old else "looser"
 
 
-def load(d: Path, export: bool):
-    from . import legacy
+def load(d: Path):
+    from . import dc1_oracle
 
-    src = d / "source.mo"
-    if not export and (d / "model_sympy.py").exists():
-        m, s = legacy.from_sympy(d / "model_sympy.py", str(src))
-        if s.guarantees:
-            return m, s, "model_sympy.py"
-    return (*legacy.load(src, d.name), "rumoca export")
+    py = d / "model_sympy.py"
+    if not py.exists():
+        raise FileNotFoundError(f"{d.name} has no model_sympy.py (DynaCert 1 annotated sources "
+                                "are no longer compiled)")
+    m, s = dc1_oracle.from_sympy(py, str(d / "source.mo"))
+    if not s.guarantees:
+        raise ValueError(f"{d.name}: the export certifies nothing")
+    return m, s, "model_sympy.py"
 
 
-def compare_one(d: Path, methods=PORTED, export=False, timeout=600, log=print) -> list[dict]:
+def compare_one(d: Path, methods=PORTED, timeout=600, log=print) -> list[dict]:
     from . import REGISTRY
     from .common import clear_cache
 
@@ -75,7 +77,7 @@ def compare_one(d: Path, methods=PORTED, export=False, timeout=600, log=print) -
     if not certs:
         return rows
     try:
-        model, spec, how = load(d, export)
+        model, spec, how = load(d)
     except Exception as e:  # noqa: BLE001
         for c in certs:
             rows.append({"model": d.name, "method": c["method"], "error":
@@ -154,7 +156,6 @@ def main(argv=None) -> int:
     ap.add_argument("--skip", default="")
     ap.add_argument("--methods", default=",".join(PORTED))
     ap.add_argument("--timeout", type=int, default=600)
-    ap.add_argument("--export", action="store_true", help="recompile source.mo with rumoca")
     ap.add_argument("--json", default=None, help="append one JSON line per comparison")
     ap.add_argument("--markdown", action="store_true", help="print the table at the end")
     a = ap.parse_args(argv)
@@ -168,7 +169,7 @@ def main(argv=None) -> int:
         if not (d / "certificates.json").exists() or (only and d.name not in only) \
                 or d.name in skip:
             continue
-        rs = compare_one(d, methods, a.export, a.timeout)
+        rs = compare_one(d, methods, a.timeout)
         rows += rs
         if a.json:
             with open(a.json, "a") as f:

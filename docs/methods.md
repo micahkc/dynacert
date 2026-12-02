@@ -49,13 +49,13 @@ Results are cached per `(model, spec)` object pair, so `applies` and `search` (a
 `polyhedral`, which share the linear problem) do the symbolic work once;
 `methods.common.clear_cache()` drops it.
 
-## Legacy adapter (`methods/legacy.py`)
+## DynaCert 1 oracle inputs (`methods/dc1_oracle.py`)
 
-Until `dynacert.frontend` lands, `legacy.load(path.mo)` compiles a DynaCert 1 annotated model
-with rumoca (`sympy_dae` target, same binary resolution as DynaCert 1) and maps its
-`__Dynacert` annotations to `sets` classes; `legacy.from_sympy(model_sympy.py)` does the same
-from an existing export (a DynaCert 1 certificate directory has the export its certificate was
-searched on).
+`dc1_oracle.from_sympy(model_sympy.py)` loads a DynaCert 1 certificate directory's saved sympy
+export (the export its certificate was searched on) and maps the DynaCert 1 spec saved in it
+(`__Dynacert` annotation data in the export, read by `search.spec1.from_model`; no rumoca
+compile) to `sets` classes. It feeds the oracle comparison, `tests/test_methods.py` and
+`emit/handbuilt.py`. DynaCert 1 annotated `.mo` sources are no longer compiled.
 
 | annotation | `sets` |
 |---|---|
@@ -69,7 +69,7 @@ searched on).
 | model `method` | dropped (the portfolio decides) |
 
 `Spec.plant` is "" (the DynaCert 1 model is the plant). Coverage: on all 67 DynaCert 1
-certificate directories with a sympy export, `spec1.from_spec(legacy.to_spec(...))` reproduces
+certificate directories with a sympy export, `spec1.from_spec(dc1_oracle.to_spec(...))` reproduces
 DynaCert 1's own (scalarized) spec exactly.
 
 ## Automatic coordinate closure (lmi, polyhedral, switched)
@@ -108,9 +108,9 @@ lmi bound |e.u| <= 1349/1445 ~ 0.934 (limit 1.0). polyhedral refuses (uncertain 
 ## Oracle comparison
 
 `python/dynacert/methods/oracle_compare.py` runs, for every DynaCert 1 certificate of a ported
-method (`../dynacert/certs/Certs/*/certificates.json`), the ported method on the legacy
-adapter's `(Model, Spec)` from that certificate's `model_sympy.py`, and compares bounds per
-output:
+method (`../dynacert/certs/Certs/*/certificates.json`), the ported method on the
+`(Model, Spec)` of that certificate's `model_sympy.py` (`dc1_oracle.from_sympy`), and compares
+bounds per output (a certificate without a sympy export is reported as a load error):
 
     PYTHONPATH=python /usr/bin/python3 -m dynacert.methods.oracle_compare --markdown
 
@@ -121,9 +121,8 @@ no rounding differences, no refusals). Nothing was skipped: the slowest is Quadr
 (layered: ThreeZoneRadiant, TwinDriveShaft, TwoMassLayered; lie: GeoServicerTracking,
 SpacecraftTracking; funnel: RobotArmSwingFunnel, PendulumPID) and directories without a
 certificates.json (ClosedLoopUncertain, QuadrotorTracking, the full-stack quadrotor).
-With `--export` (fresh rumoca compile of `source.mo` via `legacy.load`), ClosedLoop (lmi,
-polyhedral), AsymmetricDamper, InvertedPendulumHold, CartRingUncertain and PlotterXYTracking
-also match exactly.
+(A former `--export` mode recompiled DynaCert 1's annotated `source.mo` with rumoca; it was
+removed with the annotation readers, 2026-12.)
 
 | model | method | old bound | new bound | match? | search time (s) |
 |---|---|---|---|---|---|

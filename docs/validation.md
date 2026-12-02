@@ -110,7 +110,7 @@ Every candidate is re-simulated with the reporting backend.
   (`problem.text`): its inputs become variables bound by the harness equations, and boxed starts
   and interval array parameters are rewritten in its declarations. Quoted identifiers
   (`'plant.x'`) are renamed to plain ones (`q_plant_x`) to work around rumoca issues 7–8 below.
-  DynaCert 1 plants (`validate.legacy`) are wrapped as `sys` instead. Each simulation is capped at 10 s. On
+  A problem without a flat problem model is wrapped as `sys` instead. Each simulation is capped at 10 s. On
   failure or timeout the same scenario is re-solved with `rk-like`, and after a timeout `rk-like`
   is used for the rest of the call.
 - `sympy` runs RK4 on the explicit ODE from the sympy export. Inputs are held over each substep,
